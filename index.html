@@ -946,12 +946,18 @@
     }
 
     async function pushState() {
-      if (!adminUnlocked) return;
-      const { error } = await sb
-        .from('tournament_state')
-        .update({ data: state, updated_at: new Date().toISOString() })
-        .eq('id', 1);
-      if (error) showToast('সেভ ব্যর্থ: ' + error.message);
+  if (!adminUnlocked) return;
+  const { data, error } = await sb
+    .from('tournament_state')
+    .update({ data: state, updated_at: new Date().toISOString() })
+    .eq('id', 1)
+    .select('id');
+  if (error) { showToast('সেভ ব্যর্থ: ' + error.message); return; }
+  if (!data || data.length === 0) {
+    showToast('সেভ হয়নি: অ্যাডমিন হিসেবে লগইন নেই। আবার লগইন করুন');
+    return;
+  }
+  showToast('সেভ হয়েছে ✔');
     }
 
     function saveState() {
