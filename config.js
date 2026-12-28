@@ -5,3 +5,4 @@ window.APP_CONFIG = {
   SUPABASE_URL: 'https://ckrcohqdnuwsrqlnqkce.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_RaVf1ksCIUdXZUHTlcorhQ_-EjviEdx'
 };
+
