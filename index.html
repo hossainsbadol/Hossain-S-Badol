@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS + app config (config.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <!-- Google Fonts: Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .score-pop {
+      animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes pop {
+      0% { transform: scale(0.86); }
+      55% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- Top App Header (Deep Emerald Green) -->
+  <header class="sticky top-0 z-40 bg-[#054a36] text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div
+        onclick="switchTab('home')"
+        role="button"
+        tabindex="0"
+        title="হোম পেজে যান"
+        onkeydown="if(event.key==='Enter'||event.key===' '){switchTab('home');}"
+        class="flex items-center gap-2.5 min-w-0 cursor-pointer hover:opacity-90 active:scale-[0.99] transition"
+      >
+        <div class="w-12 h-12 rounded-full bg-white p-0.5 shadow-sm border-2 border-amber-400 flex items-center justify-center shrink-0 overflow-hidden">
+          <img
+            id="pub-header-logo"
+            src="logo.png"
+            alt="পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 100 100" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="46" r="32" fill="#dc2626" stroke="#f59e0b" stroke-width="3"/>
+            <path d="M46 20 L62 48 L54 52 L38 24 Z" fill="#ffffff"/>
+            <path d="M36 26 L52 52 L46 56 L30 30 Z" fill="#f8fafc"/>
+            <circle cx="54" cy="54" r="7" fill="#ffffff"/>
+            <rect x="8" y="56" width="84" height="24" rx="12" fill="#064e3b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="50" y="72" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold" font-family="Hind Siliguri, sans-serif">ব্যাডমিন্টন</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div id="pub-organizer" class="text-sm sm:text-base font-bold leading-tight truncate">আয়োজনে: পাঁচবিবি এক্সপ্রেস</div>
+          <div id="pub-header-venue" class="text-[11px] sm:text-xs text-emerald-100/90 truncate">ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।</div>
+        </div>
+      </div>
+
+      <button
+        onclick="openAdminGate()"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-emerald-300/40 text-xs sm:text-sm font-semibold text-white transition shrink-0"
+      >
+        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        অ্যাডমিন
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="space-y-4">
+
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white p-5 shadow-lg">
+        <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-emerald-400/10 blur-2xl"></div>
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <div class="space-y-2 max-w-[65%]">
+            <div id="pub-hero-slogan" class="flex items-center gap-2 text-[11px] sm:text-xs text-emerald-100 border-l-2 border-amber-400 pl-2">
+              মাদক নয়, খেলাধুলা হোক তারুণ্যের প্রথম পছন্দ!
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-amber-300">
+              <span>🏆</span> <span id="pub-hero-badge">সিজন-১ • নকআউট ও রাউন্ড-রবিন</span>
+            </div>
+            <h1 id="pub-hero-title" class="text-lg sm:text-2xl font-bold leading-snug tracking-tight">
+              পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১
+            </h1>
+            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-emerald-100/90 pt-0.5">
+              <span>📍</span> <span id="pub-hero-venue">ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।</span>
+            </div>
+          </div>
+
+          <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-white/10 border border-white/20 shrink-0 flex items-center justify-center shadow-inner">
+            <img
+              id="pub-hero-guest"
+              src="https://placehold.co/180x220/064e3b/e2e8f0?text=Guest"
+              onerror="this.src='https://placehold.co/180x220/064e3b/e2e8f0?text=UNO'"
+              alt="Chief Guest"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Stats Cards -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <button onclick="switchTab('points')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-teams">৩২</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">মোট দল</div>
+          <div class="text-[11px] font-semibold text-emerald-700 mt-1">তালিকা দেখুন →</div>
+        </button>
+        <button onclick="switchTab('points')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-groups">৮</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">গ্রুপ সংখ্যা</div>
+          <div class="text-[11px] font-semibold text-emerald-700 mt-1">গ্রুপ দেখুন →</div>
+        </button>
+        <button onclick="switchTab('schedule')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-matches">৬৩</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">মোট ম্যাচ</div>
+          <div class="text-[11px] font-semibold text-emerald-700 mt-1">সূচী দেখুন →</div>
+        </button>
+      </div>
+
+      <!-- Current Live Match Card -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80">
+        <div class="bg-[#e11d48] text-white px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-semibold">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            চলমান লাইভ ম্যাচ
+          </div>
+          <div id="home-live-meta" class="text-[11px] sm:text-xs text-rose-100">কোর্ট 1 • গ্রুপ A</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="grid grid-cols-11 items-center text-center gap-2">
+            <div class="col-span-4 space-y-1">
+              <img id="home-logo-a" src="https://placehold.co/64x64/064e3b/ffffff?text=A" alt="Team A" class="w-10 h-10 mx-auto rounded-full object-cover border border-emerald-200 bg-emerald-50" />
+              <div id="home-team-a" class="text-sm sm:text-base font-bold text-slate-800 truncate">পাঁচবিবি কিংস</div>
+              <div id="home-score-a" class="text-3xl sm:text-4xl font-extrabold text-[#064e3b] tabular-nums">16</div>
+            </div>
+            <div class="col-span-3 space-y-1">
+              <div class="text-xs font-bold text-slate-400">VS</div>
+              <div id="home-set-no" class="text-xs font-semibold text-slate-500">সেট 1</div>
+            </div>
+            <div class="col-span-4 space-y-1">
+              <img id="home-logo-b" src="https://placehold.co/64x64/0f172a/ffffff?text=B" alt="Team B" class="w-10 h-10 mx-auto rounded-full object-cover border border-slate-200 bg-slate-50" />
+              <div id="home-team-b" class="text-sm sm:text-base font-bold text-slate-800 truncate">বালিঘাটা স্ম্যাশার্স</div>
+              <div id="home-score-b" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">20</div>
+            </div>
+          </div>
+          <div id="home-winner-banner" class="hidden mt-3.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-amber-500 text-amber-950 font-extrabold text-sm sm:text-base text-center shadow-md animate-pulse"></div>
+          <button
+            onclick="switchTab('live')"
+            class="mt-4 w-full py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[#064e3b] font-bold text-sm transition"
+          >
+            লাইভ স্কোরবোর্ড দেখুন →
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          onclick="switchTab('register')"
+          class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#064e3b] hover:bg-[#053f30] text-white font-bold text-sm shadow-sm transition"
+        >
+          <span>📝</span> দল নিবন্ধন করুন
+        </button>
+        <button
+          onclick="switchTab('schedule')"
+          class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-sm shadow-sm transition"
+        >
+          <span>📅</span> খেলার সময়সূচী
+        </button>
+      </div>
+
+      <!-- Highlighted Charity / Social Cause Card -->
+      <div class="relative overflow-hidden bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-200 rounded-xl p-3 sm:p-3.5 shadow-sm border border-amber-400 flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0">
+          🤝
+        </div>
+        <div class="min-w-0 space-y-0.5">
+          <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#064e3b] text-amber-300 text-[10px] font-bold">
+            ❤️ মানবিক উদ্যোগ
+          </div>
+          <div id="pub-charity-title" class="text-sm font-bold text-[#064e3b] leading-snug">
+            মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা
+          </div>
+          <p id="pub-charity-desc" class="text-xs font-semibold text-slate-800 leading-snug bg-white/80 rounded-lg px-2.5 py-1.5 border border-amber-300">
+            এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।
+          </p>
+        </div>
+      </div>
+
+      <!-- Rotating Sponsor Strip -->
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-200/80 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img
+            id="sponsor-banner-logo"
+            src="https://placehold.co/120x64/064e3b/ffffff?text=SPONSOR"
+            onerror="this.src='https://placehold.co/120x64/064e3b/ffffff?text=AD'"
+            alt="Sponsor"
+            class="h-11 w-20 object-contain rounded-lg bg-slate-50 border border-slate-200 p-1 shrink-0"
+          />
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">অফিসিয়াল স্পন্সর</span>
+            <div id="sponsor-banner-name" class="text-sm font-bold text-slate-900 truncate mt-0.5">পাঁচবিবি এক্সপ্রেস</div>
+            <div id="sponsor-banner-tag" class="text-[11px] text-slate-500 truncate">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</div>
+          </div>
+        </div>
+        <a
+          id="sponsor-banner-link"
+          href="https://panchbibi.express"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
+        >
+          ভিজিট
+        </a>
+      </div>
+
+      <!-- Tournament Format Card -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+        <div class="flex items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
+          <span class="text-[#064e3b]">🔀</span> <span id="pub-format-title">টুর্নামেন্ট ফরম্যাট (৬৩টি ম্যাচ)</span>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="flex items-start gap-2.5">
+            <div class="w-6 h-6 rounded-full bg-[#064e3b] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">১</div>
+            <div>
+              <div id="pub-r1-title" class="font-bold text-slate-800 leading-tight">রাউন্ড ১: গ্রুপ পর্ব (৪৮ ম্যাচ)</div>
+              <p id="pub-r1-desc" class="text-[11px] text-slate-600 leading-snug">
+                ৩২টি দল → ৮টি গ্রুপ (A–H), প্রতি গ্রুপে ৪ দল। শীর্ষ ১টি দল সুপার-৮ এ উঠবে।
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">২</div>
+            <div>
+              <div id="pub-r2-title" class="font-bold text-slate-800 leading-tight">রাউন্ড ২: কোয়ার্টার-ফাইনাল / সুপার-৮ (১১ ম্যাচ)</div>
+              <p id="pub-r2-desc" class="text-[11px] text-slate-600 leading-snug">
+                শীর্ষ ৮টি দলের নকআউট ও প্লে-অফ পর্ব থেকে সেরা ৪টি দল সেমিফাইনালে উঠবে।
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">৩</div>
+            <div>
+              <div id="pub-r3-title" class="font-bold text-slate-800 leading-tight">রাউন্ড ৩: সেমিফাইনাল ও ফাইনাল (৪ ম্যাচ)</div>
+              <p id="pub-r3-desc" class="text-[11px] text-slate-600 leading-snug">
+                সেমিফাইনাল, ৩য় স্থান ও গ্র্যান্ড ফাইনালের মাধ্যমে চ্যাম্পিয়ন নির্বাচিত হবে।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sponsor Ticker -->
+      <div class="bg-[#054a36] text-emerald-100 rounded-xl px-3 py-2 overflow-hidden text-xs font-medium">
+        <div id="sponsor-marquee" class="animate-marquee"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SCHEDULE ==================== -->
+    <section id="view-schedule" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">খেলার সময়সূচী ও ফিক্সচার</h2>
+          <p class="text-xs text-slate-500">মোট <span id="sch-total-matches">৬৩</span>টি ম্যাচ • গ্রুপ পর্ব ও নকআউট</p>
+        </div>
+        <button onclick="autoSeedSuper8()" class="px-3 py-1.5 rounded-lg bg-[#064e3b] text-white text-xs font-bold hover:bg-emerald-800">
+          সুপার-৮ সাজাও
+        </button>
+      </div>
+      <div id="schedule-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE SCOREBOARD ==================== -->
+    <section id="view-live" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
+        <div class="bg-[#e11d48] text-white px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span> লাইভ স্কোরবোর্ড
+          </div>
+          <span id="live-meta">কোর্ট 1 • গ্রুপ A</span>
+        </div>
+
+        <div class="p-5 sm:p-8 text-center space-y-6">
+          <div class="grid grid-cols-11 items-center gap-3">
+            <div class="col-span-4 space-y-1.5">
+              <div id="live-serve-a" class="text-xs font-bold text-emerald-700">🏸 SERVE</div>
+              <img id="live-logo-a" src="https://placehold.co/80x80/064e3b/ffffff?text=A" alt="Team A" class="w-14 h-14 mx-auto rounded-full object-cover border-2 border-emerald-200 bg-emerald-50 shadow-sm" />
+              <div id="live-team-a" class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">পাঁচবিবি কিংস</div>
+              <div id="live-players-a" class="text-xs text-slate-500">রাফি ও তামিম</div>
+              <a id="live-social-a" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline">🔗 সোশ্যাল পেজ</a>
+              <div id="live-score-a" class="text-5xl sm:text-6xl font-extrabold text-[#064e3b] tabular-nums score-pop">16</div>
+            </div>
+            <div class="col-span-3 space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">VS</span>
+              <div id="live-set" class="text-sm font-bold text-amber-600">সেট 1</div>
+            </div>
+            <div class="col-span-4 space-y-1.5">
+              <div id="live-serve-b" class="text-xs font-bold text-emerald-700 invisible">🏸 SERVE</div>
+              <img id="live-logo-b" src="https://placehold.co/80x80/0f172a/ffffff?text=B" alt="Team B" class="w-14 h-14 mx-auto rounded-full object-cover border-2 border-slate-200 bg-slate-50 shadow-sm" />
+              <div id="live-team-b" class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">বালিঘাটা স্ম্যাশার্স</div>
+              <div id="live-players-b" class="text-xs text-slate-500">সাকিব ও সজীব</div>
+              <a id="live-social-b" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline">🔗 সোশ্যাল পেজ</a>
+              <div id="live-score-b" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tabular-nums score-pop">20</div>
+            </div>
+          </div>
+
+          <div id="live-history" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 rounded-xl py-2 px-3 inline-block"></div>
+          <div id="live-winner-banner" class="hidden mt-3 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-amber-500 text-amber-950 font-extrabold text-base sm:text-lg shadow-lg animate-pulse"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">আমাদের স্পন্সরসমূহ</h3>
+          <button onclick="toggleSponsorBreak(true)" class="text-xs font-bold text-emerald-700 hover:underline">ব্রেক স্ক্রিন দেখুন</button>
+        </div>
+        <div id="live-sponsor-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: POINTS & 32 TEAMS ==================== -->
+    <section id="view-points" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">পয়েন্ট টেবিল (৮ গ্রুপ • ৩২ দল)</h2>
+          <p class="text-xs text-slate-500">প্রতি গ্রুপের শীর্ষ ১টি দল সুপার-৮ (কোয়ার্টার ফাইনাল) এ উঠবে</p>
+        </div>
+      </div>
+      <div id="groups-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: TEAM REGISTRATION ==================== -->
+    <section id="view-register" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-[#064e3b]">দল নিবন্ধন করুন</h2>
+          <p class="text-xs text-slate-500">আপনার দলের নাম ও খেলোয়াড়দের তথ্য পূরণ করে জমা দিন</p>
+        </div>
+        <form onsubmit="submitTeamReg(event)" class="space-y-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-700">দলের নাম *</label>
+            <input id="reg-team" required type="text" placeholder="যেমন: পাঁচবিবি থান্ডার" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-700">খেলোয়াড় ১ *</label>
+              <input id="reg-p1" required type="text" placeholder="পূর্ণ নাম" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">খেলোয়াড় ২ *</label>
+              <input id="reg-p2" required type="text" placeholder="পূর্ণ নাম" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">মোবাইল নম্বর *</label>
+            <input id="reg-phone" required type="tel" placeholder="017XXXXXXXX" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-700">দলের লোগো URL (ঐচ্ছিক)</label>
+              <input id="reg-logo" type="text" placeholder="https://..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">দলের সোশ্যাল মিডিয়া লিংক (ঐচ্ছিক)</label>
+              <input id="reg-social" type="text" placeholder="https://facebook.com/..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white font-bold text-sm transition">
+            নিবন্ধন জমা দিন
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: FULL ADMIN PANEL ==================== -->
+    <section id="view-admin" class="hidden space-y-4">
+
+      <!-- 1. Site & Dashboard Customization -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#064e3b]">১. ড্যাশবোর্ড, হেডার ও ব্যানার কাস্টমাইজেশন</h3>
+          <button onclick="switchTab('home')" class="text-xs font-bold text-emerald-700 hover:underline">হোম দেখুন →</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">আয়োজক (হেডার টাইটেল)</label>
+            <input id="cfg-organizer" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">ভেন্যু / ঠিকানা</label>
+            <input id="cfg-venue" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-xs text-slate-500 font-semibold">মূল টুর্নামেন্টের নাম (হিরো ব্যানার)</label>
+            <input id="cfg-hero-title" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">হিরো স্লোগান</label>
+            <input id="cfg-hero-slogan" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">সিজন ও ফরম্যাট ব্যাজ</label>
+            <input id="cfg-hero-badge" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">হেডার লোগো URL</label>
+            <input id="cfg-logo-url" type="text" placeholder="logo.png বা https://..." class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">অতিথি / ব্যানার ছবি URL</label>
+            <input id="cfg-guest-url" type="text" placeholder="https://..." class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <!-- Direct Upload for Header Logo & Guest Photo -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <div class="p-3 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-300 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img
+                id="cfg-logo-preview"
+                src="logo.png"
+                onerror="this.src='https://placehold.co/80x80/064e3b/ffffff?text=LOGO'"
+                alt="Header Logo Preview"
+                class="h-12 w-12 object-contain rounded-full bg-white border border-slate-200 p-0.5 shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#064e3b]">লোগো আপলোড করুন</div>
+                <div class="text-[11px] text-slate-600 truncate">PNG, JPG বা WebP</div>
+              </div>
+            </div>
+            <label class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-[#064e3b] text-xs font-bold cursor-pointer transition shrink-0">
+              ছবি দিন
+              <input id="cfg-logo-file" type="file" accept="image/*" class="hidden" onchange="handleSiteLogoUpload(event)" />
+            </label>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-300 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img
+                id="cfg-guest-preview"
+                src="https://placehold.co/90x110/064e3b/e2e8f0?text=Guest"
+                alt="Guest Photo Preview"
+                class="h-12 w-10 object-cover rounded-lg bg-white border border-slate-200 shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#064e3b]">গেস্ট ফটো আপলোড</div>
+                <div class="text-[11px] text-slate-600 truncate">হিরো ব্যানারের ছবি</div>
+              </div>
+            </div>
+            <label class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-[#064e3b] text-xs font-bold cursor-pointer transition shrink-0">
+              ছবি দিন
+              <input id="cfg-guest-file" type="file" accept="image/*" class="hidden" onchange="handleGuestPhotoUpload(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">মোট দল</label>
+            <input id="cfg-stat-teams" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-center font-bold" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">গ্রুপ সংখ্যা</label>
+            <input id="cfg-stat-groups" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-center font-bold" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">মোট ম্যাচ</label>
+            <input id="cfg-stat-matches" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-center font-bold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">মানবিক উদ্যোগের শিরোনাম</label>
+            <input id="cfg-charity-title" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">মানবিক উদ্যোগের বিবরণ</label>
+            <input id="cfg-charity-desc" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <button onclick="saveSiteConfig()" class="px-4 py-2 rounded-xl bg-[#064e3b] text-white text-sm font-bold hover:bg-emerald-900">
+          ড্যাশবোর্ড তথ্য সেভ করো
+        </button>
+      </div>
+
+      <!-- 2. Live Score Control -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#064e3b]">২. লাইভ স্কোর কন্ট্রোল</h3>
+          <button onclick="switchTab('live')" class="text-xs font-bold text-emerald-700 hover:underline">লাইভ ভিউ দেখুন →</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">কোর্ট ও গ্রুপ</label>
+            <input id="adm-meta" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">সেট</label>
+            <input id="adm-set" type="number" min="1" max="5" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">টিম A</label>
+            <select id="adm-team-a" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm"></select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 font-semibold">টিম B</label>
+            <select id="adm-team-b" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+            <div class="text-xs font-bold text-emerald-900">টিম A স্কোর</div>
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="changeScore('a', -1)" class="px-3 py-2 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-50 active:scale-95 transition">-1</button>
+              <input id="adm-score-a" type="number" min="0" value="0" oninput="setDirectScore('a', this.value)" class="w-14 text-center py-1.5 rounded-lg bg-white border border-emerald-300 text-lg font-extrabold text-[#064e3b] focus:outline-none focus:border-[#064e3b]" />
+              <button onclick="changeScore('a', 1)" class="px-3.5 py-2 rounded-lg bg-[#064e3b] text-white font-extrabold hover:bg-emerald-900 active:scale-95 transition">+1</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-2">
+            <div class="text-xs font-bold text-slate-800">টিম B স্কোর</div>
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="changeScore('b', -1)" class="px-3 py-2 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-50 active:scale-95 transition">-1</button>
+              <input id="adm-score-b" type="number" min="0" value="0" oninput="setDirectScore('b', this.value)" class="w-14 text-center py-1.5 rounded-lg bg-white border border-slate-300 text-lg font-extrabold text-slate-900 focus:outline-none focus:border-slate-800" />
+              <button onclick="changeScore('b', 1)" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white font-extrabold hover:bg-slate-800 active:scale-95 transition">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchServe()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">সার্ভ পরিবর্তন</button>
+          <button onclick="saveNextSet()" class="px-3 py-2 rounded-lg bg-amber-500 text-white hover:bg-amber-600 text-xs font-bold">সেট সেভ (+2 pts)</button>
+          <button onclick="declareMatchWinner('a')" class="px-3 py-2 rounded-lg bg-[#064e3b] text-white hover:bg-emerald-900 text-xs font-bold">🏆 টিম A জয়ী</button>
+          <button onclick="declareMatchWinner('b')" class="px-3 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold">🏆 টিম B জয়ী</button>
+          <button onclick="resetMatch()" class="px-3 py-2 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">ম্যাচ রিসেট</button>
+        </div>
+      </div>
+
+      <!-- 3. Team Editor (All 32 Teams) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#064e3b]">৩. দল, লোগো, সোশ্যাল মিডিয়া ও পয়েন্ট এডিটর</h3>
+          <button onclick="switchTab('points')" class="text-xs font-bold text-emerald-700 hover:underline">পয়েন্ট টেবিল →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <select id="adm-edit-team-id" onchange="loadTeamForEdit(this.value)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:col-span-2"></select>
+          <input id="adm-edit-team-name" type="text" placeholder="দলের নাম" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="adm-edit-team-pts" type="number" min="0" placeholder="পয়েন্ট" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        </div>
+        <input id="adm-edit-team-players" type="text" placeholder="খেলোয়াড়দের নাম (যেমন: রাফি ও তামিম)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="adm-edit-team-logo" type="text" placeholder="দলের লোগো URL (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="adm-edit-team-social" type="text" placeholder="সোশ্যাল মিডিয়া লিংক (Facebook/YouTube)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-300 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              id="adm-team-logo-preview"
+              src="https://placehold.co/80x80/064e3b/ffffff?text=TEAM"
+              alt="Team Logo Preview"
+              class="h-12 w-12 object-cover rounded-full bg-white border border-slate-200 p-0.5 shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#064e3b]">দলের লোগো আপলোড করুন</div>
+              <div class="text-[11px] text-slate-600">PNG, JPG বা WebP (ফোন/পিসি থেকে সরাসরি)</div>
+            </div>
+          </div>
+          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-[#064e3b] text-xs font-bold cursor-pointer transition shrink-0">
+            ছবি নির্বাচন করুন
+            <input id="adm-team-logo-file" type="file" accept="image/*" class="hidden" onchange="handleTeamLogoUpload(event)" />
+          </label>
+        </div>
+        <button onclick="saveTeamEdit()" class="px-4 py-2 rounded-xl bg-[#064e3b] text-white text-sm font-bold hover:bg-emerald-900">
+          দলের তথ্য আপডেট করো
+        </button>
+
+        <!-- Quick Team List for Easy Name Editing -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="text-xs font-bold text-slate-500 mb-2">সব ৩২টি দলের তালিকা (এডিট করতে "এডিট" বাটনে ক্লিক করুন)</div>
+          <div id="adm-team-quick-list" class="max-h-64 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 4. Sponsor Manager -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#064e3b]">৪. স্পন্সর অ্যাড ম্যানেজার</h3>
+          <span id="sp-edit-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">এডিট মোড চালু</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="sp-name" type="text" placeholder="স্পন্সরের নাম" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="sp-logo" type="text" placeholder="লোগো URL (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="sp-tag" type="text" placeholder="অ্যাড স্লোগান / অফার" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="sp-link" type="text" placeholder="ওয়েবসাইট / ফেসবুক লিংক" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        </div>
+
+        <div class="p-3 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-300 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              id="sp-logo-preview"
+              src="https://placehold.co/120x64/064e3b/ffffff?text=LOGO"
+              alt="Logo Preview"
+              class="h-12 w-20 object-contain rounded-lg bg-white border border-slate-200 p-1 shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#064e3b]">লোগো ছবি আপলোড করুন</div>
+              <div class="text-[11px] text-slate-600">PNG, JPG বা WebP (ফোন/পিসি থেকে সরাসরি)</div>
+            </div>
+          </div>
+          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-[#064e3b] text-xs font-bold cursor-pointer transition shrink-0">
+            ছবি নির্বাচন করুন
+            <input id="sp-logo-file" type="file" accept="image/*" class="hidden" onchange="handleSponsorLogoUpload(event)" />
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="sp-save-btn" onclick="addSponsor()" class="px-4 py-2 rounded-xl bg-[#064e3b] text-white text-sm font-bold hover:bg-emerald-900">স্পন্সর যোগ করো</button>
+          <button id="sp-cancel-btn" onclick="cancelEditSponsor()" class="hidden px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200">বাতিল</button>
+        </div>
+        <div id="admin-sponsor-list" class="space-y-2 pt-1"></div>
+      </div>
+
+      <!-- 4.5. Schedule & Fixture Manager -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#064e3b]">৫. খেলার সময়সূচী ও ফিক্সচার ম্যানেজার</h3>
+          <span id="sch-edit-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">এডিট মোড</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="sch-stage" type="text" placeholder="গ্রুপ / রাউন্ড (যেমন: গ্রুপ A)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="sch-court" type="text" placeholder="কোর্ট (যেমন: কোর্ট ১)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="sch-time" type="text" placeholder="সময় (যেমন: সন্ধ্যা ৬:০০)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="sch-team-a" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm"></select>
+          <select id="sch-team-b" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm"></select>
+          <select id="sch-status" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <option value="আসন্ন">আসন্ন</option>
+            <option value="চলমান">চলমান</option>
+            <option value="সম্পন্ন">সম্পন্ন</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="sch-save-btn" onclick="saveScheduleMatch()" class="px-4 py-2 rounded-xl bg-[#064e3b] text-white text-sm font-bold hover:bg-emerald-900">ম্যাচ যোগ করো</button>
+          <button id="sch-cancel-btn" onclick="cancelEditSchedule()" class="hidden px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200">বাতিল</button>
+        </div>
+        <div id="admin-schedule-list" class="space-y-2 max-h-60 overflow-y-auto pt-1"></div>
+      </div>
+
+      <!-- 5. Backup & Reset -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-slate-600">সব ডেটা ব্যাকআপ বা ডিফল্টে রিসেট করুন</span>
+        <div class="flex gap-2">
+          <button onclick="exportAllJSON()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">JSON Export</button>
+          <button onclick="resetEverything()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">রিসেট</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div class="max-w-3xl mx-auto px-2 h-16 grid grid-cols-5 items-center text-[11px] font-semibold">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#064e3b] bg-emerald-50 mx-1">
+        <span class="text-lg leading-none">🏠</span>
+        <span>হোম</span>
+      </button>
+      <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 mx-1">
+        <span class="text-lg leading-none">📅</span>
+        <span>সময়সূচী</span>
+      </button>
+      <div class="flex flex-col items-center justify-center -mt-6">
+        <button
+          onclick="switchTab('live')"
+          id="nav-live"
+          class="relative w-14 h-14 rounded-full bg-[#064e3b] text-white shadow-lg shadow-emerald-900/30 border-4 border-white flex items-center justify-center text-xl hover:scale-105 transition"
+        >
+          <span class="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-rose-500 border-2 border-white"></span>
+          📡
+        </button>
+        <span class="text-[11px] font-bold text-[#064e3b] mt-0.5">লাইভ</span>
+      </div>
+      <button onclick="switchTab('points')" id="nav-points" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 mx-1">
+        <span class="text-lg leading-none">⊞</span>
+        <span>পয়েন্ট</span>
+      </button>
+      <button onclick="switchTab('register')" id="nav-register" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 mx-1">
+        <span class="text-lg leading-none">📝</span>
+        <span>নিবন্ধন</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Admin PIN Modal -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white rounded-2xl p-5 space-y-3 shadow-2xl">
+      <h3 class="text-base font-bold text-[#064e3b]">অ্যাডমিন আনলক</h3>
+      <p class="text-xs text-slate-500">অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
+      <input id="admin-email" type="email" placeholder="ইমেইল" autocomplete="username" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-emerald-600 focus:outline-none" />
+      <input id="admin-password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-emerald-600 focus:outline-none" />
+      <div id="pin-error" class="hidden text-xs text-rose-600 font-semibold text-center">ইমেইল বা পাসওয়ার্ড ভুল!</div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closePinModal()" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">বাতিল</button>
+        <button onclick="verifyAdminPin()" class="flex-1 py-2 rounded-xl bg-[#064e3b] text-white text-sm font-bold">প্রবেশ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sponsor Break Modal -->
+  <div id="sponsor-break-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">ম্যাচ ব্রেক • স্পন্সর স্পটলাইট</div>
+      <img id="break-logo" src="https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR" alt="Sponsor" class="h-20 mx-auto object-contain rounded-xl border border-slate-200 p-1" />
+      <h2 id="break-name" class="text-xl font-bold text-slate-900"></h2>
+      <p id="break-tag" class="text-sm text-slate-600"></p>
+      <button onclick="toggleSponsorBreak(false)" class="w-full py-2.5 rounded-xl bg-[#064e3b] text-white font-bold text-sm">স্কোরবোর্ডে ফিরুন</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#064e3b] text-white text-xs font-bold shadow-lg"></div>
+
+  <script>
+    const sb = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
+    let adminUnlocked = false;
+    let saveTimer = null;
+    let spIdx = 0;
+    let editingSponsorIdx = -1;
+    let uploadedSponsorLogo = '';
+    let uploadedTeamLogo = '';
+    let uploadedSiteLogo = '';
+    let uploadedGuestPhoto = '';
+    let editingScheduleIdx = -1;
+
+    function handleSiteLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedSiteLogo = e.target.result;
+        state.config.logoUrl = uploadedSiteLogo;
+        document.getElementById('cfg-logo-preview').src = uploadedSiteLogo;
+        document.getElementById('pub-header-logo').style.display = 'block';
+        document.getElementById('pub-header-logo').src = uploadedSiteLogo;
+        saveState();
+        showToast('হেডার লোগো আপলোড ও সেভ হয়েছে!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleGuestPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedGuestPhoto = e.target.result;
+        state.config.guestUrl = uploadedGuestPhoto;
+        document.getElementById('cfg-guest-preview').src = uploadedGuestPhoto;
+        document.getElementById('pub-hero-guest').src = uploadedGuestPhoto;
+        saveState();
+        showToast('গেস্ট ফটো আপলোড ও সেভ হয়েছে!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleTeamLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedTeamLogo = e.target.result;
+        document.getElementById('adm-team-logo-preview').src = uploadedTeamLogo;
+        showToast('দলের লোগো নির্বাচিত হয়েছে! আপডেট বাটনে ক্লিক করুন');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function handleSponsorLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedSponsorLogo = e.target.result;
+        document.getElementById('sp-logo-preview').src = uploadedSponsorLogo;
+        showToast('লোগো নির্বাচিত হয়েছে! সেভ করতে বাটনে ক্লিক করুন');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetSponsorPreview() {
+      uploadedSponsorLogo = '';
+      const fileInput = document.getElementById('sp-logo-file');
+      if (fileInput) fileInput.value = '';
+      const preview = document.getElementById('sp-logo-preview');
+      if (preview) preview.src = 'https://placehold.co/120x64/064e3b/ffffff?text=LOGO';
+    }
+
+    function createDefaultState() {
+      const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const sampleNames = [
+        'পাঁচবিবি কিংস', 'বালিঘাটা স্ম্যাশার্স', 'রতনপুর রাইডার্স', 'ধরঞ্জী ড্রাগনস',
+        'আটাপুর অ্যাভেঞ্জার্স', 'বাগজানা ওয়ারিয়র্স', 'আয়মা রসুলপুর একাদশ', 'মোহাম্মদপুর স্ট্রাইকার্স'
+      ];
+      const teams = [];
+      let n = 1;
+      groups.forEach((g, gi) => {
+        for (let i = 1; i <= 4; i++) {
+          teams.push({
+            id: 'T' + n,
+            name: (gi === 0 && i <= 2) ? sampleNames[i - 1] : `দল ${n} (${g}${i})`,
+            players: `খেলোয়াড় ${n * 2 - 1} ও ${n * 2}`,
+            group: g,
+            pts: 0
+          });
+          n++;
+        }
+      });
+
+      return {
+        config: {
+          organizer: 'আয়োজনে: পাঁচবিবি এক্সপ্রেস',
+          venue: 'ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।',
+          heroTitle: 'পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১',
+          heroSlogan: 'মাদক নয়, খেলাধুলা হোক তারুণ্যের প্রথম পছন্দ!',
+          heroBadge: 'সিজন-১ • নকআউট ও রাউন্ড-রবিন',
+          logoUrl: 'logo.png',
+          guestUrl: 'https://placehold.co/180x220/064e3b/e2e8f0?text=Guest',
+          statTeams: '৩২',
+          statGroups: '৮',
+          statMatches: '৬৩',
+          charityTitle: 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
+          charityDesc: 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
+        },
+        live: {
+          meta: 'কোর্ট 1 • গ্রুপ A',
+          teamAId: 'T1',
+          teamBId: 'T2',
+          scoreA: 16,
+          scoreB: 20,
+          setNo: 1,
+          serve: 'A',
+          history: [],
+          winner: ''
+        },
+        teams,
+        sponsors: [
+          { name: 'পাঁচবিবি এক্সপ্রেস', tagline: 'স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=Panchbibi', link: 'https://panchbibi.express' },
+          { name: 'ফিলজোন ফ্যাশন', tagline: 'প্রিমিয়াম লাইফস্টাইল ও স্পোর্টস কালেকশন', logo: 'https://placehold.co/160x80/0f172a/38bdf8?text=FeelZone', link: 'https://feelzonebd.com' }
+        ],
+        schedule: [
+          { stage: 'গ্রুপ A', court: 'কোর্ট ১', teamAId: 'T1', teamBId: 'T2', time: 'সন্ধ্যা ৬:০০', status: 'চলমান' },
+          { stage: 'গ্রুপ B', court: 'কোর্ট ২', teamAId: 'T5', teamBId: 'T6', time: 'সন্ধ্যা ৬:৩০', status: 'আসন্ন' },
+          { stage: 'গ্রুপ C', court: 'কোর্ট ১', teamAId: 'T9', teamBId: 'T10', time: 'সন্ধ্যা ৭:০০', status: 'আসন্ন' },
+          { stage: 'গ্রুপ D', court: 'কোর্ট ২', teamAId: 'T13', teamBId: 'T14', time: 'সন্ধ্যা ৭:৩০', status: 'আসন্ন' }
+        ]
+      };
+    }
+
+    let state = createDefaultState();
+
+    // ---------- Supabase sync ----------
+    // সব ডেটা একটি সারিতে (tournament_state, id = 1) jsonb হিসেবে থাকে।
+    // পাবলিক সবাই পড়তে পারে, শুধু লগইন করা অ্যাডমিন লিখতে পারে (RLS দিয়ে নিয়ন্ত্রিত)।
+    async function loadState() {
+      const { data, error } = await sb
+        .from('tournament_state')
+        .select('data')
+        .eq('id', 1)
+        .single();
+      if (error) { console.error(error); return; }
+      if (data && data.data && Object.keys(data.data).length) {
+        state = Object.assign(createDefaultState(), data.data);
+      }
+    }
+
+    function subscribeRealtime() {
+      sb.channel('tournament-live')
+        .on('postgres_changes',
+          { event: 'UPDATE', schema: 'public', table: 'tournament_state', filter: 'id=eq.1' },
+          payload => {
+            if (adminUnlocked) return; // অ্যাডমিন নিজের পরিবর্তন নিজে দেখে
+            state = Object.assign(createDefaultState(), payload.new.data);
+            renderAll();
+          })
+        .subscribe();
+    }
+
+    async function pushState() {
+      if (!adminUnlocked) return;
+      const { error } = await sb
+        .from('tournament_state')
+        .update({ data: state, updated_at: new Date().toISOString() })
+        .eq('id', 1);
+      if (error) showToast('সেভ ব্যর্থ: ' + error.message);
+    }
+
+    function saveState() {
+      renderAll();
+      // দ্রুত পরপর ক্লিকে বারবার সেভ না করে ৩০০ms পরে একবার পাঠাও
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(pushState, 300);
+    }
+
+    async function init() {
+      renderAll();
+      const { data: sess } = await sb.auth.getSession();
+      adminUnlocked = !!sess.session;
+      await loadState();
+      renderAll();
+      subscribeRealtime();
+    }
+
+    function getTeam(id) {
+      return state.teams.find(t => t.id === id) || { name: 'TBD', players: '', group: '-', pts: 0 };
+    }
+
+    function renderConfig() {
+      const c = state.config;
+      document.title = c.heroTitle;
+      document.getElementById('pub-organizer').textContent = c.organizer;
+      document.getElementById('pub-header-venue').textContent = c.venue;
+      document.getElementById('pub-hero-title').textContent = c.heroTitle;
+      document.getElementById('pub-hero-slogan').textContent = c.heroSlogan;
+      document.getElementById('pub-hero-badge').textContent = c.heroBadge;
+      document.getElementById('pub-hero-venue').textContent = c.venue;
+      const hLogo = document.getElementById('pub-header-logo');
+      hLogo.style.display = 'block';
+      hLogo.src = c.logoUrl || 'logo.png';
+      document.getElementById('pub-hero-guest').src = c.guestUrl || 'https://placehold.co/180x220/064e3b/e2e8f0?text=Guest';
+      document.getElementById('stat-teams').textContent = c.statTeams;
+      document.getElementById('stat-groups').textContent = c.statGroups;
+      document.getElementById('stat-matches').textContent = c.statMatches;
+      document.getElementById('sch-total-matches').textContent = c.statMatches;
+      document.getElementById('pub-format-title').textContent = `টুর্নামেন্ট ফরম্যাট (${c.statMatches}টি ম্যাচ)`;
+      const chTitle = document.getElementById('pub-charity-title');
+      if (chTitle) chTitle.textContent = c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা';
+      const chDesc = document.getElementById('pub-charity-desc');
+      if (chDesc) chDesc.textContent = c.charityDesc || 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।';
+
+      const lp = document.getElementById('cfg-logo-preview');
+      if (lp) lp.src = c.logoUrl || 'logo.png';
+      const gp = document.getElementById('cfg-guest-preview');
+      if (gp) gp.src = c.guestUrl || 'https://placehold.co/90x110/064e3b/e2e8f0?text=Guest';
+
+      const map = {
+        'cfg-organizer': c.organizer,
+        'cfg-venue': c.venue,
+        'cfg-hero-title': c.heroTitle,
+        'cfg-hero-slogan': c.heroSlogan,
+        'cfg-hero-badge': c.heroBadge,
+        'cfg-logo-url': (c.logoUrl && !c.logoUrl.startsWith('data:')) ? c.logoUrl : '',
+        'cfg-guest-url': (c.guestUrl && !c.guestUrl.startsWith('data:')) ? c.guestUrl : '',
+        'cfg-stat-teams': c.statTeams,
+        'cfg-stat-groups': c.statGroups,
+        'cfg-stat-matches': c.statMatches,
+        'cfg-charity-title': c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
+        'cfg-charity-desc': c.charityDesc || 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val || '';
+      });
+    }
+
+    function saveSiteConfig() {
+      const logoInput = document.getElementById('cfg-logo-url').value.trim();
+      const guestInput = document.getElementById('cfg-guest-url').value.trim();
+      state.config = {
+        organizer: document.getElementById('cfg-organizer').value.trim(),
+        venue: document.getElementById('cfg-venue').value.trim(),
+        heroTitle: document.getElementById('cfg-hero-title').value.trim(),
+        heroSlogan: document.getElementById('cfg-hero-slogan').value.trim(),
+        heroBadge: document.getElementById('cfg-hero-badge').value.trim(),
+        logoUrl: uploadedSiteLogo || logoInput || state.config.logoUrl || 'logo.png',
+        guestUrl: uploadedGuestPhoto || guestInput || state.config.guestUrl || 'https://placehold.co/180x220/064e3b/e2e8f0?text=Guest',
+        statTeams: document.getElementById('cfg-stat-teams').value.trim(),
+        statGroups: document.getElementById('cfg-stat-groups').value.trim(),
+        statMatches: document.getElementById('cfg-stat-matches').value.trim(),
+        charityTitle: document.getElementById('cfg-charity-title').value.trim(),
+        charityDesc: document.getElementById('cfg-charity-desc').value.trim()
+      };
+      uploadedSiteLogo = '';
+      uploadedGuestPhoto = '';
+      saveState();
+      showToast('ড্যাশবোর্ডের সব তথ্য, লোগো ও গেস্ট ফটো সেভ হয়েছে!');
+    }
+
+    function switchTab(tab) {
+      ['home', 'schedule', 'live', 'points', 'register', 'admin'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
+      });
+      ['home', 'schedule', 'points', 'register'].forEach(n => {
+        const el = document.getElementById('nav-' + n);
+        if (n === tab) {
+          el.className = 'nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#064e3b] bg-emerald-50 mx-1';
+        } else {
+          el.className = 'nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 mx-1';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAdminGate() {
+      if (adminUnlocked) { switchTab('admin'); return; }
+      document.getElementById('admin-password').value = '';
+      document.getElementById('pin-error').classList.add('hidden');
+      document.getElementById('pin-modal').classList.remove('hidden');
+    }
+    function closePinModal() { document.getElementById('pin-modal').classList.add('hidden'); }
+    async function verifyAdminPin() {
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        document.getElementById('pin-error').classList.remove('hidden');
+        return;
+      }
+      adminUnlocked = true;
+      document.getElementById('admin-password').value = '';
+      closePinModal();
+      switchTab('admin');
+      showToast('অ্যাডমিন প্যানেল আনলক হয়েছে');
+    }
+
+
+    function renderLive() {
+      const l = state.live;
+      const a = getTeam(l.teamAId), b = getTeam(l.teamBId);
+
+      document.getElementById('home-live-meta').textContent = l.meta;
+      document.getElementById('home-team-a').textContent = a.name;
+      document.getElementById('home-team-b').textContent = b.name;
+      document.getElementById('home-logo-a').src = a.logo || 'https://placehold.co/64x64/064e3b/ffffff?text=' + encodeURIComponent((a.name || 'A').charAt(0));
+      document.getElementById('home-logo-b').src = b.logo || 'https://placehold.co/64x64/0f172a/ffffff?text=' + encodeURIComponent((b.name || 'B').charAt(0));
+      document.getElementById('home-score-a').textContent = l.scoreA;
+      document.getElementById('home-score-b').textContent = l.scoreB;
+      document.getElementById('home-set-no').textContent = 'সেট ' + l.setNo;
+
+      document.getElementById('live-meta').textContent = l.meta;
+      document.getElementById('live-team-a').textContent = a.name;
+      document.getElementById('live-players-a').textContent = a.players;
+      document.getElementById('live-logo-a').src = a.logo || 'https://placehold.co/80x80/064e3b/ffffff?text=' + encodeURIComponent((a.name || 'A').charAt(0));
+      const socA = document.getElementById('live-social-a');
+      if (a.social && a.social !== '#') { socA.href = a.social; socA.classList.remove('hidden'); } else { socA.classList.add('hidden'); }
+
+      document.getElementById('live-team-b').textContent = b.name;
+      document.getElementById('live-players-b').textContent = b.players;
+      document.getElementById('live-logo-b').src = b.logo || 'https://placehold.co/80x80/0f172a/ffffff?text=' + encodeURIComponent((b.name || 'B').charAt(0));
+      const socB = document.getElementById('live-social-b');
+      if (b.social && b.social !== '#') { socB.href = b.social; socB.classList.remove('hidden'); } else { socB.classList.add('hidden'); }
+
+      document.getElementById('live-score-a').textContent = l.scoreA;
+      document.getElementById('live-score-b').textContent = l.scoreB;
+      document.getElementById('live-set').textContent = 'সেট ' + l.setNo;
+      document.getElementById('live-serve-a').classList.toggle('invisible', l.serve !== 'A');
+      document.getElementById('live-serve-b').classList.toggle('invisible', l.serve !== 'B');
+      document.getElementById('live-history').textContent = l.history.length ? 'সেট স্কোর: ' + l.history.join(' | ') : 'ম্যাচ চলছে';
+      const homeWinBanner = document.getElementById('home-winner-banner');
+      const winBanner = document.getElementById('live-winner-banner');
+      if (l.winner) {
+        const winText = '🏆 ম্যাচ জয়ী: ' + l.winner + ' 🎉';
+        if (homeWinBanner) {
+          homeWinBanner.textContent = winText;
+          homeWinBanner.classList.remove('hidden');
+        }
+        if (winBanner) {
+          winBanner.textContent = winText;
+          winBanner.classList.remove('hidden');
+        }
+      } else {
+        if (homeWinBanner) homeWinBanner.classList.add('hidden');
+        if (winBanner) winBanner.classList.add('hidden');
+      }
+    }
+
+    function renderGroups() {
+      const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      document.getElementById('groups-grid').innerHTML = groups.map(g => {
+        const list = state.teams.filter(t => t.group === g).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80">
+            <div class="bg-[#064e3b] text-white px-3.5 py-2 flex items-center justify-between text-xs font-bold">
+              <span>গ্রুপ ${g}</span>
+              <span class="text-emerald-200 font-normal">পয়েন্ট</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${list.map((t, i) => `
+                <div class="px-3.5 py-2 flex items-center justify-between text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-4 font-bold ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">${i + 1}</span>
+                    <img src="${t.logo || 'https://placehold.co/40x40/064e3b/ffffff?text=' + encodeURIComponent((t.name || 'T').charAt(0))}" alt="${t.name}" class="w-6 h-6 rounded-full object-cover border border-slate-200 shrink-0" />
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-800 truncate">${t.name}</div>
+                      <div class="text-[10px] text-slate-500 truncate">${t.players || ''}</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-[#064e3b] font-extrabold shrink-0">${t.pts || 0}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderSchedule() {
+      const list = state.schedule || [];
+      document.getElementById('schedule-list').innerHTML = list.length ? list.map(m => {
+        const a = getTeam(m.teamAId), b = getTeam(m.teamBId);
+        const badge = m.status === 'চলমান' ? 'bg-rose-100 text-rose-700' : m.status === 'সম্পন্ন' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600';
+        return `
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-[#064e3b]">${m.stage} • ${m.court}</span>
+              <span class="px-2 py-0.5 rounded-full font-bold ${badge}">${m.status}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-bold text-slate-900">
+              <span class="truncate max-w-[42%]">${a.name}</span>
+              <span class="text-xs text-slate-400">VS</span>
+              <span class="truncate max-w-[42%] text-right">${b.name}</span>
+            </div>
+            <div class="text-[11px] text-slate-500">🕒 ${m.time}</div>
+          </div>`;
+      }).join('') : '<div class="text-center text-xs text-slate-500 py-8">এখনও কোনো ম্যাচ যোগ করা হয়নি</div>';
+
+      const admList = document.getElementById('admin-schedule-list');
+      if (admList) {
+        admList.innerHTML = list.map((m, i) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <span class="truncate"><b>${m.stage}</b>: ${getTeam(m.teamAId).name} vs ${getTeam(m.teamBId).name} (${m.status})</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="editScheduleMatch(${i})" class="text-emerald-700 font-bold hover:underline">এডিট</button>
+              <button onclick="deleteScheduleMatch(${i})" class="text-rose-600 font-bold hover:underline">মুছুন</button>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    function saveScheduleMatch() {
+      const stage = document.getElementById('sch-stage').value.trim() || 'গ্রুপ পর্ব';
+      const court = document.getElementById('sch-court').value.trim() || 'কোর্ট ১';
+      const time = document.getElementById('sch-time').value.trim() || 'সন্ধ্যা ৬:০০';
+      const teamAId = document.getElementById('sch-team-a').value;
+      const teamBId = document.getElementById('sch-team-b').value;
+      const status = document.getElementById('sch-status').value;
+
+      if (!state.schedule) state.schedule = [];
+      const item = { stage, court, time, teamAId, teamBId, status };
+
+      if (editingScheduleIdx >= 0) {
+        state.schedule[editingScheduleIdx] = item;
+        cancelEditSchedule();
+        saveState();
+        showToast('ম্যাচের সময়সূচী আপডেট হয়েছে!');
+      } else {
+        state.schedule.push(item);
+        ['sch-stage', 'sch-court', 'sch-time'].forEach(id => document.getElementById(id).value = '');
+        saveState();
+        showToast('নতুন ম্যাচ সময়সূচীতে যোগ হয়েছে!');
+      }
+    }
+
+    function editScheduleMatch(i) {
+      const m = state.schedule[i];
+      if (!m) return;
+      editingScheduleIdx = i;
+      document.getElementById('sch-stage').value = m.stage || '';
+      document.getElementById('sch-court').value = m.court || '';
+      document.getElementById('sch-time').value = m.time || '';
+      document.getElementById('sch-team-a').value = m.teamAId || state.teams[0].id;
+      document.getElementById('sch-team-b').value = m.teamBId || state.teams[1].id;
+      document.getElementById('sch-status').value = m.status || 'আসন্ন';
+      document.getElementById('sch-save-btn').textContent = 'ম্যাচ আপডেট করো';
+      document.getElementById('sch-cancel-btn').classList.remove('hidden');
+      document.getElementById('sch-edit-badge').classList.remove('hidden');
+    }
+
+    function cancelEditSchedule() {
+      editingScheduleIdx = -1;
+      ['sch-stage', 'sch-court', 'sch-time'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('sch-status').value = 'আসন্ন';
+      document.getElementById('sch-save-btn').textContent = 'ম্যাচ যোগ করো';
+      document.getElementById('sch-cancel-btn').classList.add('hidden');
+      document.getElementById('sch-edit-badge').classList.add('hidden');
+    }
+
+    function deleteScheduleMatch(i) {
+      if (editingScheduleIdx === i) cancelEditSchedule();
+      else if (editingScheduleIdx > i) editingScheduleIdx--;
+      state.schedule.splice(i, 1);
+      saveState();
+      showToast('ম্যাচটি সময়সূচী থেকে মুছে ফেলা হয়েছে');
+    }
+
+    function autoSeedSuper8() {
+      showToast('প্রতি গ্রুপের শীর্ষ ১টি দল নিয়ে সুপার-৮ প্রস্তুত হয়েছে');
+      switchTab('points');
+    }
+
+    function renderSponsors() {
+      const list = state.sponsors.length ? state.sponsors : [{ name: 'স্পন্সর স্পেস', tagline: 'অ্যাডমিন থেকে যুক্ত করুন', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=AD', link: '#' }];
+      const cur = list[spIdx % list.length];
+      document.getElementById('sponsor-banner-name').textContent = cur.name;
+      document.getElementById('sponsor-banner-tag').textContent = cur.tagline || '';
+      document.getElementById('sponsor-banner-logo').src = cur.logo || 'https://placehold.co/160x80/064e3b/ffffff?text=AD';
+      document.getElementById('sponsor-banner-link').href = cur.link || '#';
+
+      document.getElementById('sponsor-marquee').textContent = list.map(s => `🏸 ${s.name}: ${s.tagline || ''}`).join('     •     ');
+
+      document.getElementById('live-sponsor-grid').innerHTML = list.map(s => `
+        <a href="${s.link || '#'}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition">
+          <img src="${s.logo || 'https://placehold.co/80x50/064e3b/ffffff?text=AD'}" alt="${s.name}" class="h-10 w-14 object-contain rounded bg-white border border-slate-200 p-0.5 shrink-0" />
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">${s.name}</div>
+            <div class="text-[11px] text-slate-500 truncate">${s.tagline || ''}</div>
+          </div>
+        </a>`).join('');
+
+      document.getElementById('admin-sponsor-list').innerHTML = state.sponsors.map((s, idx) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${s.logo || 'https://placehold.co/60x40/064e3b/ffffff?text=AD'}" alt="${s.name}" class="h-7 w-10 object-contain rounded bg-white border border-slate-200 shrink-0" />
+            <span class="truncate pr-2"><b>${s.name}</b> — ${s.tagline || ''}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editSponsor(${idx})" class="text-emerald-700 font-bold hover:underline">এডিট</button>
+            <button onclick="removeSponsor(${idx})" class="text-rose-600 font-bold hover:underline">মুছুন</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderAdminSelects() {
+      const opts = state.teams.map(t => `<option value="${t.id}">${t.name} (গ্রুপ ${t.group})</option>`).join('');
+      const sa = document.getElementById('adm-team-a');
+      const sb = document.getElementById('adm-team-b');
+      const se = document.getElementById('adm-edit-team-id');
+      const schA = document.getElementById('sch-team-a');
+      const schB = document.getElementById('sch-team-b');
+      const prevEditId = se.value || state.teams[0].id;
+
+      sa.innerHTML = opts; sb.innerHTML = opts; se.innerHTML = opts;
+      if (schA && schB) {
+        const prevSchA = schA.value || state.teams[0].id;
+        const prevSchB = schB.value || state.teams[1].id;
+        schA.innerHTML = opts; schB.innerHTML = opts;
+        schA.value = prevSchA; schB.value = prevSchB;
+      }
+      sa.value = state.live.teamAId; sb.value = state.live.teamBId; se.value = prevEditId;
+
+      if (document.activeElement !== document.getElementById('adm-meta')) document.getElementById('adm-meta').value = state.live.meta;
+      if (document.activeElement !== document.getElementById('adm-set')) document.getElementById('adm-set').value = state.live.setNo;
+
+      const inScoreA = document.getElementById('adm-score-a');
+      const inScoreB = document.getElementById('adm-score-b');
+      if (inScoreA && document.activeElement !== inScoreA) inScoreA.value = state.live.scoreA;
+      if (inScoreB && document.activeElement !== inScoreB) inScoreB.value = state.live.scoreB;
+
+      sa.onchange = () => { state.live.teamAId = sa.value; saveState(); };
+      sb.onchange = () => { state.live.teamBId = sb.value; saveState(); };
+      document.getElementById('adm-meta').oninput = e => { state.live.meta = e.target.value; saveState(); };
+      document.getElementById('adm-set').oninput = e => { state.live.setNo = Math.max(1, Number(e.target.value) || 1); saveState(); };
+
+      loadTeamForEdit(se.value);
+      renderAdminTeamList();
+    }
+
+    function renderAdminTeamList() {
+      const container = document.getElementById('adm-team-quick-list');
+      if (!container) return;
+      container.innerHTML = state.teams.map(t => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${t.logo || 'https://placehold.co/40x40/064e3b/ffffff?text=' + encodeURIComponent((t.name || 'T').charAt(0))}" alt="${t.name}" class="w-6 h-6 rounded-full object-cover border border-slate-200 shrink-0" />
+            <span class="font-bold text-[#064e3b]">[${t.group}]</span>
+            <span class="font-semibold text-slate-800 truncate">${t.name}</span>
+          </div>
+          <button type="button" onclick="selectTeamToEdit('${t.id}')" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold hover:bg-emerald-200 shrink-0">এডিট</button>
+        </div>
+      `).join('');
+    }
+
+    function selectTeamToEdit(id) {
+      const se = document.getElementById('adm-edit-team-id');
+      if (se) se.value = id;
+      loadTeamForEdit(id);
+      const nameInput = document.getElementById('adm-edit-team-name');
+      if (nameInput) {
+        nameInput.focus();
+        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function loadTeamForEdit(id) {
+      const t = getTeam(id);
+      if (document.activeElement !== document.getElementById('adm-edit-team-name')) document.getElementById('adm-edit-team-name').value = t.name || '';
+      if (document.activeElement !== document.getElementById('adm-edit-team-players')) document.getElementById('adm-edit-team-players').value = t.players || '';
+      if (document.activeElement !== document.getElementById('adm-edit-team-pts')) document.getElementById('adm-edit-team-pts').value = t.pts || 0;
+      if (document.activeElement !== document.getElementById('adm-edit-team-logo')) document.getElementById('adm-edit-team-logo').value = (t.logo && !t.logo.startsWith('data:')) ? t.logo : '';
+      if (document.activeElement !== document.getElementById('adm-edit-team-social')) document.getElementById('adm-edit-team-social').value = t.social || '';
+      const preview = document.getElementById('adm-team-logo-preview');
+      if (preview) preview.src = t.logo || 'https://placehold.co/80x80/064e3b/ffffff?text=TEAM';
+      uploadedTeamLogo = '';
+      const fileIn = document.getElementById('adm-team-logo-file');
+      if (fileIn) fileIn.value = '';
+    }
+
+    function saveTeamEdit() {
+      const id = document.getElementById('adm-edit-team-id').value;
+      const t = state.teams.find(x => x.id === id);
+      if (!t) return;
+      t.name = document.getElementById('adm-edit-team-name').value.trim() || t.name;
+      t.players = document.getElementById('adm-edit-team-players').value.trim();
+      t.pts = Math.max(0, parseInt(document.getElementById('adm-edit-team-pts').value, 10) || 0);
+      const logoUrl = document.getElementById('adm-edit-team-logo').value.trim();
+      t.logo = uploadedTeamLogo || logoUrl || t.logo || '';
+      t.social = document.getElementById('adm-edit-team-social').value.trim();
+      uploadedTeamLogo = '';
+      saveState();
+      showToast('দলের তথ্য, লোগো ও সোশ্যাল লিংক আপডেট হয়েছে!');
+    }
+
+    function changeScore(side, d) {
+      if (side === 'a') { state.live.scoreA = Math.max(0, state.live.scoreA + d); state.live.serve = 'A'; }
+      else { state.live.scoreB = Math.max(0, state.live.scoreB + d); state.live.serve = 'B'; }
+      checkAutoSetWin();
+      saveState();
+    }
+    function setDirectScore(side, val) {
+      const num = Math.max(0, parseInt(val, 10) || 0);
+      if (side === 'a') { state.live.scoreA = num; state.live.serve = 'A'; }
+      else { state.live.scoreB = num; state.live.serve = 'B'; }
+      checkAutoSetWin();
+      saveState();
+    }
+
+    function checkAutoSetWin() {
+      const a = state.live.scoreA;
+      const b = state.live.scoreB;
+      const aWon = (a >= 21 && a - b >= 2) || a >= 30;
+      const bWon = (b >= 21 && b - a >= 2) || b >= 30;
+
+      if (aWon || bWon) {
+        const winnerTeam = getTeam(aWon ? state.live.teamAId : state.live.teamBId);
+        state.live.history.push(`S${state.live.setNo}: ${a}-${b}`);
+        winnerTeam.pts = (winnerTeam.pts || 0) + 2;
+        state.live.setNo += 1;
+        state.live.scoreA = 0;
+        state.live.scoreB = 0;
+        showToast(`🏆 ${winnerTeam.name} সেট জিতেছে! অটো +2 পয়েন্ট যোগ হয়েছে`);
+      }
+    }
+
+    function switchServe() { state.live.serve = state.live.serve === 'A' ? 'B' : 'A'; saveState(); }
+    function saveNextSet() {
+      state.live.history.push(`S${state.live.setNo}: ${state.live.scoreA}-${state.live.scoreB}`);
+      if (state.live.scoreA > state.live.scoreB) getTeam(state.live.teamAId).pts += 2;
+      else if (state.live.scoreB > state.live.scoreA) getTeam(state.live.teamBId).pts += 2;
+      state.live.setNo += 1; state.live.scoreA = 0; state.live.scoreB = 0;
+      saveState();
+      showToast('সেট সেভ ও পয়েন্ট যোগ হয়েছে');
+    }
+    function declareMatchWinner(side) {
+      const winnerTeam = getTeam(side === 'a' ? state.live.teamAId : state.live.teamBId);
+      state.live.winner = winnerTeam.name;
+      state.live.history.push(`S${state.live.setNo}: ${state.live.scoreA}-${state.live.scoreB} (ফাইনাল)`);
+      winnerTeam.pts = (winnerTeam.pts || 0) + 2;
+      saveState();
+      showToast(`🏆 ${winnerTeam.name} ম্যাচ জয়ী! (+2 পয়েন্ট যোগ হয়েছে)`);
+    }
+    function resetMatch() { state.live.scoreA = 0; state.live.scoreB = 0; state.live.setNo = 1; state.live.history = []; state.live.winner = ''; saveState(); showToast('ম্যাচ রিসেট হয়েছে'); }
+
+    function addSponsor() {
+      const name = document.getElementById('sp-name').value.trim();
+      if (!name) { showToast('স্পন্সরের নাম দিন'); return; }
+      const logoUrl = document.getElementById('sp-logo').value.trim();
+      const sponsorData = {
+        name,
+        logo: uploadedSponsorLogo || logoUrl || 'https://placehold.co/160x80/064e3b/ffffff?text=AD',
+        tagline: document.getElementById('sp-tag').value.trim(),
+        link: document.getElementById('sp-link').value.trim() || '#'
+      };
+
+      if (editingSponsorIdx >= 0) {
+        state.sponsors[editingSponsorIdx] = sponsorData;
+        cancelEditSponsor();
+        saveState();
+        showToast('স্পন্সর আপডেট হয়েছে');
+      } else {
+        state.sponsors.push(sponsorData);
+        ['sp-name', 'sp-logo', 'sp-tag', 'sp-link'].forEach(id => document.getElementById(id).value = '');
+        resetSponsorPreview();
+        saveState();
+        showToast('স্পন্সর যোগ হয়েছে');
+      }
+    }
+
+    function editSponsor(i) {
+      const s = state.sponsors[i];
+      if (!s) return;
+      editingSponsorIdx = i;
+      document.getElementById('sp-name').value = s.name || '';
+      document.getElementById('sp-logo').value = (s.logo && !s.logo.startsWith('data:')) ? s.logo : '';
+      uploadedSponsorLogo = (s.logo && s.logo.startsWith('data:')) ? s.logo : '';
+      document.getElementById('sp-logo-preview').src = s.logo || 'https://placehold.co/120x64/064e3b/ffffff?text=LOGO';
+      document.getElementById('sp-tag').value = s.tagline || '';
+      document.getElementById('sp-link').value = (s.link && s.link !== '#') ? s.link : '';
+      document.getElementById('sp-save-btn').textContent = 'স্পন্সর আপডেট করো';
+      document.getElementById('sp-cancel-btn').classList.remove('hidden');
+      document.getElementById('sp-edit-badge').classList.remove('hidden');
+      document.getElementById('sp-name').focus();
+    }
+
+    function cancelEditSponsor() {
+      editingSponsorIdx = -1;
+      ['sp-name', 'sp-logo', 'sp-tag', 'sp-link'].forEach(id => document.getElementById(id).value = '');
+      resetSponsorPreview();
+      document.getElementById('sp-save-btn').textContent = 'স্পন্সর যোগ করো';
+      document.getElementById('sp-cancel-btn').classList.add('hidden');
+      document.getElementById('sp-edit-badge').classList.add('hidden');
+    }
+
+    function removeSponsor(i) {
+      if (editingSponsorIdx === i) cancelEditSponsor();
+      else if (editingSponsorIdx > i) editingSponsorIdx--;
+      state.sponsors.splice(i, 1);
+      saveState();
+      showToast('স্পন্সর মুছে ফেলা হয়েছে');
+    }
+
+    function toggleSponsorBreak(show) {
+      const m = document.getElementById('sponsor-break-modal');
+      if (show && state.sponsors.length) {
+        const cur = state.sponsors[spIdx % state.sponsors.length];
+        document.getElementById('break-name').textContent = cur.name;
+        document.getElementById('break-tag').textContent = cur.tagline || '';
+        document.getElementById('break-logo').src = cur.logo || 'https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR';
+      }
+      m.classList.toggle('hidden', !show);
+    }
+
+    async function submitTeamReg(e) {
+      e.preventDefault();
+      const row = {
+        team_name: document.getElementById('reg-team').value.trim(),
+        player1: document.getElementById('reg-p1').value.trim(),
+        player2: document.getElementById('reg-p2').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim(),
+        logo_url: document.getElementById('reg-logo').value.trim() || null,
+        social_url: document.getElementById('reg-social').value.trim() || null
+      };
+      // নিবন্ধন আলাদা টেবিলে জমা হয় (পাবলিক insert, পাবলিক read নয়)
+      const { error } = await sb.from('registrations').insert(row);
+      if (error) {
+        showToast('নিবন্ধন ব্যর্থ হয়েছে, আবার চেষ্টা করুন');
+        return;
+      }
+      e.target.reset();
+      showToast('দলের নিবন্ধন সফলভাবে জমা হয়েছে!');
+      switchTab('home');
+    }
+
+
+    function exportAllJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'badminton-tournament-backup.json';
+      a.click();
+    }
+
+    function resetEverything() {
+      if (!confirm('সব ডেটা ডিফল্টে রিসেট করতে চান?')) return;
+      state = createDefaultState();
+      saveState();
+      showToast('সব ডেটা রিসেট হয়েছে');
+    }
+
+    function renderAll() {
+      renderConfig();
+      renderLive();
+      renderGroups();
+      renderSchedule();
+      renderSponsors();
+      renderAdminSelects();
+    }
+
+    setInterval(() => { spIdx++; renderSponsors(); }, 6000);
+    init();
+  </script>
+</body>
+</html>
