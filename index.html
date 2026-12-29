@@ -161,39 +161,97 @@
         </button>
       </div>
 
-      <!-- Current Live Match Card -->
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80">
-        <div class="bg-[#e11d48] text-white px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-semibold">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-            চলমান লাইভ ম্যাচ
+      <!-- Current Live Match / Opening Announcement / Ads Slot Card -->
+      <div id="home-live-card" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80">
+        <!-- Mode: LIVE SCORE -->
+        <div id="home-live-score-content" class="hidden">
+          <div class="bg-[#e11d48] text-white px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-semibold">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              চলমান লাইভ ম্যাচ
+            </div>
+            <div id="home-live-meta" class="text-[11px] sm:text-xs text-rose-100">কোর্ট 1 • গ্রুপ A</div>
           </div>
-          <div id="home-live-meta" class="text-[11px] sm:text-xs text-rose-100">কোর্ট 1 • গ্রুপ A</div>
+          <div class="p-4 sm:p-5">
+            <div class="grid grid-cols-11 items-center text-center gap-2">
+              <div onclick="openTeamProfile(state.live.teamAId)" role="button" tabindex="0" title="টিম প্রোফাইল দেখুন" onkeydown="if(event.key==='Enter'||event.key===' '){openTeamProfile(state.live.teamAId);}" class="col-span-4 space-y-1 cursor-pointer hover:opacity-85 transition">
+                <img id="home-logo-a" src="https://placehold.co/64x64/064e3b/ffffff?text=A" alt="Team A" class="w-10 h-10 mx-auto rounded-full object-cover border border-emerald-200 bg-emerald-50" />
+                <div id="home-team-a" class="text-sm sm:text-base font-bold text-slate-800 truncate underline-offset-2 hover:underline">পাঁচবিবি কিংস</div>
+                <div id="home-score-a" class="text-3xl sm:text-4xl font-extrabold text-[#064e3b] tabular-nums">16</div>
+              </div>
+              <div class="col-span-3 space-y-1">
+                <div class="text-xs font-bold text-slate-400">VS</div>
+                <div id="home-set-no" class="text-xs font-semibold text-slate-500">সেট 1</div>
+              </div>
+              <div onclick="openTeamProfile(state.live.teamBId)" role="button" tabindex="0" title="টিম প্রোফাইল দেখুন" onkeydown="if(event.key==='Enter'||event.key===' '){openTeamProfile(state.live.teamBId);}" class="col-span-4 space-y-1 cursor-pointer hover:opacity-85 transition">
+                <img id="home-logo-b" src="https://placehold.co/64x64/0f172a/ffffff?text=B" alt="Team B" class="w-10 h-10 mx-auto rounded-full object-cover border border-slate-200 bg-slate-50" />
+                <div id="home-team-b" class="text-sm sm:text-base font-bold text-slate-800 truncate underline-offset-2 hover:underline">বালিঘাটা স্ম্যাশার্স</div>
+                <div id="home-score-b" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">20</div>
+              </div>
+            </div>
+            <div id="home-winner-banner" class="hidden mt-3.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-amber-500 text-amber-950 font-extrabold text-sm sm:text-base text-center shadow-md animate-pulse"></div>
+            <button
+              onclick="switchTab('live')"
+              class="mt-4 w-full py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[#064e3b] font-bold text-sm transition"
+            >
+              লাইভ স্কোরবোর্ড দেখুন →
+            </button>
+          </div>
         </div>
-        <div class="p-4 sm:p-5">
-          <div class="grid grid-cols-11 items-center text-center gap-2">
-            <div onclick="openTeamProfile(state.live.teamAId)" role="button" tabindex="0" title="টিম প্রোফাইল দেখুন" onkeydown="if(event.key==='Enter'||event.key===' '){openTeamProfile(state.live.teamAId);}" class="col-span-4 space-y-1 cursor-pointer hover:opacity-85 transition">
-              <img id="home-logo-a" src="https://placehold.co/64x64/064e3b/ffffff?text=A" alt="Team A" class="w-10 h-10 mx-auto rounded-full object-cover border border-emerald-200 bg-emerald-50" />
-              <div id="home-team-a" class="text-sm sm:text-base font-bold text-slate-800 truncate underline-offset-2 hover:underline">পাঁচবিবি কিংস</div>
-              <div id="home-score-a" class="text-3xl sm:text-4xl font-extrabold text-[#064e3b] tabular-nums">16</div>
+
+        <!-- Mode: UPCOMING (Jan 5, 2027 Opening Highlight) -->
+        <div id="home-live-upcoming-content">
+          <div class="bg-gradient-to-r from-[#064e3b] via-[#045d43] to-[#064e3b] text-white px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+              <span>উদ্বোধনী ঘোষণা</span>
             </div>
-            <div class="col-span-3 space-y-1">
-              <div class="text-xs font-bold text-slate-400">VS</div>
-              <div id="home-set-no" class="text-xs font-semibold text-slate-500">সেট 1</div>
+            <span id="home-up-date-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] sm:text-[11px] font-extrabold">৫ই জানুয়ারি ২০২৭</span>
+          </div>
+          <div class="p-4 sm:p-5 bg-gradient-to-br from-amber-50/60 via-white to-emerald-50/60 text-center space-y-3">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-[#064e3b] text-[11px] font-extrabold">
+              🎉 খেলা শুরু হতে যাচ্ছে
             </div>
-            <div onclick="openTeamProfile(state.live.teamBId)" role="button" tabindex="0" title="টিম প্রোফাইল দেখুন" onkeydown="if(event.key==='Enter'||event.key===' '){openTeamProfile(state.live.teamBId);}" class="col-span-4 space-y-1 cursor-pointer hover:opacity-85 transition">
-              <img id="home-logo-b" src="https://placehold.co/64x64/0f172a/ffffff?text=B" alt="Team B" class="w-10 h-10 mx-auto rounded-full object-cover border border-slate-200 bg-slate-50" />
-              <div id="home-team-b" class="text-sm sm:text-base font-bold text-slate-800 truncate underline-offset-2 hover:underline">বালিঘাটা স্ম্যাশার্স</div>
-              <div id="home-score-b" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">20</div>
+            <h3 id="home-up-title" class="text-base sm:text-lg font-extrabold text-[#064e3b] leading-snug">
+              আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!
+            </h3>
+            <p id="home-up-desc" class="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed max-w-xl mx-auto">
+              উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।
+            </p>
+            <div id="home-up-countdown" class="flex items-center justify-center gap-2 pt-0.5"></div>
+            <button
+              type="button"
+              onclick="switchTab('live')"
+              class="mt-1 w-full py-2.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 font-bold text-sm transition shadow-sm"
+            >
+              বিস্তারিত দেখুন →
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode: SPONSOR ADS SPOTLIGHT -->
+        <div id="home-live-ads-content" class="hidden">
+          <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-amber-950 px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-extrabold">
+            <div class="flex items-center gap-1.5">
+              <span>📢</span>
+              <span>স্পনসর স্পটলাইট • বিজ্ঞাপন</span>
+            </div>
+            <span id="home-ad-tier" class="px-2 py-0.5 rounded-full bg-[#064e3b] text-amber-300 text-[10px] font-bold">👑 টাইটেল স্পনসর</span>
+          </div>
+          <div class="p-4 sm:p-5 bg-gradient-to-br from-[#fffdf5] via-white to-emerald-50/70 text-center space-y-3">
+            <div class="h-20 w-40 mx-auto rounded-2xl bg-white border-2 border-amber-300 shadow-sm p-2 flex items-center justify-center">
+              <img id="home-ad-logo" src="https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR" alt="Sponsor Ad" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="space-y-1">
+              <h3 id="home-ad-name" class="text-base sm:text-lg font-extrabold text-[#064e3b]">পাঁচবিবি এক্সপ্রেস</h3>
+              <p id="home-ad-tag" class="text-xs sm:text-sm text-slate-600">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</p>
+            </div>
+            <div id="home-ad-dots" class="flex items-center justify-center gap-1.5"></div>
+            <div class="flex gap-2">
+              <a id="home-ad-link" href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#064e3b] to-emerald-700 text-amber-300 font-extrabold text-sm shadow-sm hover:opacity-95 transition">ভিজিট করুন ↗</a>
+              <button type="button" onclick="switchTab('live')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-bold text-xs transition">বিস্তারিত</button>
             </div>
           </div>
-          <div id="home-winner-banner" class="hidden mt-3.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-amber-500 text-amber-950 font-extrabold text-sm sm:text-base text-center shadow-md animate-pulse"></div>
-          <button
-            onclick="switchTab('live')"
-            class="mt-4 w-full py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[#064e3b] font-bold text-sm transition"
-          >
-            লাইভ স্কোরবোর্ড দেখুন →
-          </button>
         </div>
       </div>
 
@@ -349,7 +407,8 @@
 
     <!-- ==================== VIEW 3: LIVE SCOREBOARD ==================== -->
     <section id="view-live" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
+      <!-- Mode: LIVE SCORE CARD -->
+      <div id="live-tab-score-card" class="hidden bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
         <div class="bg-[#e11d48] text-white px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span> লাইভ স্কোরবোর্ড
@@ -397,6 +456,62 @@
 
           <div id="live-history" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 rounded-xl py-2 px-3 inline-block"></div>
           <div id="live-winner-banner" class="hidden mt-3 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-amber-500 text-amber-950 font-extrabold text-base sm:text-lg shadow-lg animate-pulse"></div>
+        </div>
+      </div>
+
+      <!-- Mode: UPCOMING OPENING MATCH SHOWCASE -->
+      <div id="live-tab-upcoming-card" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white shadow-xl border-2 border-amber-400/70">
+        <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 p-6 sm:p-8 text-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400 text-[#05382a] text-xs font-extrabold shadow-sm">
+            <span>🎉</span>
+            <span id="live-up-date-pill">৫ই জানুয়ারি ২০২৭</span>
+          </div>
+          <h2 id="live-up-title" class="text-2xl sm:text-3xl font-extrabold leading-snug text-white">
+            আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!
+          </h2>
+          <p id="live-up-desc" class="text-sm sm:text-base text-emerald-50 leading-relaxed max-w-lg mx-auto">
+            উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।
+          </p>
+          <div id="live-up-countdown" class="flex items-center justify-center gap-2.5 pt-1"></div>
+          <div class="text-xs text-amber-200 font-semibold">
+            📍 ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button type="button" onclick="switchTab('register')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#05382a] font-extrabold text-sm shadow-md transition">
+              📝 দল নিবন্ধন করুন
+            </button>
+            <button type="button" onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition">
+              📅 সময়সূচী দেখুন
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode: FULL SPONSOR ADS SPOTLIGHT -->
+      <div id="live-tab-ads-card" class="hidden rounded-2xl p-[2px] bg-gradient-to-br from-amber-400 via-yellow-300 to-emerald-500 shadow-lg">
+        <div class="bg-gradient-to-b from-[#fffdf5] via-white to-emerald-50/70 rounded-[14px] p-6 sm:p-8 text-center space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+            <span>📢</span> <span>অফিসিয়াল বিজ্ঞাপন • স্পনসর স্পটলাইট</span>
+          </div>
+          <div>
+            <span id="live-ad-tier" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-extrabold shadow-sm">👑 টাইটেল স্পনসর</span>
+          </div>
+          <div class="h-28 w-52 mx-auto rounded-2xl bg-white border-2 border-amber-300 p-3 flex items-center justify-center shadow-md">
+            <img id="live-ad-logo" src="https://placehold.co/200x100/064e3b/ffffff?text=SPONSOR" alt="Sponsor Ad" class="max-h-full max-w-full object-contain" />
+          </div>
+          <h2 id="live-ad-name" class="text-2xl font-extrabold text-[#064e3b]">পাঁচবিবি এক্সপ্রেস</h2>
+          <p id="live-ad-tag" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</p>
+          <div id="live-ad-dots" class="flex items-center justify-center gap-1.5"></div>
+          <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+            <a id="live-ad-link" href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#064e3b] to-emerald-700 text-amber-300 font-extrabold text-sm shadow-md hover:opacity-95 transition">
+              ভিজিট করুন ↗
+            </a>
+            <button type="button" onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+              সময়সূচী দেখুন
+            </button>
+          </div>
         </div>
       </div>
 
@@ -516,8 +631,49 @@
       <!-- 1. Live Score Control -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-[#064e3b]">১. লাইভ স্কোর কন্ট্রোল</h3>
-          <button onclick="switchTab('live')" class="text-xs font-bold text-emerald-700 hover:underline">লাইভ ভিউ দেখুন →</button>
+          <h3 class="text-base font-bold text-[#064e3b]">১. লাইভ স্কোর ও ডিসপ্লে কন্ট্রোল</h3>
+          <button onclick="switchTab('live')" class="text-xs font-bold text-emerald-700 hover:underline">ভিউ দেখুন →</button>
+        </div>
+
+        <!-- Display Mode Switcher -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-[#064e3b]">📺 লাইভ-এর জায়গায় পাবলিকে কী দেখাবে?</div>
+            <span id="adm-mode-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#064e3b] text-amber-300">উদ্বোধনী ঘোষণা চালু</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="adm-mode-btn-upcoming" onclick="setLiveDisplayMode('upcoming')" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition text-center">
+              🎉 ৫ই জানু.<br><span class="text-[10px] font-semibold opacity-90">উদ্বোধন</span>
+            </button>
+            <button type="button" id="adm-mode-btn-live" onclick="setLiveDisplayMode('live')" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition text-center">
+              🔴 লাইভ<br><span class="text-[10px] font-semibold opacity-90">স্কোরবোর্ড</span>
+            </button>
+            <button type="button" id="adm-mode-btn-ads" onclick="setLiveDisplayMode('ads')" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition text-center">
+              📢 বিজ্ঞাপন<br><span class="text-[10px] font-semibold opacity-90">Ads দেখান</span>
+            </button>
+          </div>
+
+          <!-- Upcoming Announcement Editor -->
+          <div id="adm-upcoming-settings" class="pt-2 border-t border-amber-200/80 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="adm-up-date-label" type="text" placeholder="তারিখ ব্যাজ (যেমন: ৫ই জানুয়ারি ২০২৭)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold" />
+              <input id="adm-up-date" type="date" value="2027-01-05" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold" />
+            </div>
+            <input id="adm-up-title" type="text" placeholder="শিরোনাম" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold" />
+            <textarea id="adm-up-desc" rows="2" placeholder="বিস্তারিত ঘোষণা" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs"></textarea>
+            <button type="button" onclick="saveLiveUpcomingSettings()" class="px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white text-xs font-bold transition">উদ্বোধনী ঘোষণা সেভ করো</button>
+          </div>
+
+          <!-- Ads Slot Settings -->
+          <div id="adm-ads-settings" class="hidden pt-2 border-t border-amber-200/80 space-y-2">
+            <label class="block text-[11px] font-bold text-slate-700">কোন স্পনসরের অ্যাড দেখাবে?</label>
+            <div class="flex gap-2">
+              <select id="adm-ad-sponsor-idx" onchange="saveLiveAdSelection(this.value)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold">
+                <option value="auto">🔄 সব স্পনসর অটো-রোটেট হবে</option>
+              </select>
+            </div>
+            <p class="text-[11px] text-slate-600">স্পনসর যোগ বা এডিট করতে নিচের <b>৪. স্পনসর অ্যাড ম্যানেজার</b> ব্যবহার করুন।</p>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -962,10 +1118,10 @@
           id="nav-live"
           class="relative w-14 h-14 rounded-full bg-[#064e3b] text-white shadow-lg shadow-emerald-900/30 border-4 border-white flex items-center justify-center text-xl hover:scale-105 transition"
         >
-          <span class="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-rose-500 border-2 border-white"></span>
-          📡
+          <span id="nav-live-dot" class="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-amber-400 border-2 border-white"></span>
+          <span id="nav-live-icon">🎉</span>
         </button>
-        <span class="text-[11px] font-bold text-[#064e3b] mt-0.5">লাইভ</span>
+        <span id="nav-live-label" class="text-[11px] font-bold text-[#064e3b] mt-0.5">৫ই জানু.</span>
       </div>
       <button onclick="switchTab('points')" id="nav-points" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 mx-1">
         <span class="text-lg leading-none">⊞</span>
@@ -1279,6 +1435,12 @@
           charityDesc: 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
         },
         live: {
+          displayMode: 'upcoming',
+          upcomingDateLabel: '৫ই জানুয়ারি ২০২৭',
+          upcomingDate: '2027-01-05',
+          upcomingTitle: 'আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!',
+          upcomingDesc: 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।',
+          adSponsorIdx: 'auto',
           meta: 'কোর্ট 1 • গ্রুপ A',
           teamAId: 'T1',
           teamBId: 'T2',
@@ -1501,10 +1663,217 @@
     }
 
 
+    function toBnDigits(val) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(val ?? '').replace(/\d/g, d => bn[d]);
+    }
+
+    function getLiveDisplayMode() {
+      const m = state.live && state.live.displayMode;
+      if (m === 'live' || m === 'ads' || m === 'upcoming') return m;
+      return 'upcoming';
+    }
+
+    function renderCountdownHtml(dateStr, darkTheme) {
+      const targetIso = `${dateStr || '2027-01-05'}T18:00:00+06:00`;
+      const diff = new Date(targetIso).getTime() - Date.now();
+      if (isNaN(diff) || diff <= 0) {
+        return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold ${darkTheme ? 'bg-amber-400/20 text-amber-200 border border-amber-300/40' : 'bg-emerald-100 text-[#064e3b] border border-emerald-200'}">🏸 টুর্নামেন্টের দিন এসে গেছে!</span>`;
+      }
+      const totalMins = Math.floor(diff / 60000);
+      const days = Math.floor(totalMins / (60 * 24));
+      const hours = Math.floor((totalMins % (60 * 24)) / 60);
+      const mins = totalMins % 60;
+      const boxCls = darkTheme
+        ? 'bg-white/10 border border-amber-300/40 text-white'
+        : 'bg-white border border-amber-300 text-[#064e3b] shadow-sm';
+      const lblCls = darkTheme ? 'text-amber-200' : 'text-slate-500';
+      return [
+        { v: days, l: 'দিন' },
+        { v: hours, l: 'ঘণ্টা' },
+        { v: mins, l: 'মিনিট' }
+      ].map(item => `
+        <div class="min-w-[58px] px-2.5 py-1.5 rounded-xl ${boxCls} text-center">
+          <div class="text-lg sm:text-xl font-extrabold leading-none tabular-nums">${toBnDigits(String(item.v).padStart(2, '0'))}</div>
+          <div class="text-[10px] font-bold ${lblCls} mt-1">${item.l}</div>
+        </div>
+      `).join('');
+    }
+
+    function setLiveDisplayMode(mode) {
+      state.live.displayMode = mode;
+      saveState();
+      renderLive();
+      renderLiveSlotAds();
+      const labelMap = {
+        upcoming: '🎉 উদ্বোধনী ঘোষণা মোড চালু হয়েছে',
+        live: '🔴 লাইভ স্কোরবোর্ড মোড চালু হয়েছে',
+        ads: '📢 বিজ্ঞাপন / Ads মোড চালু হয়েছে'
+      };
+      showToast(labelMap[mode] || 'ডিসপ্লে মোড আপডেট হয়েছে');
+    }
+
+    function saveLiveUpcomingSettings() {
+      state.live.upcomingDateLabel = document.getElementById('adm-up-date-label').value.trim() || '৫ই জানুয়ারি ২০২৭';
+      state.live.upcomingDate = document.getElementById('adm-up-date').value || '2027-01-05';
+      state.live.upcomingTitle = document.getElementById('adm-up-title').value.trim() || 'আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!';
+      state.live.upcomingDesc = document.getElementById('adm-up-desc').value.trim() || 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।';
+      saveState();
+      showToast('উদ্বোধনী ঘোষণা সেভ হয়েছে!');
+    }
+
+    function saveLiveAdSelection(val) {
+      state.live.adSponsorIdx = val === 'auto' ? 'auto' : Number(val);
+      saveState();
+      renderLiveSlotAds();
+      showToast('বিজ্ঞাপন স্পনসর আপডেট হয়েছে');
+    }
+
+    function renderLiveSlotAds() {
+      const list = state.sponsors.length ? state.sponsors : [{ name: 'স্পনসর স্পেস', tier: 'টাইটেল স্পনসর', tagline: 'অ্যাডমিন থেকে যুক্ত করুন', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=AD', link: '#' }];
+      const chosen = state.live ? state.live.adSponsorIdx : 'auto';
+      const isAuto = chosen === undefined || chosen === null || chosen === 'auto' || isNaN(Number(chosen));
+      const activeIdx = isAuto ? (spIdx % list.length) : (Math.max(0, Number(chosen)) % list.length);
+      const cur = list[activeIdx];
+      const st = getSponsorTierStyle(getSponsorTier(cur, activeIdx));
+      const link = safeUrl(cur.link, '#') || '#';
+      const logo = safeUrl(cur.logo, '') || 'https://placehold.co/200x100/064e3b/ffffff?text=SPONSOR';
+
+      const setSlot = (prefix) => {
+        const tierEl = document.getElementById(`${prefix}-tier`);
+        const logoEl = document.getElementById(`${prefix}-logo`);
+        const nameEl = document.getElementById(`${prefix}-name`);
+        const tagEl = document.getElementById(`${prefix}-tag`);
+        const linkEl = document.getElementById(`${prefix}-link`);
+        const dotsEl = document.getElementById(`${prefix}-dots`);
+        if (tierEl) {
+          tierEl.textContent = `${st.icon} ${st.label}`;
+          tierEl.className = prefix === 'home-ad'
+            ? 'px-2 py-0.5 rounded-full bg-[#064e3b] text-amber-300 text-[10px] font-bold'
+            : `inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shadow-sm ${st.badge}`;
+        }
+        if (logoEl) logoEl.src = logo;
+        if (nameEl) nameEl.textContent = cur.name || '';
+        if (tagEl) tagEl.textContent = cur.tagline || '';
+        if (linkEl) {
+          linkEl.href = link;
+          linkEl.classList.toggle('hidden', link === '#');
+        }
+        if (dotsEl) {
+          dotsEl.innerHTML = isAuto && list.length > 1 ? list.map((_, i) => `
+            <button type="button" onclick="selectSponsorSpot(${i})" aria-label="বিজ্ঞাপন ${i + 1}" class="h-1.5 rounded-full transition-all ${i === activeIdx ? 'w-5 bg-[#064e3b]' : 'w-1.5 bg-amber-300 hover:bg-amber-400'}"></button>
+          `).join('') : '';
+        }
+      };
+      setSlot('home-ad');
+      setSlot('live-ad');
+
+      // Update Admin ad sponsor selector dropdown
+      const adSel = document.getElementById('adm-ad-sponsor-idx');
+      if (adSel) {
+        const prev = isAuto ? 'auto' : String(Number(chosen));
+        adSel.innerHTML = '<option value="auto">🔄 সব স্পনসর অটো-রোটেট হবে</option>' +
+          state.sponsors.map((s, idx) => `<option value="${idx}">${escapeHtml(s.name || 'স্পনসর')}</option>`).join('');
+        adSel.value = (prev === 'auto' || state.sponsors[Number(prev)]) ? prev : 'auto';
+      }
+    }
+
+    function renderAdminDisplayControls(mode) {
+      const statusMap = {
+        upcoming: 'উদ্বোধনী ঘোষণা চালু',
+        live: '🔴 লাইভ স্কোর চালু',
+        ads: '📢 বিজ্ঞাপন মোড চালু'
+      };
+      const statusEl = document.getElementById('adm-mode-status');
+      if (statusEl) statusEl.textContent = statusMap[mode] || 'উদ্বোধনী ঘোষণা চালু';
+
+      ['upcoming', 'live', 'ads'].forEach(m => {
+        const btn = document.getElementById(`adm-mode-btn-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          const activeCls = m === 'live'
+            ? 'bg-[#e11d48] text-white border-[#e11d48] shadow-sm'
+            : (m === 'ads'
+              ? 'bg-amber-400 text-amber-950 border-amber-500 shadow-sm'
+              : 'bg-[#064e3b] text-amber-300 border-[#064e3b] shadow-sm');
+          btn.className = `py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 transition text-center ${activeCls}`;
+        } else {
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition text-center';
+        }
+      });
+
+      const upBox = document.getElementById('adm-upcoming-settings');
+      const adBox = document.getElementById('adm-ads-settings');
+      if (upBox) upBox.classList.toggle('hidden', mode !== 'upcoming');
+      if (adBox) adBox.classList.toggle('hidden', mode !== 'ads');
+
+      const fill = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val || '';
+      };
+      fill('adm-up-date-label', state.live.upcomingDateLabel || '৫ই জানুয়ারি ২০২৭');
+      fill('adm-up-date', state.live.upcomingDate || '2027-01-05');
+      fill('adm-up-title', state.live.upcomingTitle || 'আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!');
+      fill('adm-up-desc', state.live.upcomingDesc || 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।');
+    }
+
     function renderLive() {
       const l = state.live;
+      const mode = getLiveDisplayMode();
       const a = getTeam(l.teamAId), b = getTeam(l.teamBId);
 
+      // Toggle mode panels on Home and Live tab
+      const toggle = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !show);
+      };
+      toggle('home-live-score-content', mode === 'live');
+      toggle('home-live-upcoming-content', mode === 'upcoming');
+      toggle('home-live-ads-content', mode === 'ads');
+      toggle('live-tab-score-card', mode === 'live');
+      toggle('live-tab-upcoming-card', mode === 'upcoming');
+      toggle('live-tab-ads-card', mode === 'ads');
+
+      // Update center floating nav button appearance
+      const navDot = document.getElementById('nav-live-dot');
+      const navIcon = document.getElementById('nav-live-icon');
+      const navLabel = document.getElementById('nav-live-label');
+      if (navDot && navIcon && navLabel) {
+        if (mode === 'live') {
+          navDot.className = 'absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-rose-500 border-2 border-white animate-pulse';
+          navIcon.textContent = '📡';
+          navLabel.textContent = 'লাইভ';
+        } else if (mode === 'ads') {
+          navDot.className = 'absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-amber-400 border-2 border-white';
+          navIcon.textContent = '📢';
+          navLabel.textContent = 'স্পনসর';
+        } else {
+          navDot.className = 'absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-amber-400 border-2 border-white';
+          navIcon.textContent = '🎉';
+          navLabel.textContent = '৫ই জানু.';
+        }
+      }
+
+      // Populate Upcoming Announcement content
+      const upDateLabel = l.upcomingDateLabel || '৫ই জানুয়ারি ২০২৭';
+      const upDate = l.upcomingDate || '2027-01-05';
+      const upTitle = l.upcomingTitle || 'আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!';
+      const upDesc = l.upcomingDesc || 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।';
+      ['home-up-date-pill', 'live-up-date-pill'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = upDateLabel; });
+      ['home-up-title', 'live-up-title'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = upTitle; });
+      ['home-up-desc', 'live-up-desc'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = upDesc; });
+      const hc = document.getElementById('home-up-countdown');
+      if (hc) hc.innerHTML = renderCountdownHtml(upDate, false);
+      const lc = document.getElementById('live-up-countdown');
+      if (lc) lc.innerHTML = renderCountdownHtml(upDate, true);
+
+      // Populate Live Slot Ads content
+      renderLiveSlotAds();
+
+      // Update Admin controls
+      renderAdminDisplayControls(mode);
+
+      // Populate Scoreboard data (always kept up to date)
       document.getElementById('home-live-meta').textContent = l.meta;
       document.getElementById('home-team-a').textContent = a.name;
       document.getElementById('home-team-b').textContent = b.name;
@@ -1705,6 +2074,7 @@
     function selectSponsorSpot(i) {
       spIdx = i;
       renderSponsors();
+      renderLiveSlotAds();
     }
 
     function renderSponsors() {
@@ -2616,7 +2986,20 @@
       }
     });
 
-    setInterval(() => { spIdx++; renderSponsors(); }, 6000);
+    setInterval(() => {
+      spIdx++;
+      renderSponsors();
+      renderLiveSlotAds();
+    }, 6000);
+    setInterval(() => {
+      if (getLiveDisplayMode() === 'upcoming') {
+        const upDate = state.live.upcomingDate || '2027-01-05';
+        const hc = document.getElementById('home-up-countdown');
+        if (hc) hc.innerHTML = renderCountdownHtml(upDate, false);
+        const lc = document.getElementById('live-up-countdown');
+        if (lc) lc.innerHTML = renderCountdownHtml(upDate, true);
+      }
+    }, 60000);
     init();
   </script>
 </body>
