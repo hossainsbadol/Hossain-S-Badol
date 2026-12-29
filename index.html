@@ -1926,18 +1926,79 @@
     const cachedStateData = readCachedState();
     let state = cachedStateData ? Object.assign(createDefaultState(), cachedStateData) : createDefaultState();
 
-    // ---------- Supabase sync ----------
+    // ---------- Supabase sync (Instant 4-Layer Live Engine) ----------
+    // 1) Supabase Broadcast (সবার ফোনে ~100ms-এ সাথে সাথে স্কোর আপডেট)
+    // 2) Supabase postgres_changes (ডাটাবেস আপডেট ইভেন্ট)
+    // 3) BroadcastChannel (একই ডিভাইসের অন্য ট্যাবে তাৎক্ষণিক সিঙ্ক)
+    // 4) হালকা updated_at পোলিং (ওয়েবসকেট ড্রপ করলেও অটো-আপডেট, রিফ্রেশ ছাড়াই)
+    let liveSyncChannel = null;
+    let lastSyncedUpdatedAt = '';
+    let lastLiveBroadcastTs = 0;
+    let syncPollTimer = null;
+    const localTabChannel = (typeof BroadcastChannel !== 'undefined')
+      ? new BroadcastChannel('pbt_live_sync_v1')
+      : null;
+
+    function applyIncomingLive(liveObj, ts) {
+      if (!liveObj || typeof liveObj !== 'object') return;
+      if (saveTimer || (Date.now() - lastLocalPushAt < 1200)) return;
+      if (ts && ts <= lastLiveBroadcastTs) return;
+      if (ts) lastLiveBroadcastTs = ts;
+      state.live = Object.assign({}, state.live, liveObj);
+      writeCachedState(state);
+      renderLive();
+    }
+
+    function broadcastLiveSnapshot() {
+      const ts = Date.now();
+      lastLiveBroadcastTs = ts;
+      const payload = { live: state.live, ts };
+      if (localTabChannel) {
+        try { localTabChannel.postMessage({ type: 'live_update', ...payload }); } catch (_) {}
+      }
+      if (liveSyncChannel) {
+        try {
+          liveSyncChannel.send({ type: 'broadcast', event: 'live_update', payload });
+        } catch (_) {}
+      }
+    }
+
+    function broadcastStateUpdated(updatedAt) {
+      const payload = { updatedAt: updatedAt || new Date().toISOString(), ts: Date.now() };
+      if (localTabChannel) {
+        try { localTabChannel.postMessage({ type: 'state_updated', ...payload }); } catch (_) {}
+      }
+      if (liveSyncChannel) {
+        try {
+          liveSyncChannel.send({ type: 'broadcast', event: 'state_updated', payload });
+        } catch (_) {}
+      }
+    }
+
+    if (localTabChannel) {
+      localTabChannel.onmessage = (e) => {
+        const msg = e && e.data;
+        if (!msg) return;
+        if (msg.type === 'live_update') {
+          applyIncomingLive(msg.live, msg.ts);
+        } else if (msg.type === 'state_updated' && !saveTimer && (Date.now() - lastLocalPushAt > 1200)) {
+          loadState().then(updated => { if (updated) renderAll(); });
+        }
+      };
+    }
+
     // সব ডেটা একটি সারিতে (tournament_state, id = 1) jsonb হিসেবে থাকে।
     // পাবলিক সবাই পড়তে পারে, শুধু লগইন করা অ্যাডমিন লিখতে পারে (RLS দিয়ে নিয়ন্ত্রিত)।
     async function loadState() {
       try {
         const { data, error } = await sb
           .from('tournament_state')
-          .select('data')
+          .select('data, updated_at')
           .eq('id', 1)
           .single();
         if (error) { console.error(error); return false; }
         if (data && data.data && Object.keys(data.data).length) {
+          if (data.updated_at) lastSyncedUpdatedAt = data.updated_at;
           state = Object.assign(createDefaultState(), data.data);
           writeCachedState(data.data);
           return true;
@@ -1948,49 +2009,105 @@
       return false;
     }
 
+    async function checkRemoteUpdate() {
+      if (document.visibilityState !== 'visible' || saveTimer || (Date.now() - lastLocalPushAt < 1500)) return;
+      try {
+        const { data, error } = await sb
+          .from('tournament_state')
+          .select('updated_at')
+          .eq('id', 1)
+          .single();
+        if (error || !data || !data.updated_at) return;
+        if (data.updated_at !== lastSyncedUpdatedAt) {
+          const updated = await loadState();
+          if (updated) renderAll();
+        }
+      } catch (_) {}
+    }
+
+    function startSyncPolling() {
+      if (syncPollTimer) clearTimeout(syncPollTimer);
+      const run = async () => {
+        await checkRemoteUpdate();
+        const intervalMs = (getLiveDisplayMode() === 'live') ? 2500 : 8000;
+        syncPollTimer = setTimeout(run, intervalMs);
+      };
+      syncPollTimer = setTimeout(run, 2500);
+    }
+
     function subscribeRealtime() {
-      sb.channel('tournament-live')
+      if (liveSyncChannel) {
+        try { sb.removeChannel(liveSyncChannel); } catch (_) {}
+      }
+      liveSyncChannel = sb.channel('tournament-live', {
+        config: { broadcast: { self: false } }
+      })
+        .on('broadcast', { event: 'live_update' }, ({ payload }) => {
+          if (payload && payload.live) applyIncomingLive(payload.live, payload.ts);
+        })
+        .on('broadcast', { event: 'state_updated' }, ({ payload }) => {
+          if (saveTimer || (Date.now() - lastLocalPushAt < 1200)) return;
+          if (payload && payload.updatedAt && payload.updatedAt === lastSyncedUpdatedAt) return;
+          loadState().then(updated => { if (updated) renderAll(); });
+        })
         .on('postgres_changes',
           { event: 'UPDATE', schema: 'public', table: 'tournament_state', filter: 'id=eq.1' },
           payload => {
-            if (!payload || !payload.new || !payload.new.data) return;
+            if (!payload || !payload.new) return;
             // নিজের চলমান সেভ বা সদ্য পুশ করা ডেটা ওভাররাইট না করে অন্য সব ডিভাইসে সাথে সাথে আপডেট দাও
-            if (saveTimer || (Date.now() - lastLocalPushAt < 1500)) return;
-            state = Object.assign(createDefaultState(), payload.new.data);
-            writeCachedState(payload.new.data);
-            renderAll();
+            if (saveTimer || (Date.now() - lastLocalPushAt < 1200)) return;
+            if (payload.new.data && Object.keys(payload.new.data).length) {
+              if (payload.new.updated_at) lastSyncedUpdatedAt = payload.new.updated_at;
+              state = Object.assign(createDefaultState(), payload.new.data);
+              writeCachedState(payload.new.data);
+              renderAll();
+            } else {
+              loadState().then(updated => { if (updated) renderAll(); });
+            }
           })
-        .subscribe();
+        .subscribe((status) => {
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setTimeout(() => { subscribeRealtime(); }, 3000);
+          }
+        });
     }
 
     async function pushState() {
       if (!adminUnlocked) return;
+      const nowIso = new Date().toISOString();
       lastLocalPushAt = Date.now();
       writeCachedState(state);
       const { data, error } = await sb
         .from('tournament_state')
-        .update({ data: state, updated_at: new Date().toISOString() })
+        .update({ data: state, updated_at: nowIso })
         .eq('id', 1)
-        .select('id');
+        .select('id, updated_at');
       if (error) { showToast('সেভ ব্যর্থ: ' + error.message); return; }
       if (!data || data.length === 0) {
         showToast('সেভ হয়নি: অ্যাডমিন হিসেবে লগইন নেই। আবার লগইন করুন');
         return;
       }
       lastLocalPushAt = Date.now();
+      lastSyncedUpdatedAt = (data[0] && data[0].updated_at) ? data[0].updated_at : nowIso;
       writeCachedState(state);
+      broadcastStateUpdated(lastSyncedUpdatedAt);
       showToast('সেভ হয়েছে ✔');
     }
 
-    function saveState() {
+    function saveState(opts = {}) {
+      const liveFast = !!(opts && opts.liveFast);
       writeCachedState(state);
       renderAll();
-      // দ্রুত পরপর ক্লিকে বারবার সেভ না করে ৩০০ms পরে একবার পাঠাও
+      if (liveFast) {
+        // স্কোর বা লাইভ পরিবর্তন সাথে সাথেই (0ms) অন্য সব ডিভাইসে ব্রডকাস্ট করো
+        broadcastLiveSnapshot();
+      }
+      // দ্রুত পরপর ক্লিকে বারবার DB রাইট না করে লাইভ স্কোরের জন্য 120ms ও অন্যান্য কাজে 300ms পরে পুশ করো
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         saveTimer = null;
         pushState();
-      }, 300);
+      }, liveFast ? 120 : 300);
     }
 
     function hideInitialLoader() {
@@ -2020,17 +2137,19 @@
       hideInitialLoader();
       if (adminUnlocked) loadRegistrations(false);
       subscribeRealtime();
+      startSyncPolling();
     }
 
     // ট্যাব/অ্যাপ আবার সামনে এলে সাথে সাথে সর্বশেষ ডেটা রিফ্রেশ করো
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !saveTimer) {
-        loadState().then(updated => { if (updated) renderAll(); });
+        checkRemoteUpdate();
       }
     });
     window.addEventListener('online', () => {
       if (!saveTimer) {
         loadState().then(updated => { if (updated) renderAll(); });
+        subscribeRealtime();
       }
     });
 
@@ -2200,7 +2319,7 @@
 
     function setLiveDisplayMode(mode) {
       state.live.displayMode = mode;
-      saveState();
+      saveState({ liveFast: true });
       renderLive();
       renderLiveSlotAds();
       const labelMap = {
@@ -2216,13 +2335,13 @@
       state.live.upcomingDate = document.getElementById('adm-up-date').value || '2027-01-05';
       state.live.upcomingTitle = document.getElementById('adm-up-title').value.trim() || 'আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!';
       state.live.upcomingDesc = document.getElementById('adm-up-desc').value.trim() || 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।';
-      saveState();
+      saveState({ liveFast: true });
       showToast('উদ্বোধনী ঘোষণা সেভ হয়েছে!');
     }
 
     function saveLiveAdSelection(val) {
       state.live.adSponsorIdx = val === 'auto' ? 'auto' : Number(val);
-      saveState();
+      saveState({ liveFast: true });
       renderLiveSlotAds();
       showToast('বিজ্ঞাপন স্পনসর আপডেট হয়েছে');
     }
@@ -3003,10 +3122,10 @@
       if (inScoreA && document.activeElement !== inScoreA) inScoreA.value = state.live.scoreA;
       if (inScoreB && document.activeElement !== inScoreB) inScoreB.value = state.live.scoreB;
 
-      sa.onchange = () => { state.live.teamAId = sa.value; saveState(); };
-      sb.onchange = () => { state.live.teamBId = sb.value; saveState(); };
-      document.getElementById('adm-meta').oninput = e => { state.live.meta = e.target.value; saveState(); };
-      document.getElementById('adm-set').oninput = e => { state.live.setNo = Math.max(1, Number(e.target.value) || 1); saveState(); };
+      sa.onchange = () => { state.live.teamAId = sa.value; saveState({ liveFast: true }); };
+      sb.onchange = () => { state.live.teamBId = sb.value; saveState({ liveFast: true }); };
+      document.getElementById('adm-meta').oninput = e => { state.live.meta = e.target.value; saveState({ liveFast: true }); };
+      document.getElementById('adm-set').oninput = e => { state.live.setNo = Math.max(1, Number(e.target.value) || 1); saveState({ liveFast: true }); };
 
       loadTeamForEdit(se.value);
       renderAdminTeamList();
@@ -3276,14 +3395,14 @@
       if (side === 'a') { state.live.scoreA = Math.max(0, state.live.scoreA + d); state.live.serve = 'A'; }
       else { state.live.scoreB = Math.max(0, state.live.scoreB + d); state.live.serve = 'B'; }
       checkAutoSetWin();
-      saveState();
+      saveState({ liveFast: true });
     }
     function setDirectScore(side, val) {
       const num = Math.max(0, parseInt(val, 10) || 0);
       if (side === 'a') { state.live.scoreA = num; state.live.serve = 'A'; }
       else { state.live.scoreB = num; state.live.serve = 'B'; }
       checkAutoSetWin();
-      saveState();
+      saveState({ liveFast: true });
     }
 
     function checkAutoSetWin() {
@@ -3303,13 +3422,13 @@
       }
     }
 
-    function switchServe() { state.live.serve = state.live.serve === 'A' ? 'B' : 'A'; saveState(); }
+    function switchServe() { state.live.serve = state.live.serve === 'A' ? 'B' : 'A'; saveState({ liveFast: true }); }
     function saveNextSet() {
       state.live.history.push(`S${state.live.setNo}: ${state.live.scoreA}-${state.live.scoreB}`);
       if (state.live.scoreA > state.live.scoreB) getTeam(state.live.teamAId).pts += 2;
       else if (state.live.scoreB > state.live.scoreA) getTeam(state.live.teamBId).pts += 2;
       state.live.setNo += 1; state.live.scoreA = 0; state.live.scoreB = 0;
-      saveState();
+      saveState({ liveFast: true });
       showToast('সেট সেভ ও পয়েন্ট যোগ হয়েছে');
     }
     function declareMatchWinner(side) {
@@ -3317,10 +3436,10 @@
       state.live.winner = winnerTeam.name;
       state.live.history.push(`S${state.live.setNo}: ${state.live.scoreA}-${state.live.scoreB} (ফাইনাল)`);
       winnerTeam.pts = (winnerTeam.pts || 0) + 2;
-      saveState();
+      saveState({ liveFast: true });
       showToast(`🏆 ${winnerTeam.name} ম্যাচ জয়ী! (+2 পয়েন্ট যোগ হয়েছে)`);
     }
-    function resetMatch() { state.live.scoreA = 0; state.live.scoreB = 0; state.live.setNo = 1; state.live.history = []; state.live.winner = ''; saveState(); showToast('ম্যাচ রিসেট হয়েছে'); }
+    function resetMatch() { state.live.scoreA = 0; state.live.scoreB = 0; state.live.setNo = 1; state.live.history = []; state.live.winner = ''; saveState({ liveFast: true }); showToast('ম্যাচ রিসেট হয়েছে'); }
 
     function addSponsor() {
       const name = document.getElementById('sp-name').value.trim();
