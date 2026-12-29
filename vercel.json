@@ -1,13 +1,24 @@
 {
   "cleanUrls": true,
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/assets/aistudio/logo_fd6e87de.jpg",
-      "destination": "/logo.jpg"
+      "destination": "/public/assets/aistudio/logo_fd6e87de.jpg"
     },
     {
       "source": "/logo.png",
-      "destination": "/logo.jpg"
+      "destination": "/public/assets/aistudio/logo_fd6e87de.jpg"
+    },
+    {
+      "source": "/logo.jpg",
+      "destination": "/public/assets/aistudio/logo_fd6e87de.jpg"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
     }
   ],
   "headers": [
