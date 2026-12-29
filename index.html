@@ -75,7 +75,7 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <div id="pub-organizer" class="text-sm sm:text-base font-bold leading-tight truncate">আয়োজনে: পাঁচবিবি এক্সপ্রেস</div>
+          <div id="pub-organizer" class="text-sm sm:text-base font-bold leading-tight truncate">আয়োজনে: <a href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="font-extrabold hover:text-amber-300 underline decoration-amber-300/60 underline-offset-2 transition">পাঁচবিবি এক্সপ্রেস</a></div>
           <div id="pub-header-venue" class="text-[11px] sm:text-xs text-emerald-100/90 truncate">ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।</div>
         </div>
       </div>
@@ -99,10 +99,11 @@
     <section id="view-home" class="space-y-4">
 
       <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white p-5 shadow-lg">
-        <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-emerald-400/10 blur-2xl"></div>
-        <div class="relative z-10 flex items-center justify-between gap-4">
-          <div class="space-y-2 max-w-[65%]">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white p-4 sm:p-6 shadow-xl border border-emerald-400/20">
+        <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -right-6 -top-8 w-48 h-48 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-center justify-between gap-3 sm:gap-5">
+          <div class="space-y-2 flex-1 min-w-0">
             <div id="pub-hero-slogan" class="flex items-center gap-2 text-[11px] sm:text-xs text-emerald-100 border-l-2 border-amber-400 pl-2">
               মাদক নয়, খেলাধুলা হোক তারুণ্যের প্রথম পছন্দ!
             </div>
@@ -120,14 +121,23 @@
             </div>
           </div>
 
-          <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-white/10 border border-white/20 shrink-0 flex items-center justify-center shadow-inner">
-            <img
-              id="pub-hero-guest"
-              src="https://drive.google.com/file/d/12LM5IsJmSQmw85Fi9AB7TwYQoZXhkyL2/view?usp=drivesdk"
-              onerror="this.src='https://placehold.co/180x220/064e3b/e2e8f0?text=UNO'"
-              alt="Chief Guest"
-              class="w-full h-full object-cover"
-            />
+          <div class="relative shrink-0 flex items-center justify-center">
+            <!-- Soft ambient halo -->
+            <div class="absolute inset-0 -m-3 rounded-[28px] bg-gradient-to-tr from-amber-400/40 via-emerald-300/20 to-amber-200/40 blur-xl pointer-events-none"></div>
+            <!-- Layered angled gold accent frame -->
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-300/45 via-amber-400/15 to-emerald-400/30 border border-amber-200/50 -rotate-3 scale-[1.03] pointer-events-none"></div>
+            <!-- Main enlarged logo card -->
+            <div class="relative w-32 h-32 sm:w-44 sm:h-40 rounded-2xl bg-gradient-to-b from-white via-white to-amber-50/80 p-1.5 sm:p-2 border-2 border-amber-300 ring-4 ring-white/15 shadow-2xl shadow-black/35 flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400 pointer-events-none"></div>
+              <img
+                id="pub-hero-guest"
+                src="/assets/aistudio/logo_fd6e87de.jpg"
+                onerror="this.src='/logo.jpg'"
+                alt="পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১"
+                class="w-full h-full object-contain drop-shadow-sm"
+              />
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-emerald-700 via-amber-400 to-emerald-700 pointer-events-none"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -221,31 +231,39 @@
         </div>
       </div>
 
-      <!-- Rotating Sponsor Strip -->
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-200/80 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <img
-            id="sponsor-banner-logo"
-            src="https://placehold.co/120x64/064e3b/ffffff?text=SPONSOR"
-            onerror="this.src='https://placehold.co/120x64/064e3b/ffffff?text=AD'"
-            alt="Sponsor"
-            class="h-11 w-20 object-contain rounded-lg bg-slate-50 border border-slate-200 p-1 shrink-0"
-          />
-          <div class="min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">অফিসিয়াল স্পন্সর</span>
-            <div id="sponsor-banner-name" class="text-sm font-bold text-slate-900 truncate mt-0.5">পাঁচবিবি এক্সপ্রেস</div>
-            <div id="sponsor-banner-tag" class="text-[11px] text-slate-500 truncate">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</div>
+      <!-- Rotating Gold-Framed Sponsor Spotlight Banner -->
+      <div class="relative rounded-2xl p-[2px] bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-500 shadow-lg shadow-amber-500/15">
+        <div class="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#fffdf5] via-white to-emerald-50/70 p-3.5 sm:p-4 space-y-2.5">
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="h-14 w-24 sm:h-16 sm:w-28 rounded-xl bg-white border-2 border-amber-300/80 shadow-sm p-1 flex items-center justify-center shrink-0">
+                <img
+                  id="sponsor-banner-logo"
+                  src="https://placehold.co/160x80/064e3b/ffffff?text=SPONSOR"
+                  onerror="this.src='https://placehold.co/160x80/064e3b/ffffff?text=AD'"
+                  alt="Sponsor"
+                  class="max-h-full max-w-full object-contain"
+                />
+              </div>
+              <div class="min-w-0">
+                <span id="sponsor-banner-tier" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 shadow-sm">👑 টাইটেল স্পনসর</span>
+                <div id="sponsor-banner-name" class="text-sm sm:text-base font-extrabold text-[#064e3b] truncate mt-1">পাঁচবিবি এক্সপ্রেস</div>
+                <div id="sponsor-banner-tag" class="text-[11px] sm:text-xs text-slate-600 truncate">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</div>
+              </div>
+            </div>
+            <a
+              id="sponsor-banner-link"
+              href="https://panchbibi.express"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#064e3b] to-emerald-700 hover:from-emerald-800 hover:to-emerald-600 text-amber-300 border border-amber-300/50 text-xs font-extrabold shadow-sm shrink-0 transition"
+            >
+              ভিজিট করুন ↗
+            </a>
           </div>
+          <div id="sponsor-banner-dots" class="relative z-10 flex items-center justify-center gap-1.5 pt-0.5"></div>
         </div>
-        <a
-          id="sponsor-banner-link"
-          href="https://panchbibi.express"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
-        >
-          ভিজিট
-        </a>
       </div>
 
       <!-- Tournament Format Card -->
@@ -284,9 +302,34 @@
         </div>
       </div>
 
+      <!-- Dedicated Home Sponsors Showcase Gallery -->
+      <div id="home-sponsor-showcase" class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-amber-200/90 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-center text-sm shrink-0">🏆</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-[#064e3b] truncate">আমাদের স্পনসর ও পার্টনারসমূহ</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold shrink-0">ধন্যবাদান্তে</span>
+        </div>
+        <div id="home-sponsor-featured"></div>
+        <div id="home-sponsor-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
       <!-- Sponsor Ticker -->
       <div class="bg-[#054a36] text-emerald-100 rounded-xl px-3 py-2 overflow-hidden text-xs font-medium">
         <div id="sponsor-marquee" class="animate-marquee"></div>
+      </div>
+
+      <!-- Notice Board Card -->
+      <div id="notice-board-card" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-200/90">
+        <div class="bg-gradient-to-r from-[#064e3b] via-[#045d43] to-[#064e3b] px-4 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-white min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-sm shrink-0">📢</span>
+            <h3 class="text-sm sm:text-base font-bold leading-tight truncate">জরুরি নোটিশ বোর্ড</h3>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] sm:text-[11px] font-extrabold shrink-0 shadow-sm">সর্বশেষ আপডেট</span>
+        </div>
+        <div id="public-notice-list" class="p-3.5 sm:p-4 space-y-2.5 bg-gradient-to-b from-amber-50/40 to-white"></div>
       </div>
     </section>
 
@@ -312,6 +355,16 @@
             <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span> লাইভ স্কোরবোর্ড
           </div>
           <span id="live-meta">কোর্ট 1 • গ্রুপ A</span>
+        </div>
+
+        <!-- Live Scoreboard Powered By Sponsor Branding -->
+        <div id="live-powered-bar" class="bg-gradient-to-r from-amber-50 via-white to-emerald-50 border-b border-amber-200/80 px-3.5 py-2 flex items-center justify-between gap-2">
+          <a id="live-powered-link" href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 hover:opacity-85 transition">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-1.5 py-0.5 rounded shrink-0">Powered by</span>
+            <img id="live-powered-logo" src="https://placehold.co/80x40/064e3b/ffffff?text=SP" alt="Sponsor" class="h-6 w-12 object-contain rounded bg-white border border-slate-200 p-0.5 shrink-0" />
+            <span id="live-powered-name" class="text-xs font-extrabold text-[#064e3b] truncate">পাঁচবিবি এক্সপ্রেস</span>
+          </a>
+          <button type="button" onclick="toggleSponsorBreak(true)" class="px-2.5 py-1 rounded-lg bg-[#064e3b] text-amber-300 text-[10px] font-bold shrink-0 hover:bg-emerald-900 transition">স্পটলাইট</button>
         </div>
 
         <div class="p-5 sm:p-8 text-center space-y-6">
@@ -582,9 +635,9 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <img
                 id="cfg-guest-preview"
-                src="https://placehold.co/90x110/064e3b/e2e8f0?text=Guest"
-                alt="Guest Photo Preview"
-                class="h-12 w-10 object-cover rounded-lg bg-white border border-slate-200 shrink-0"
+                src="/assets/aistudio/logo_fd6e87de.jpg"
+                alt="Guest Banner Preview"
+                class="h-12 w-12 object-contain rounded-lg bg-white border border-amber-300 p-0.5 shrink-0"
               />
               <div class="min-w-0">
                 <div class="text-xs font-bold text-[#064e3b]">গেস্ট ফটো আপলোড</div>
@@ -721,9 +774,17 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <input id="sp-name" type="text" placeholder="স্পন্সরের নাম" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <select id="sp-tier" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800">
+            <option value="টাইটেল স্পনসর">👑 টাইটেল স্পনসর</option>
+            <option value="পাওয়ার্ড বাই">⚡ পাওয়ার্ড বাই</option>
+            <option value="গোল্ড স্পনসর">🏅 গোল্ড স্পনসর</option>
+            <option value="কো-স্পনসর">🤝 কো-স্পনসর</option>
+            <option value="মিডিয়া পার্টনার">📰 মিডিয়া পার্টনার</option>
+            <option value="অফিসিয়াল স্পনসর">✨ অফিসিয়াল স্পনসর</option>
+          </select>
           <input id="sp-logo" type="text" placeholder="লোগো URL (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
-          <input id="sp-tag" type="text" placeholder="অ্যাড স্লোগান / অফার" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
           <input id="sp-link" type="text" placeholder="ওয়েবসাইট / ফেসবুক লিংক" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <input id="sp-tag" type="text" placeholder="অ্যাড স্লোগান / অফার" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
         </div>
 
         <div class="p-3 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-300 flex flex-wrap items-center justify-between gap-3">
@@ -838,7 +899,24 @@
         </div>
       </div>
 
-      <!-- 7. Backup & Reset -->
+      <!-- 7. Notice Board Manager -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-[#064e3b]">৭. জরুরি নোটিশ বোর্ড</h3>
+          <span id="notice-edit-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">এডিট মোড চালু</span>
+        </div>
+        <div class="space-y-2">
+          <textarea id="adm-notice-text" rows="2" placeholder="নোটিশের বিস্তারিত লিখুন *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none"></textarea>
+          <input id="adm-notice-date" type="text" placeholder="তারিখ (যেমন: ২৮ ডিসেম্বর ২০২৬ ইং)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="adm-notice-save-btn" onclick="saveNotice()" class="px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white text-xs font-bold transition">নোটিশ যোগ করো</button>
+          <button type="button" id="adm-notice-cancel-btn" onclick="cancelEditNotice()" class="hidden px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">বাতিল</button>
+        </div>
+        <div id="admin-notice-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 8. Backup & Reset -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-semibold text-slate-600">সব ডেটা ব্যাকআপ বা ডিফল্টে রিসেট করুন</span>
         <div class="flex gap-2">
@@ -847,6 +925,23 @@
         </div>
       </div>
     </section>
+
+    <!-- All-Pages Sponsor Logo Strip -->
+    <div id="all-pages-sponsor-strip" class="mt-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm p-3 space-y-2">
+      <div class="flex items-center justify-center gap-2 text-[11px] font-extrabold text-[#064e3b]">
+        <span class="h-px w-6 bg-amber-300"></span>
+        <span>আমাদের সম্মানিত স্পনসরসমূহ</span>
+        <span class="h-px w-6 bg-amber-300"></span>
+      </div>
+      <div id="global-sponsor-strip-list" class="flex flex-wrap items-center justify-center gap-2"></div>
+    </div>
+
+    <!-- Site Footer -->
+    <footer class="mt-4 pt-4 pb-2 border-t border-emerald-200/70 text-center space-y-1">
+      <p class="text-xs sm:text-sm font-bold text-[#064e3b]">পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-০১।</p>
+      <p class="text-xs font-medium text-slate-700">আয়োজনে - <a href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#064e3b] hover:text-emerald-700 underline decoration-emerald-500/60 underline-offset-2 transition">পাঁচবিবি এক্সপ্রেস</a>।</p>
+      <p class="text-[11px] sm:text-xs text-slate-500">ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট। · সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
 
   </main>
 
@@ -899,13 +994,21 @@
   </div>
 
   <!-- Sponsor Break Modal -->
-  <div id="sponsor-break-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white rounded-3xl p-6 text-center space-y-4 shadow-2xl">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">ম্যাচ ব্রেক • স্পন্সর স্পটলাইট</div>
-      <img id="break-logo" src="https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR" alt="Sponsor" class="h-20 mx-auto object-contain rounded-xl border border-slate-200 p-1" />
-      <h2 id="break-name" class="text-xl font-bold text-slate-900"></h2>
-      <p id="break-tag" class="text-sm text-slate-600"></p>
-      <button onclick="toggleSponsorBreak(false)" class="w-full py-2.5 rounded-xl bg-[#064e3b] text-white font-bold text-sm">স্কোরবোর্ডে ফিরুন</button>
+  <div id="sponsor-break-modal" onclick="if(event.target===this) toggleSponsorBreak(false)" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-amber-400 via-yellow-300 to-emerald-500 shadow-2xl">
+      <div class="bg-white rounded-[22px] p-6 text-center space-y-3.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">ম্যাচ ব্রেক • স্পনসর স্পটলাইট</div>
+        <div id="break-tier" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-extrabold">👑 টাইটেল স্পনসর</div>
+        <div class="h-24 w-44 mx-auto rounded-2xl bg-slate-50 border-2 border-amber-200 p-2 flex items-center justify-center shadow-sm">
+          <img id="break-logo" src="https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR" alt="Sponsor" class="max-h-full max-w-full object-contain" />
+        </div>
+        <h2 id="break-name" class="text-xl font-extrabold text-[#064e3b]"></h2>
+        <p id="break-tag" class="text-sm text-slate-600"></p>
+        <div class="flex gap-2 pt-1">
+          <a id="break-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-sm transition">ভিজিট করুন ↗</a>
+          <button onclick="toggleSponsorBreak(false)" class="flex-1 py-2.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white font-bold text-sm transition">স্কোরবোর্ডে ফিরুন</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1029,6 +1132,14 @@
     function resolveSiteLogo(url) {
       if (!url || url === 'logo.png' || url === 'logo.jpg') return DEFAULT_LOGO_URL;
       return safeUrl(url, DEFAULT_LOGO_URL);
+    }
+
+    function resolveGuestBannerLogo(url) {
+      const s = String(url ?? '').trim();
+      if (!s || s === 'logo.png' || s === 'logo.jpg' || s.includes('placehold.co/180x220') || s.includes('drive.google.com/file/d/12LM5IsJmSQmw85Fi9AB7TwYQoZXhkyL2')) {
+        return DEFAULT_LOGO_URL;
+      }
+      return safeUrl(s, DEFAULT_LOGO_URL);
     }
 
     function getTeamLogoSrc(t) {
@@ -1160,7 +1271,7 @@
           heroSlogan: 'মাদক নয়, খেলাধুলা হোক তারুণ্যের প্রথম পছন্দ!',
           heroBadge: 'সিজন-১ • নকআউট ও রাউন্ড-রবিন',
           logoUrl: DEFAULT_LOGO_URL,
-          guestUrl: 'https://placehold.co/180x220/064e3b/e2e8f0?text=Guest',
+          guestUrl: DEFAULT_LOGO_URL,
           statTeams: '৩৩',
           statGroups: '৮',
           statMatches: '৬৩',
@@ -1180,14 +1291,24 @@
         },
         teams,
         sponsors: [
-          { name: 'পাঁচবিবি এক্সপ্রেস', tagline: 'স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=Panchbibi', link: 'https://panchbibi.express' },
-          { name: 'ফিলজোন ফ্যাশন', tagline: 'প্রিমিয়াম লাইফস্টাইল ও স্পোর্টস কালেকশন', logo: 'https://placehold.co/160x80/0f172a/38bdf8?text=FeelZone', link: 'https://feelzonebd.com' }
+          { name: 'পাঁচবিবি এক্সপ্রেস', tier: 'টাইটেল স্পনসর', tagline: 'স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=Panchbibi', link: 'https://panchbibi.express' },
+          { name: 'ফিলজোন ফ্যাশন', tier: 'গোল্ড স্পনসর', tagline: 'প্রিমিয়াম লাইফস্টাইল ও স্পোর্টস কালেকশন', logo: 'https://placehold.co/160x80/0f172a/38bdf8?text=FeelZone', link: 'https://feelzonebd.com' }
         ],
         schedule: [
           { stage: 'গ্রুপ A', court: 'কোর্ট ১', teamAId: 'T1', teamBId: 'T2', time: 'সন্ধ্যা ৬:০০', status: 'চলমান' },
           { stage: 'গ্রুপ B', court: 'কোর্ট ২', teamAId: 'T5', teamBId: 'T6', time: 'সন্ধ্যা ৬:৩০', status: 'আসন্ন' },
           { stage: 'গ্রুপ C', court: 'কোর্ট ১', teamAId: 'T9', teamBId: 'T10', time: 'সন্ধ্যা ৭:০০', status: 'আসন্ন' },
           { stage: 'গ্রুপ D', court: 'কোর্ট ২', teamAId: 'T13', teamBId: 'T14', time: 'সন্ধ্যা ৭:৩০', status: 'আসন্ন' }
+        ],
+        notices: [
+          {
+            text: 'পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-০১-এর রেজিস্ট্রেশন ও দল নিবন্ধনের শেষ তারিখ ৩ জানুয়ারি ২০২৭।',
+            date: '২৮ ডিসেম্বর ২০২৬ ইং'
+          },
+          {
+            text: 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার উদ্বোধন করবেন।',
+            date: '২৮ ডিসেম্বর ২০২৬ ইং'
+          }
         ]
       };
     }
@@ -1260,7 +1381,11 @@
     function renderConfig() {
       const c = state.config;
       document.title = c.heroTitle;
-      document.getElementById('pub-organizer').textContent = c.organizer;
+      const safeOrg = escapeHtml(c.organizer || 'আয়োজনে: পাঁচবিবি এক্সপ্রেস');
+      document.getElementById('pub-organizer').innerHTML = safeOrg.replace(
+        'পাঁচবিবি এক্সপ্রেস',
+        '<a href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="font-extrabold hover:text-amber-300 underline decoration-amber-300/60 underline-offset-2 transition">পাঁচবিবি এক্সপ্রেস</a>'
+      );
       document.getElementById('pub-header-venue').textContent = c.venue;
       document.getElementById('pub-hero-title').textContent = c.heroTitle;
       const hSupport = document.getElementById('pub-hero-support');
@@ -1272,7 +1397,8 @@
       const resolvedLogo = resolveSiteLogo(c.logoUrl);
       hLogo.style.display = 'block';
       hLogo.src = resolvedLogo;
-      document.getElementById('pub-hero-guest').src = c.guestUrl || 'https://placehold.co/180x220/064e3b/e2e8f0?text=Guest';
+      const resolvedGuest = resolveGuestBannerLogo(c.guestUrl);
+      document.getElementById('pub-hero-guest').src = resolvedGuest;
       document.getElementById('stat-teams').textContent = c.statTeams || '৩৩';
       document.getElementById('stat-groups').textContent = c.statGroups;
       document.getElementById('stat-matches').textContent = c.statMatches;
@@ -1286,7 +1412,7 @@
       const lp = document.getElementById('cfg-logo-preview');
       if (lp) lp.src = resolvedLogo;
       const gp = document.getElementById('cfg-guest-preview');
-      if (gp) gp.src = c.guestUrl || 'https://placehold.co/90x110/064e3b/e2e8f0?text=Guest';
+      if (gp) gp.src = resolvedGuest;
 
       const map = {
         'cfg-organizer': c.organizer,
@@ -1320,7 +1446,7 @@
         heroSlogan: document.getElementById('cfg-hero-slogan').value.trim(),
         heroBadge: document.getElementById('cfg-hero-badge').value.trim(),
         logoUrl: uploadedSiteLogo || logoInput || state.config.logoUrl || DEFAULT_LOGO_URL,
-        guestUrl: uploadedGuestPhoto || guestInput || state.config.guestUrl || 'https://placehold.co/180x220/064e3b/e2e8f0?text=Guest',
+        guestUrl: uploadedGuestPhoto || guestInput || resolveGuestBannerLogo(state.config.guestUrl) || DEFAULT_LOGO_URL,
         statTeams: document.getElementById('cfg-stat-teams').value.trim(),
         statGroups: document.getElementById('cfg-stat-groups').value.trim(),
         statMatches: document.getElementById('cfg-stat-matches').value.trim(),
@@ -1345,6 +1471,8 @@
           el.className = 'nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-500 mx-1';
         }
       });
+      const globalStrip = document.getElementById('all-pages-sponsor-strip');
+      if (globalStrip) globalStrip.classList.toggle('hidden', tab === 'admin');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1551,36 +1679,177 @@
       switchTab('points');
     }
 
+    function getSponsorTier(s, idx) {
+      if (s && s.tier) return s.tier;
+      if (s && s.tagline && s.tagline.includes('মিডিয়া পার্টনার')) return 'মিডিয়া পার্টনার';
+      return idx === 0 ? 'টাইটেল স্পনসর' : 'অফিসিয়াল স্পনসর';
+    }
+
+    function getSponsorTierStyle(tier) {
+      switch (tier) {
+        case 'টাইটেল স্পনসর':
+          return { icon: '👑', label: 'টাইটেল স্পনসর', badge: 'bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 border border-amber-400/80', card: 'bg-gradient-to-br from-amber-50 via-white to-yellow-50/70 border-2 border-amber-300 shadow-sm hover:border-amber-400' };
+        case 'পাওয়ার্ড বাই':
+          return { icon: '⚡', label: 'পাওয়ার্ড বাই', badge: 'bg-[#064e3b] text-amber-300 border border-amber-300/60', card: 'bg-gradient-to-br from-emerald-50 via-white to-emerald-50/50 border-2 border-emerald-300 hover:border-emerald-500' };
+        case 'গোল্ড স্পনসর':
+          return { icon: '🏅', label: 'গোল্ড স্পনসর', badge: 'bg-amber-100 text-amber-900 border border-amber-300', card: 'bg-amber-50/50 border border-amber-300/90 hover:border-amber-400' };
+        case 'কো-স্পনসর':
+          return { icon: '🤝', label: 'কো-স্পনসর', badge: 'bg-teal-100 text-teal-900 border border-teal-200', card: 'bg-teal-50/40 border border-teal-200 hover:border-teal-400' };
+        case 'মিডিয়া পার্টনার':
+          return { icon: '📰', label: 'মিডিয়া পার্টনার', badge: 'bg-sky-100 text-sky-900 border border-sky-200', card: 'bg-sky-50/40 border border-sky-200 hover:border-sky-400' };
+        default:
+          return { icon: '✨', label: tier || 'অফিসিয়াল স্পনসর', badge: 'bg-emerald-100 text-emerald-800 border border-emerald-200', card: 'bg-slate-50 border border-slate-200 hover:border-emerald-400' };
+      }
+    }
+
+    function selectSponsorSpot(i) {
+      spIdx = i;
+      renderSponsors();
+    }
+
     function renderSponsors() {
-      const list = state.sponsors.length ? state.sponsors : [{ name: 'স্পন্সর স্পেস', tagline: 'অ্যাডমিন থেকে যুক্ত করুন', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=AD', link: '#' }];
-      const cur = list[spIdx % list.length];
-      document.getElementById('sponsor-banner-name').textContent = cur.name;
+      const list = state.sponsors.length ? state.sponsors : [{ name: 'স্পনসর স্পেস', tier: 'টাইটেল স্পনসর', tagline: 'অ্যাডমিন থেকে যুক্ত করুন', logo: 'https://placehold.co/160x80/064e3b/ffffff?text=AD', link: '#' }];
+      const curIndex = spIdx % list.length;
+      const cur = list[curIndex];
+      const curTier = getSponsorTier(cur, curIndex);
+      const curStyle = getSponsorTierStyle(curTier);
+      const curLink = safeUrl(cur.link, '#') || '#';
+      const curLogo = safeUrl(cur.logo, '') || 'https://placehold.co/160x80/064e3b/ffffff?text=AD';
+
+      // 1. Rotating Gold Spotlight Banner (Home)
+      document.getElementById('sponsor-banner-name').textContent = cur.name || '';
       document.getElementById('sponsor-banner-tag').textContent = cur.tagline || '';
-      document.getElementById('sponsor-banner-logo').src = cur.logo || 'https://placehold.co/160x80/064e3b/ffffff?text=AD';
-      document.getElementById('sponsor-banner-link').href = cur.link || '#';
+      document.getElementById('sponsor-banner-logo').src = curLogo;
+      document.getElementById('sponsor-banner-link').href = curLink;
+      const bannerTierEl = document.getElementById('sponsor-banner-tier');
+      if (bannerTierEl) {
+        bannerTierEl.textContent = `${curStyle.icon} ${curStyle.label}`;
+        bannerTierEl.className = `inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-full shadow-sm ${curStyle.badge}`;
+      }
+      const dotsEl = document.getElementById('sponsor-banner-dots');
+      if (dotsEl) {
+        dotsEl.innerHTML = list.length > 1 ? list.map((_, i) => `
+          <button type="button" onclick="selectSponsorSpot(${i})" aria-label="স্পনসর ${i + 1}" class="h-1.5 rounded-full transition-all ${i === curIndex ? 'w-5 bg-[#064e3b]' : 'w-1.5 bg-amber-300 hover:bg-amber-400'}"></button>
+        `).join('') : '';
+      }
 
-      document.getElementById('sponsor-marquee').textContent = list.map(s => `🏸 ${s.name}: ${s.tagline || ''}`).join('     •     ');
+      // 2. Home Dedicated Sponsors Gallery (Featured + Grid)
+      const featuredIdx = Math.max(0, list.findIndex((s, idx) => getSponsorTier(s, idx) === 'টাইটেল স্পনসর'));
+      const featured = list[featuredIdx];
+      const featTier = getSponsorTier(featured, featuredIdx);
+      const featStyle = getSponsorTierStyle(featTier);
+      const featEl = document.getElementById('home-sponsor-featured');
+      if (featEl && featured) {
+        const fLink = safeUrl(featured.link, '#') || '#';
+        const fLogo = safeUrl(featured.logo, '') || 'https://placehold.co/160x80/064e3b/ffffff?text=AD';
+        featEl.innerHTML = `
+          <a href="${fLink}" ${fLink !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="block rounded-2xl p-3 sm:p-3.5 transition ${featStyle.card}">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="h-14 w-24 sm:h-16 sm:w-28 rounded-xl bg-white border border-amber-200 p-1 flex items-center justify-center shrink-0 shadow-sm">
+                  <img src="${fLogo}" alt="${escapeHtml(featured.name || '')}" class="max-h-full max-w-full object-contain" />
+                </div>
+                <div class="min-w-0 space-y-0.5">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${featStyle.badge}">${featStyle.icon} ${escapeHtml(featStyle.label)}</span>
+                  <div class="text-sm sm:text-base font-extrabold text-[#064e3b] truncate">${escapeHtml(featured.name || '')}</div>
+                  <div class="text-[11px] sm:text-xs text-slate-600 truncate">${escapeHtml(featured.tagline || '')}</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1.5 rounded-lg bg-[#064e3b] text-amber-300 text-[11px] font-bold shrink-0">ভিজিট ↗</span>
+            </div>
+          </a>`;
+      }
+      const homeGridEl = document.getElementById('home-sponsor-grid');
+      if (homeGridEl) {
+        const rest = list.map((s, idx) => ({ s, idx })).filter(x => x.idx !== featuredIdx);
+        homeGridEl.innerHTML = rest.map(({ s, idx }) => {
+          const tier = getSponsorTier(s, idx);
+          const st = getSponsorTierStyle(tier);
+          const link = safeUrl(s.link, '#') || '#';
+          const logo = safeUrl(s.logo, '') || 'https://placehold.co/120x64/064e3b/ffffff?text=AD';
+          return `
+            <a href="${link}" ${link !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="flex items-center gap-2.5 p-2.5 rounded-xl transition ${st.card}">
+              <div class="h-11 w-16 rounded-lg bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
+                <img src="${logo}" alt="${escapeHtml(s.name || '')}" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ${st.badge}">${st.icon} ${escapeHtml(st.label)}</span>
+                <div class="text-xs font-extrabold text-slate-900 truncate mt-0.5">${escapeHtml(s.name || '')}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.tagline || '')}</div>
+              </div>
+            </a>`;
+        }).join('');
+      }
 
-      document.getElementById('live-sponsor-grid').innerHTML = list.map(s => `
-        <a href="${s.link || '#'}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition">
-          <img src="${s.logo || 'https://placehold.co/80x50/064e3b/ffffff?text=AD'}" alt="${s.name}" class="h-10 w-14 object-contain rounded bg-white border border-slate-200 p-0.5 shrink-0" />
+      // 3. Sponsor Ticker
+      document.getElementById('sponsor-marquee').textContent = list.map((s, idx) => {
+        const st = getSponsorTierStyle(getSponsorTier(s, idx));
+        return `${st.icon} [${st.label}] ${s.name}: ${s.tagline || ''}`;
+      }).join('     •     ');
+
+      // 4. Live Scoreboard Powered By Bar
+      const lpLink = document.getElementById('live-powered-link');
+      if (lpLink) {
+        lpLink.href = curLink;
+        document.getElementById('live-powered-logo').src = curLogo;
+        document.getElementById('live-powered-name').textContent = cur.name || '';
+      }
+
+      // 5. Live Sponsor Grid
+      document.getElementById('live-sponsor-grid').innerHTML = list.map((s, idx) => {
+        const tier = getSponsorTier(s, idx);
+        const st = getSponsorTierStyle(tier);
+        const link = safeUrl(s.link, '#') || '#';
+        const logo = safeUrl(s.logo, '') || 'https://placehold.co/80x50/064e3b/ffffff?text=AD';
+        return `
+        <a href="${link}" ${link !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="flex items-center gap-3 p-2.5 rounded-xl transition ${st.card}">
+          <img src="${logo}" alt="${escapeHtml(s.name || '')}" class="h-11 w-16 object-contain rounded-lg bg-white border border-slate-200 p-0.5 shrink-0" />
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 truncate">${s.name}</div>
-            <div class="text-[11px] text-slate-500 truncate">${s.tagline || ''}</div>
+            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ${st.badge}">${st.icon} ${escapeHtml(st.label)}</span>
+            <div class="text-xs font-extrabold text-slate-900 truncate mt-0.5">${escapeHtml(s.name || '')}</div>
+            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.tagline || '')}</div>
           </div>
-        </a>`).join('');
+        </a>`;
+      }).join('');
 
-      document.getElementById('admin-sponsor-list').innerHTML = state.sponsors.map((s, idx) => `
+      // 6. All-Pages Sponsor Logo Strip
+      const stripEl = document.getElementById('global-sponsor-strip-list');
+      if (stripEl) {
+        stripEl.innerHTML = list.map((s, idx) => {
+          const st = getSponsorTierStyle(getSponsorTier(s, idx));
+          const link = safeUrl(s.link, '#') || '#';
+          const logo = safeUrl(s.logo, '') || 'https://placehold.co/80x40/064e3b/ffffff?text=AD';
+          return `
+            <a href="${link}" ${link !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 transition">
+              <img src="${logo}" alt="${escapeHtml(s.name || '')}" class="h-6 w-10 object-contain rounded bg-white border border-slate-200 p-0.5 shrink-0" />
+              <span class="text-[11px] font-bold text-slate-800 whitespace-nowrap">${escapeHtml(s.name || '')}</span>
+              <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${st.badge}">${st.icon}</span>
+            </a>`;
+        }).join('');
+      }
+
+      // 7. Admin Sponsor List
+      document.getElementById('admin-sponsor-list').innerHTML = state.sponsors.map((s, idx) => {
+        const st = getSponsorTierStyle(getSponsorTier(s, idx));
+        const logo = safeUrl(s.logo, '') || 'https://placehold.co/60x40/064e3b/ffffff?text=AD';
+        return `
         <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div class="flex items-center gap-2 min-w-0">
-            <img src="${s.logo || 'https://placehold.co/60x40/064e3b/ffffff?text=AD'}" alt="${s.name}" class="h-7 w-10 object-contain rounded bg-white border border-slate-200 shrink-0" />
-            <span class="truncate pr-2"><b>${s.name}</b> — ${s.tagline || ''}</span>
+            <img src="${logo}" alt="${escapeHtml(s.name || '')}" class="h-8 w-12 object-contain rounded bg-white border border-slate-200 shrink-0" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-slate-900 truncate">${escapeHtml(s.name || '')}</span>
+                <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${st.badge}">${st.icon} ${escapeHtml(st.label)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.tagline || '')}</div>
+            </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button onclick="editSponsor(${idx})" class="text-emerald-700 font-bold hover:underline">এডিট</button>
             <button onclick="removeSponsor(${idx})" class="text-rose-600 font-bold hover:underline">মুছুন</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     function renderAdminSelects() {
@@ -1878,6 +2147,7 @@
       const logoUrl = document.getElementById('sp-logo').value.trim();
       const sponsorData = {
         name,
+        tier: document.getElementById('sp-tier').value || 'অফিসিয়াল স্পনসর',
         logo: uploadedSponsorLogo || logoUrl || 'https://placehold.co/160x80/064e3b/ffffff?text=AD',
         tagline: document.getElementById('sp-tag').value.trim(),
         link: document.getElementById('sp-link').value.trim() || '#'
@@ -1891,6 +2161,7 @@
       } else {
         state.sponsors.push(sponsorData);
         ['sp-name', 'sp-logo', 'sp-tag', 'sp-link'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('sp-tier').value = 'টাইটেল স্পনসর';
         resetSponsorPreview();
         saveState();
         showToast('স্পন্সর যোগ হয়েছে');
@@ -1902,6 +2173,7 @@
       if (!s) return;
       editingSponsorIdx = i;
       document.getElementById('sp-name').value = s.name || '';
+      document.getElementById('sp-tier').value = getSponsorTier(s, i);
       document.getElementById('sp-logo').value = (s.logo && !s.logo.startsWith('data:')) ? s.logo : '';
       uploadedSponsorLogo = (s.logo && s.logo.startsWith('data:')) ? s.logo : '';
       document.getElementById('sp-logo-preview').src = s.logo || 'https://placehold.co/120x64/064e3b/ffffff?text=LOGO';
@@ -1916,6 +2188,7 @@
     function cancelEditSponsor() {
       editingSponsorIdx = -1;
       ['sp-name', 'sp-logo', 'sp-tag', 'sp-link'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('sp-tier').value = 'টাইটেল স্পনসর';
       resetSponsorPreview();
       document.getElementById('sp-save-btn').textContent = 'স্পন্সর যোগ করো';
       document.getElementById('sp-cancel-btn').classList.add('hidden');
@@ -1933,10 +2206,23 @@
     function toggleSponsorBreak(show) {
       const m = document.getElementById('sponsor-break-modal');
       if (show && state.sponsors.length) {
-        const cur = state.sponsors[spIdx % state.sponsors.length];
-        document.getElementById('break-name').textContent = cur.name;
+        const idx = spIdx % state.sponsors.length;
+        const cur = state.sponsors[idx];
+        const st = getSponsorTierStyle(getSponsorTier(cur, idx));
+        document.getElementById('break-name').textContent = cur.name || '';
         document.getElementById('break-tag').textContent = cur.tagline || '';
-        document.getElementById('break-logo').src = cur.logo || 'https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR';
+        document.getElementById('break-logo').src = safeUrl(cur.logo, '') || 'https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR';
+        const tierEl = document.getElementById('break-tier');
+        if (tierEl) {
+          tierEl.textContent = `${st.icon} ${st.label}`;
+          tierEl.className = `inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${st.badge}`;
+        }
+        const linkEl = document.getElementById('break-link');
+        if (linkEl) {
+          const url = safeUrl(cur.link, '#') || '#';
+          linkEl.href = url;
+          linkEl.classList.toggle('hidden', url === '#');
+        }
       }
       m.classList.toggle('hidden', !show);
     }
@@ -2220,12 +2506,103 @@
       }, 'হ্যাঁ, রিসেট');
     }
 
+    let editingNoticeIdx = -1;
+
+    function renderNotices() {
+      const list = Array.isArray(state.notices) ? state.notices : createDefaultState().notices;
+      const pubEl = document.getElementById('public-notice-list');
+      if (pubEl) {
+        if (!list.length) {
+          pubEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-3">বর্তমানে কোনো জরুরি নোটিশ নেই।</div>';
+        } else {
+          pubEl.innerHTML = list.map((n, i) => `
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-amber-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <div class="w-6 h-6 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${escapeHtml(n.text || '')}</p>
+                ${n.date ? `<div class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full"><span>🗓️</span><span>${escapeHtml(n.date)}</span></div>` : ''}
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const admEl = document.getElementById('admin-notice-list');
+      if (admEl) {
+        admEl.innerHTML = list.length ? list.map((n, i) => `
+          <div class="flex items-start justify-between gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
+            <div class="min-w-0 space-y-0.5">
+              <div class="font-semibold text-slate-800 leading-snug">${escapeHtml(n.text || '')}</div>
+              ${n.date ? `<div class="text-[11px] text-emerald-700 font-medium">🗓️ ${escapeHtml(n.date)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editNotice(${i})" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">এডিট</button>
+              <button type="button" onclick="deleteNotice(${i})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 font-bold">মুছুন</button>
+            </div>
+          </div>
+        `).join('') : '<div class="text-xs text-slate-500 py-2">কোনো নোটিশ নেই।</div>';
+      }
+    }
+
+    function saveNotice() {
+      const text = document.getElementById('adm-notice-text').value.trim();
+      const date = document.getElementById('adm-notice-date').value.trim();
+      if (!text) return showToast('নোটিশের লেখা দিন');
+      if (!Array.isArray(state.notices)) state.notices = createDefaultState().notices.slice();
+      const item = { text, date: date || '২৮ ডিসেম্বর ২০২৬ ইং' };
+      if (editingNoticeIdx >= 0) {
+        state.notices[editingNoticeIdx] = item;
+        cancelEditNotice();
+        saveState();
+        showToast('নোটিশ আপডেট হয়েছে!');
+      } else {
+        state.notices.unshift(item);
+        document.getElementById('adm-notice-text').value = '';
+        document.getElementById('adm-notice-date').value = '';
+        saveState();
+        showToast('নতুন নোটিশ যোগ হয়েছে!');
+      }
+    }
+
+    function editNotice(i) {
+      const list = Array.isArray(state.notices) ? state.notices : createDefaultState().notices;
+      const n = list[i];
+      if (!n) return;
+      editingNoticeIdx = i;
+      document.getElementById('adm-notice-text').value = n.text || '';
+      document.getElementById('adm-notice-date').value = n.date || '';
+      document.getElementById('adm-notice-save-btn').textContent = 'নোটিশ আপডেট করো';
+      document.getElementById('adm-notice-cancel-btn').classList.remove('hidden');
+      document.getElementById('notice-edit-badge').classList.remove('hidden');
+    }
+
+    function cancelEditNotice() {
+      editingNoticeIdx = -1;
+      document.getElementById('adm-notice-text').value = '';
+      document.getElementById('adm-notice-date').value = '';
+      document.getElementById('adm-notice-save-btn').textContent = 'নোটিশ যোগ করো';
+      document.getElementById('adm-notice-cancel-btn').classList.add('hidden');
+      document.getElementById('notice-edit-badge').classList.add('hidden');
+    }
+
+    function deleteNotice(i) {
+      openConfirmModal('এই নোটিশটি মুছে ফেলতে চান?', () => {
+        if (!Array.isArray(state.notices)) state.notices = createDefaultState().notices.slice();
+        if (editingNoticeIdx === i) cancelEditNotice();
+        else if (editingNoticeIdx > i) editingNoticeIdx--;
+        state.notices.splice(i, 1);
+        saveState();
+        showToast('নোটিশটি মুছে ফেলা হয়েছে');
+      }, 'হ্যাঁ, মুছুন');
+    }
+
     function renderAll() {
       renderConfig();
       renderLive();
       renderGroups();
       renderSchedule();
       renderSponsors();
+      renderNotices();
       renderAdminSelects();
       if (activeProfileTeamId) renderTeamProfileModal();
     }
