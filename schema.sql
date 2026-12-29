@@ -75,6 +75,11 @@ create policy "reg_admin_read"
   to authenticated
   using (public.is_admin());
 
+create policy "reg_admin_delete"
+  on public.registrations for delete
+  to authenticated
+  using (public.is_admin());
+
 -- ---------------------------------------------------------------------
 -- Realtime: স্কোর বদলালে দর্শকদের স্ক্রিনে সাথে সাথে আপডেট হবে
 -- ---------------------------------------------------------------------
