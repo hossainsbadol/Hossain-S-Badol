@@ -40,11 +40,129 @@
     .animate-marquee:hover {
       animation-play-state: paused;
     }
+    @keyframes adSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateX(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .ad-slide-in {
+      animation: adSlideIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .shuttle-flyer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      pointer-events: none;
+      z-index: 30;
+      filter: drop-shadow(0 5px 8px rgba(6, 78, 59, 0.32));
+      will-change: transform, opacity;
+    }
+    .shuttle-spark {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      margin-top: -4px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 25;
+      will-change: transform, opacity;
+    }
+    @keyframes scoreVsPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.26); color: #e11d48; }
+      100% { transform: scale(1); }
+    }
+    .score-vs-pulse {
+      animation: scoreVsPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes scorePopBoost {
+      0% { transform: scale(1); text-shadow: none; }
+      35% { transform: scale(1.36); text-shadow: 0 0 18px rgba(245, 158, 11, 0.72); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); text-shadow: none; }
+    }
+    .score-pop-boost {
+      animation: scorePopBoost 0.56s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes scoreImpactRing {
+      0% { transform: scale(0.45); opacity: 0.9; }
+      100% { transform: scale(2.05); opacity: 0; }
+    }
+    .score-impact-ring {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 9999px;
+      border: 3px solid #f59e0b;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(16, 185, 129, 0.08) 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 20;
+      animation: scoreImpactRing 0.58s ease-out forwards;
+    }
+    @keyframes scorePlusFloat {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+      22% { transform: translate(-50%, -12px) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -40px) scale(0.92); opacity: 0; }
+    }
+    .score-plus-float {
+      position: absolute;
+      pointer-events: none;
+      z-index: 35;
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #064e3b;
+      border: 1.5px solid #fff;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+      animation: scorePlusFloat 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ad-slide-in,
+      .animate-marquee,
+      .score-vs-pulse,
+      .score-pop-boost,
+      .score-impact-ring,
+      .score-plus-float {
+        animation: none !important;
+      }
+    }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24">
+
+  <!-- First-visit lightweight sync screen (skipped immediately when cached state exists) -->
+  <div id="initial-sync-loader" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f3f6f4] px-6 text-center">
+    <div class="w-16 h-16 rounded-full bg-white p-1 border-2 border-amber-400 shadow-md overflow-hidden mb-3">
+      <img src="/assets/aistudio/logo_fd6e87de.jpg" alt="Logo" class="w-full h-full object-contain rounded-full" />
+    </div>
+    <div class="text-sm font-extrabold text-[#064e3b]">পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট</div>
+    <div class="mt-2 h-1.5 w-36 rounded-full bg-emerald-100 overflow-hidden">
+      <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-[#064e3b] via-emerald-500 to-amber-400 animate-pulse"></div>
+    </div>
+    <div class="mt-1.5 text-[11px] font-semibold text-slate-500">সর্বশেষ তথ্য লোড হচ্ছে...</div>
+  </div>
 
   <!-- Top App Header (Deep Emerald Green) -->
   <header class="sticky top-0 z-40 bg-[#054a36] text-white shadow-md">
@@ -172,21 +290,21 @@
             </div>
             <div id="home-live-meta" class="text-[11px] sm:text-xs text-rose-100">কোর্ট 1 • গ্রুপ A</div>
           </div>
-          <div class="p-4 sm:p-5">
+          <div id="home-live-score-body" class="relative overflow-hidden p-4 sm:p-5">
             <div class="grid grid-cols-11 items-center text-center gap-2">
               <div onclick="openTeamProfile(state.live.teamAId)" role="button" tabindex="0" title="টিম প্রোফাইল দেখুন" onkeydown="if(event.key==='Enter'||event.key===' '){openTeamProfile(state.live.teamAId);}" class="col-span-4 space-y-1 cursor-pointer hover:opacity-85 transition">
                 <img id="home-logo-a" src="https://placehold.co/64x64/064e3b/ffffff?text=A" alt="Team A" class="w-10 h-10 mx-auto rounded-full object-cover border border-emerald-200 bg-emerald-50" />
                 <div id="home-team-a" class="text-sm sm:text-base font-bold text-slate-800 truncate underline-offset-2 hover:underline">পাঁচবিবি কিংস</div>
-                <div id="home-score-a" class="text-3xl sm:text-4xl font-extrabold text-[#064e3b] tabular-nums">16</div>
+                <div id="home-score-a" class="inline-block px-2 text-3xl sm:text-4xl font-extrabold text-[#064e3b] tabular-nums">16</div>
               </div>
               <div class="col-span-3 space-y-1">
-                <div class="text-xs font-bold text-slate-400">VS</div>
+                <div id="home-vs-anchor" class="inline-block text-xs font-bold text-slate-400">VS</div>
                 <div id="home-set-no" class="text-xs font-semibold text-slate-500">সেট 1</div>
               </div>
               <div onclick="openTeamProfile(state.live.teamBId)" role="button" tabindex="0" title="টিম প্রোফাইল দেখুন" onkeydown="if(event.key==='Enter'||event.key===' '){openTeamProfile(state.live.teamBId);}" class="col-span-4 space-y-1 cursor-pointer hover:opacity-85 transition">
                 <img id="home-logo-b" src="https://placehold.co/64x64/0f172a/ffffff?text=B" alt="Team B" class="w-10 h-10 mx-auto rounded-full object-cover border border-slate-200 bg-slate-50" />
                 <div id="home-team-b" class="text-sm sm:text-base font-bold text-slate-800 truncate underline-offset-2 hover:underline">বালিঘাটা স্ম্যাশার্স</div>
-                <div id="home-score-b" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">20</div>
+                <div id="home-score-b" class="inline-block px-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">20</div>
               </div>
             </div>
             <div id="home-winner-banner" class="hidden mt-3.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-amber-500 text-amber-950 font-extrabold text-sm sm:text-base text-center shadow-md animate-pulse"></div>
@@ -238,13 +356,15 @@
             </div>
             <span id="home-ad-tier" class="px-2 py-0.5 rounded-full bg-[#064e3b] text-amber-300 text-[10px] font-bold">👑 টাইটেল স্পনসর</span>
           </div>
-          <div class="p-4 sm:p-5 bg-gradient-to-br from-[#fffdf5] via-white to-emerald-50/70 text-center space-y-3">
-            <div class="h-20 w-40 mx-auto rounded-2xl bg-white border-2 border-amber-300 shadow-sm p-2 flex items-center justify-center">
-              <img id="home-ad-logo" src="https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR" alt="Sponsor Ad" class="max-h-full max-w-full object-contain" />
-            </div>
-            <div class="space-y-1">
-              <h3 id="home-ad-name" class="text-base sm:text-lg font-extrabold text-[#064e3b]">পাঁচবিবি এক্সপ্রেস</h3>
-              <p id="home-ad-tag" class="text-xs sm:text-sm text-slate-600">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</p>
+          <div class="p-4 sm:p-5 bg-gradient-to-br from-[#fffdf5] via-white to-emerald-50/70 text-center space-y-3 overflow-hidden">
+            <div id="home-ad-slide" class="space-y-3">
+              <div class="h-20 w-40 mx-auto rounded-2xl bg-white border-2 border-amber-300 shadow-sm p-2 flex items-center justify-center">
+                <img id="home-ad-logo" src="https://placehold.co/180x90/064e3b/ffffff?text=SPONSOR" alt="Sponsor Ad" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="space-y-1">
+                <h3 id="home-ad-name" class="text-base sm:text-lg font-extrabold text-[#064e3b]">পাঁচবিবি এক্সপ্রেস</h3>
+                <p id="home-ad-tag" class="text-xs sm:text-sm text-slate-600">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</p>
+              </div>
             </div>
             <div id="home-ad-dots" class="flex items-center justify-center gap-1.5"></div>
             <div class="flex gap-2">
@@ -293,7 +413,7 @@
       <div class="relative rounded-2xl p-[2px] bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-500 shadow-lg shadow-amber-500/15">
         <div class="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#fffdf5] via-white to-emerald-50/70 p-3.5 sm:p-4 space-y-2.5">
           <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-amber-300/20 blur-2xl pointer-events-none"></div>
-          <div class="relative z-10 flex items-center justify-between gap-3">
+          <div id="sponsor-banner-slide" class="relative z-10 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="h-14 w-24 sm:h-16 sm:w-28 rounded-xl bg-white border-2 border-amber-300/80 shadow-sm p-1 flex items-center justify-center shrink-0">
                 <img
@@ -458,7 +578,7 @@
           <button type="button" onclick="toggleSponsorBreak(true)" class="px-2.5 py-1 rounded-lg bg-[#064e3b] text-amber-300 text-[10px] font-bold shrink-0 hover:bg-emerald-900 transition">স্পটলাইট</button>
         </div>
 
-        <div class="p-5 sm:p-8 text-center space-y-6">
+        <div id="live-tab-score-body" class="relative overflow-hidden p-5 sm:p-8 text-center space-y-6">
           <div class="grid grid-cols-11 items-center gap-3">
             <div class="col-span-4 space-y-1.5">
               <div id="live-serve-a" class="text-xs font-bold text-emerald-700">🏸 SERVE</div>
@@ -468,10 +588,10 @@
               </button>
               <div id="live-players-a" class="text-xs text-slate-500">রাফি ও তামিম</div>
               <a id="live-social-a" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline">🔗 সোশ্যাল পেজ</a>
-              <div id="live-score-a" class="text-5xl sm:text-6xl font-extrabold text-[#064e3b] tabular-nums score-pop">16</div>
+              <div id="live-score-a" class="inline-block px-2 text-5xl sm:text-6xl font-extrabold text-[#064e3b] tabular-nums">16</div>
             </div>
             <div class="col-span-3 space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">VS</span>
+              <span id="live-vs-anchor" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">VS</span>
               <div id="live-set" class="text-sm font-bold text-amber-600">সেট 1</div>
             </div>
             <div class="col-span-4 space-y-1.5">
@@ -482,7 +602,7 @@
               </button>
               <div id="live-players-b" class="text-xs text-slate-500">সাকিব ও সজীব</div>
               <a id="live-social-b" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline">🔗 সোশ্যাল পেজ</a>
-              <div id="live-score-b" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tabular-nums score-pop">20</div>
+              <div id="live-score-b" class="inline-block px-2 text-5xl sm:text-6xl font-extrabold text-slate-900 tabular-nums">20</div>
             </div>
           </div>
 
@@ -523,18 +643,20 @@
 
       <!-- Mode: FULL SPONSOR ADS SPOTLIGHT -->
       <div id="live-tab-ads-card" class="hidden rounded-2xl p-[2px] bg-gradient-to-br from-amber-400 via-yellow-300 to-emerald-500 shadow-lg">
-        <div class="bg-gradient-to-b from-[#fffdf5] via-white to-emerald-50/70 rounded-[14px] p-6 sm:p-8 text-center space-y-4">
+        <div class="bg-gradient-to-b from-[#fffdf5] via-white to-emerald-50/70 rounded-[14px] p-6 sm:p-8 text-center space-y-4 overflow-hidden">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
             <span>📢</span> <span>অফিসিয়াল বিজ্ঞাপন • স্পনসর স্পটলাইট</span>
           </div>
-          <div>
-            <span id="live-ad-tier" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-extrabold shadow-sm">👑 টাইটেল স্পনসর</span>
+          <div id="live-ad-slide" class="space-y-4">
+            <div>
+              <span id="live-ad-tier" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-extrabold shadow-sm">👑 টাইটেল স্পনসর</span>
+            </div>
+            <div class="h-28 w-52 mx-auto rounded-2xl bg-white border-2 border-amber-300 p-3 flex items-center justify-center shadow-md">
+              <img id="live-ad-logo" src="https://placehold.co/200x100/064e3b/ffffff?text=SPONSOR" alt="Sponsor Ad" class="max-h-full max-w-full object-contain" />
+            </div>
+            <h2 id="live-ad-name" class="text-2xl font-extrabold text-[#064e3b]">পাঁচবিবি এক্সপ্রেস</h2>
+            <p id="live-ad-tag" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</p>
           </div>
-          <div class="h-28 w-52 mx-auto rounded-2xl bg-white border-2 border-amber-300 p-3 flex items-center justify-center shadow-md">
-            <img id="live-ad-logo" src="https://placehold.co/200x100/064e3b/ffffff?text=SPONSOR" alt="Sponsor Ad" class="max-h-full max-w-full object-contain" />
-          </div>
-          <h2 id="live-ad-name" class="text-2xl font-extrabold text-[#064e3b]">পাঁচবিবি এক্সপ্রেস</h2>
-          <p id="live-ad-tag" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto">স্থানীয় সংবাদ ও ডিজিটাল মিডিয়া পার্টনার</p>
           <div id="live-ad-dots" class="flex items-center justify-center gap-1.5"></div>
           <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
             <a id="live-ad-link" href="https://panchbibi.express" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#064e3b] to-emerald-700 text-amber-300 font-extrabold text-sm shadow-md hover:opacity-95 transition">
@@ -1463,6 +1585,13 @@
     let adminUnlocked = false;
     let saveTimer = null;
     let spIdx = 0;
+    let lastSponsorBannerIdx = -1;
+    let lastAdSlotIdx = -1;
+    let lastLiveMatchKey = '';
+    let lastLiveScoreA = null;
+    let lastLiveScoreB = null;
+    let lastLiveSetNo = null;
+    let scoreRevealTimers = { a: null, b: null };
     let editingSponsorIdx = -1;
     let uploadedSponsorLogo = '';
     let uploadedTeamLogo = '';
@@ -1771,21 +1900,52 @@
       };
     }
 
-    let state = createDefaultState();
+    const STATE_CACHE_KEY = 'pbt_state_cache_v1';
+    let lastLocalPushAt = 0;
+
+    function readCachedState() {
+      try {
+        const raw = localStorage.getItem(STATE_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && Object.keys(parsed).length) {
+          return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function writeCachedState(data) {
+      try {
+        if (data && typeof data === 'object' && Object.keys(data).length) {
+          localStorage.setItem(STATE_CACHE_KEY, JSON.stringify(data));
+        }
+      } catch (_) {}
+    }
+
+    const cachedStateData = readCachedState();
+    let state = cachedStateData ? Object.assign(createDefaultState(), cachedStateData) : createDefaultState();
 
     // ---------- Supabase sync ----------
     // সব ডেটা একটি সারিতে (tournament_state, id = 1) jsonb হিসেবে থাকে।
     // পাবলিক সবাই পড়তে পারে, শুধু লগইন করা অ্যাডমিন লিখতে পারে (RLS দিয়ে নিয়ন্ত্রিত)।
     async function loadState() {
-      const { data, error } = await sb
-        .from('tournament_state')
-        .select('data')
-        .eq('id', 1)
-        .single();
-      if (error) { console.error(error); return; }
-      if (data && data.data && Object.keys(data.data).length) {
-        state = Object.assign(createDefaultState(), data.data);
+      try {
+        const { data, error } = await sb
+          .from('tournament_state')
+          .select('data')
+          .eq('id', 1)
+          .single();
+        if (error) { console.error(error); return false; }
+        if (data && data.data && Object.keys(data.data).length) {
+          state = Object.assign(createDefaultState(), data.data);
+          writeCachedState(data.data);
+          return true;
+        }
+      } catch (err) {
+        console.error(err);
       }
+      return false;
     }
 
     function subscribeRealtime() {
@@ -1793,44 +1953,86 @@
         .on('postgres_changes',
           { event: 'UPDATE', schema: 'public', table: 'tournament_state', filter: 'id=eq.1' },
           payload => {
-            if (adminUnlocked) return; // অ্যাডমিন নিজের পরিবর্তন নিজে দেখে
+            if (!payload || !payload.new || !payload.new.data) return;
+            // নিজের চলমান সেভ বা সদ্য পুশ করা ডেটা ওভাররাইট না করে অন্য সব ডিভাইসে সাথে সাথে আপডেট দাও
+            if (saveTimer || (Date.now() - lastLocalPushAt < 1500)) return;
             state = Object.assign(createDefaultState(), payload.new.data);
+            writeCachedState(payload.new.data);
             renderAll();
           })
         .subscribe();
     }
 
     async function pushState() {
-  if (!adminUnlocked) return;
-  const { data, error } = await sb
-    .from('tournament_state')
-    .update({ data: state, updated_at: new Date().toISOString() })
-    .eq('id', 1)
-    .select('id');
-  if (error) { showToast('সেভ ব্যর্থ: ' + error.message); return; }
-  if (!data || data.length === 0) {
-    showToast('সেভ হয়নি: অ্যাডমিন হিসেবে লগইন নেই। আবার লগইন করুন');
-    return;
-  }
-  showToast('সেভ হয়েছে ✔');
+      if (!adminUnlocked) return;
+      lastLocalPushAt = Date.now();
+      writeCachedState(state);
+      const { data, error } = await sb
+        .from('tournament_state')
+        .update({ data: state, updated_at: new Date().toISOString() })
+        .eq('id', 1)
+        .select('id');
+      if (error) { showToast('সেভ ব্যর্থ: ' + error.message); return; }
+      if (!data || data.length === 0) {
+        showToast('সেভ হয়নি: অ্যাডমিন হিসেবে লগইন নেই। আবার লগইন করুন');
+        return;
+      }
+      lastLocalPushAt = Date.now();
+      writeCachedState(state);
+      showToast('সেভ হয়েছে ✔');
     }
 
     function saveState() {
+      writeCachedState(state);
       renderAll();
       // দ্রুত পরপর ক্লিকে বারবার সেভ না করে ৩০০ms পরে একবার পাঠাও
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(pushState, 300);
+      saveTimer = setTimeout(() => {
+        saveTimer = null;
+        pushState();
+      }, 300);
+    }
+
+    function hideInitialLoader() {
+      const loader = document.getElementById('initial-sync-loader');
+      if (loader) loader.classList.add('hidden');
     }
 
     async function init() {
+      const loader = document.getElementById('initial-sync-loader');
+      if (cachedStateData) {
+        // ক্যাশ থাকলে সাথে সাথেই সর্বশেষ বাস্তব ডেটা দেখাও (পুরোনো ডিফল্ট ফ্ল্যাশ হবে না)
+        renderAll();
+      } else if (loader) {
+        // প্রথম ভিজিটে Supabase থেকে আসল ডেটা না আসা পর্যন্ত ডিফল্ট ডেটা ফ্ল্যাশ হতে দিও না
+        loader.classList.remove('hidden');
+      }
+
+      const fallbackTimer = setTimeout(hideInitialLoader, 4000);
+      const [sessRes] = await Promise.all([
+        sb.auth.getSession().catch(() => ({ data: { session: null } })),
+        loadState()
+      ]);
+      clearTimeout(fallbackTimer);
+
+      adminUnlocked = !!(sessRes && sessRes.data && sessRes.data.session);
       renderAll();
-      const { data: sess } = await sb.auth.getSession();
-      adminUnlocked = !!sess.session;
-      await loadState();
-      renderAll();
+      hideInitialLoader();
       if (adminUnlocked) loadRegistrations(false);
       subscribeRealtime();
     }
+
+    // ট্যাব/অ্যাপ আবার সামনে এলে সাথে সাথে সর্বশেষ ডেটা রিফ্রেশ করো
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !saveTimer) {
+        loadState().then(updated => { if (updated) renderAll(); });
+      }
+    });
+    window.addEventListener('online', () => {
+      if (!saveTimer) {
+        loadState().then(updated => { if (updated) renderAll(); });
+      }
+    });
 
     function getTeam(id) {
       return state.teams.find(t => t.id === id) || { name: 'TBD', players: '', group: '-', pts: 0 };
@@ -2063,6 +2265,11 @@
       };
       setSlot('home-ad');
       setSlot('live-ad');
+      if (lastAdSlotIdx !== -1 && activeIdx !== lastAdSlotIdx) {
+        triggerAdSlide('home-ad-slide');
+        triggerAdSlide('live-ad-slide');
+      }
+      lastAdSlotIdx = activeIdx;
 
       // Update Admin ad sponsor selector dropdown
       const adSel = document.getElementById('adm-ad-sponsor-idx');
@@ -2111,6 +2318,104 @@
       fill('adm-up-date', state.live.upcomingDate || '2027-01-05');
       fill('adm-up-title', state.live.upcomingTitle || 'আগামী ৫ই জানুয়ারি ২০২৭ থেকে খেলা শুরু!');
       fill('adm-up-desc', state.live.upcomingDesc || 'উদ্বোধনী ম্যাচ আগামী ৫ই জানুয়ারি ২০২৭ উপজেলা নির্বাহী অফিসার (ইউএনও), পাঁচবিবি, জয়পুরহাট উদ্বোধন করবেন।');
+    }
+
+    function spawnShuttleScoreAnim(boxId, vsId, scoreId, side, delta) {
+      const box = document.getElementById(boxId);
+      const vsEl = document.getElementById(vsId);
+      const scoreEl = document.getElementById(scoreId);
+      if (!box || !vsEl || !scoreEl || box.offsetParent === null) return;
+
+      const bRect = box.getBoundingClientRect();
+      const vRect = vsEl.getBoundingClientRect();
+      const sRect = scoreEl.getBoundingClientRect();
+      const startX = vRect.left - bRect.left + vRect.width / 2;
+      const startY = vRect.top - bRect.top + vRect.height / 2;
+      const endX = sRect.left - bRect.left + sRect.width / 2;
+      const endY = sRect.top - bRect.top + sRect.height / 2;
+      const isLeft = side === 'a';
+      const arcLift = Math.max(24, Math.min(44, Math.abs(endX - startX) * 0.28));
+      const midX = (startX + endX) / 2;
+      const peakY = Math.max(18, Math.min(startY, endY) - arcLift);
+
+      // Gentle pulse on VS launch point
+      vsEl.classList.remove('score-vs-pulse');
+      void vsEl.offsetWidth;
+      vsEl.classList.add('score-vs-pulse');
+
+      // Crisp inline SVG badminton shuttlecock (cork nose pointing right in base orientation)
+      const flyer = document.createElement('div');
+      flyer.className = 'shuttle-flyer';
+      flyer.innerHTML = `<svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 10L24 17.5L24 22.5L5 30L8.5 20L5 10Z" fill="#ffffff" stroke="#064e3b" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M6.5 14.5L24 18.8" stroke="#10b981" stroke-width="1.1"/>
+        <path d="M8.5 20L24 20" stroke="#f59e0b" stroke-width="1.2"/>
+        <path d="M6.5 25.5L24 21.2" stroke="#10b981" stroke-width="1.1"/>
+        <rect x="22.5" y="15.8" width="4" height="8.4" rx="1" fill="#e11d48"/>
+        <path d="M26.5 15.8H30.5C33.4 15.8 35.5 17.7 35.5 20C35.5 22.3 33.4 24.2 30.5 24.2H26.5V15.8Z" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+      </svg>`;
+      box.appendChild(flyer);
+
+      // Flight angles keep the cork nose pointing along the parabolic arc
+      const rStart = isLeft ? -150 : -30;
+      const rMid = isLeft ? -180 : 0;
+      const rEnd = isLeft ? -235 : 55;
+
+      const anim = flyer.animate([
+        { transform: `translate(${startX}px, ${startY}px) rotate(${rStart}deg) scale(0.55)`, opacity: 0.15, offset: 0 },
+        { transform: `translate(${(startX + midX) / 2}px, ${(startY + peakY) / 2}px) rotate(${(rStart + rMid) / 2}deg) scale(1.12)`, opacity: 1, offset: 0.25 },
+        { transform: `translate(${midX}px, ${peakY}px) rotate(${rMid}deg) scale(1.24)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${(midX + endX) / 2}px, ${(peakY + endY) / 2}px) rotate(${(rMid + rEnd) / 2}deg) scale(1.06)`, opacity: 1, offset: 0.78 },
+        { transform: `translate(${endX}px, ${endY}px) rotate(${rEnd}deg) scale(0.45)`, opacity: 0, offset: 1 }
+      ], {
+        duration: 620,
+        easing: 'cubic-bezier(0.22, 0.72, 0.25, 1)',
+        fill: 'forwards'
+      });
+
+      // Subtle trailing feather sparkles along the arc
+      [0, 1].forEach((k) => {
+        const spark = document.createElement('div');
+        spark.className = 'shuttle-spark';
+        spark.style.background = k === 0 ? '#fbbf24' : '#10b981';
+        box.appendChild(spark);
+        const sa = spark.animate([
+          { transform: `translate(${startX}px, ${startY}px) scale(0.9)`, opacity: 0.85, offset: 0 },
+          { transform: `translate(${midX}px, ${peakY + (k === 0 ? 5 : -5)}px) scale(0.65)`, opacity: 0.65, offset: 0.55 },
+          { transform: `translate(${endX}px, ${endY}px) scale(0.2)`, opacity: 0, offset: 1 }
+        ], {
+          duration: 560,
+          delay: 55 + k * 65,
+          easing: 'ease-out',
+          fill: 'forwards'
+        });
+        sa.onfinish = () => spark.remove();
+      });
+
+      anim.onfinish = () => flyer.remove();
+
+      // Impact pop, ring flash, and floating +1 badge when the shuttlecock hits the score
+      setTimeout(() => {
+        if (!scoreEl.isConnected) return;
+        scoreEl.classList.remove('score-pop-boost');
+        void scoreEl.offsetWidth;
+        scoreEl.classList.add('score-pop-boost');
+
+        const ring = document.createElement('div');
+        ring.className = 'score-impact-ring';
+        ring.style.left = `${endX}px`;
+        ring.style.top = `${endY}px`;
+        box.appendChild(ring);
+        setTimeout(() => ring.remove(), 620);
+
+        const plus = document.createElement('div');
+        plus.className = 'score-plus-float';
+        plus.textContent = `+${toBnDigits(delta)}`;
+        plus.style.left = `${endX}px`;
+        plus.style.top = `${Math.max(14, endY - 22)}px`;
+        box.appendChild(plus);
+        setTimeout(() => plus.remove(), 880);
+      }, 490);
     }
 
     function renderLive() {
@@ -2169,14 +2474,31 @@
       // Update Admin controls
       renderAdminDisplayControls(mode);
 
+      // Detect live score increments before updating DOM so shuttlecock can fly from VS to the score
+      const curMatchKey = `${l.teamAId}|${l.teamBId}|${l.setNo}`;
+      const samePair = lastLiveMatchKey && lastLiveMatchKey.startsWith(`${l.teamAId}|${l.teamBId}|`);
+      let incA = 0, incB = 0;
+      if (mode === 'live' && lastLiveScoreA !== null && lastLiveScoreB !== null) {
+        if (lastLiveMatchKey === curMatchKey) {
+          if (l.scoreA > lastLiveScoreA) incA = l.scoreA - lastLiveScoreA;
+          if (l.scoreB > lastLiveScoreB) incB = l.scoreB - lastLiveScoreB;
+        } else if (samePair && lastLiveSetNo !== null && l.setNo > lastLiveSetNo && Array.isArray(l.history) && l.history.length) {
+          // Set-winning point just flipped set and reset scores to 0-0
+          const m = String(l.history[l.history.length - 1] || '').match(/(\d+)\s*-\s*(\d+)/);
+          if (m) {
+            const fa = Number(m[1]), fb = Number(m[2]);
+            if (fa > fb) incA = 1;
+            else if (fb > fa) incB = 1;
+          }
+        }
+      }
+
       // Populate Scoreboard data (always kept up to date)
       document.getElementById('home-live-meta').textContent = l.meta;
       document.getElementById('home-team-a').textContent = a.name;
       document.getElementById('home-team-b').textContent = b.name;
       document.getElementById('home-logo-a').src = a.logo || 'https://placehold.co/64x64/064e3b/ffffff?text=' + encodeURIComponent((a.name || 'A').charAt(0));
       document.getElementById('home-logo-b').src = b.logo || 'https://placehold.co/64x64/0f172a/ffffff?text=' + encodeURIComponent((b.name || 'B').charAt(0));
-      document.getElementById('home-score-a').textContent = l.scoreA;
-      document.getElementById('home-score-b').textContent = l.scoreB;
       document.getElementById('home-set-no').textContent = 'সেট ' + l.setNo;
 
       document.getElementById('live-meta').textContent = l.meta;
@@ -2192,8 +2514,41 @@
       const socB = document.getElementById('live-social-b');
       if (b.social && b.social !== '#') { socB.href = b.social; socB.classList.remove('hidden'); } else { socB.classList.add('hidden'); }
 
-      document.getElementById('live-score-a').textContent = l.scoreA;
-      document.getElementById('live-score-b').textContent = l.scoreB;
+      const animateOrSetScore = (side, newVal, inc) => {
+        const homeEl = document.getElementById(`home-score-${side}`);
+        const liveEl = document.getElementById(`live-score-${side}`);
+        if (scoreRevealTimers[side]) {
+          clearTimeout(scoreRevealTimers[side]);
+          scoreRevealTimers[side] = null;
+        }
+        const homeVisible = homeEl && homeEl.offsetParent !== null;
+        const liveVisible = liveEl && liveEl.offsetParent !== null;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (inc > 0 && !reduceMotion && (homeVisible || liveVisible)) {
+          const onLand = () => {
+            if (homeEl) homeEl.textContent = newVal;
+            if (liveEl) liveEl.textContent = newVal;
+            scoreRevealTimers[side] = null;
+          };
+          // Launch flying badminton shuttlecock from VS on whichever visible live box(es) are shown
+          if (homeVisible) spawnShuttleScoreAnim('home-live-score-body', 'home-vs-anchor', `home-score-${side}`, side, inc);
+          if (liveVisible) spawnShuttleScoreAnim('live-tab-score-body', 'live-vs-anchor', `live-score-${side}`, side, inc);
+          scoreRevealTimers[side] = setTimeout(onLand, 510);
+        } else {
+          if (homeEl) homeEl.textContent = newVal;
+          if (liveEl) liveEl.textContent = newVal;
+        }
+      };
+
+      animateOrSetScore('a', l.scoreA, incA);
+      animateOrSetScore('b', l.scoreB, incB);
+
+      lastLiveMatchKey = curMatchKey;
+      lastLiveScoreA = l.scoreA;
+      lastLiveScoreB = l.scoreB;
+      lastLiveSetNo = l.setNo;
+
       document.getElementById('live-set').textContent = 'সেট ' + l.setNo;
       document.getElementById('live-serve-a').classList.toggle('invisible', l.serve !== 'A');
       document.getElementById('live-serve-b').classList.toggle('invisible', l.serve !== 'B');
@@ -2455,6 +2810,14 @@
       }
     }
 
+    function triggerAdSlide(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('ad-slide-in');
+      void el.offsetWidth;
+      el.classList.add('ad-slide-in');
+    }
+
     function selectSponsorSpot(i) {
       spIdx = i;
       renderSponsors();
@@ -2486,6 +2849,10 @@
           <button type="button" onclick="selectSponsorSpot(${i})" aria-label="স্পনসর ${i + 1}" class="h-1.5 rounded-full transition-all ${i === curIndex ? 'w-5 bg-[#064e3b]' : 'w-1.5 bg-amber-300 hover:bg-amber-400'}"></button>
         `).join('') : '';
       }
+      if (lastSponsorBannerIdx !== -1 && curIndex !== lastSponsorBannerIdx) {
+        triggerAdSlide('sponsor-banner-slide');
+      }
+      lastSponsorBannerIdx = curIndex;
 
       // 2. Home Dedicated Sponsors Gallery (Featured + Grid)
       const featuredIdx = Math.max(0, list.findIndex((s, idx) => getSponsorTier(s, idx) === 'টাইটেল স্পনসর'));
@@ -2566,7 +2933,7 @@
         </a>`;
       }).join('');
 
-      // 6. All-Pages Sponsor Logo Strip
+      // 6. All-Pages Sponsor Logo Strip (Static centered row)
       const stripEl = document.getElementById('global-sponsor-strip-list');
       if (stripEl) {
         stripEl.innerHTML = list.map((s, idx) => {
@@ -3502,7 +3869,7 @@
       spIdx++;
       renderSponsors();
       renderLiveSlotAds();
-    }, 6000);
+    }, 5000);
     setInterval(() => {
       if (getLiveDisplayMode() === 'upcoming') {
         const upDate = state.live.upcomingDate || '2027-01-05';

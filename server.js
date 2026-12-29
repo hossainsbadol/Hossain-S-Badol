@@ -29,6 +29,7 @@ app.use('/assets/aistudio', express.static(assetsDir));
 
 // Serve only public client assets (avoid exposing schema.sql, server.js, etc.)
 app.get('/config.js', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(configPath);
 });
 
@@ -49,11 +50,13 @@ app.get('/logo.jpg', sendActiveLogo);
 app.get('/logo.png', sendActiveLogo);
 
 app.get('/', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(indexPath);
 });
 
 // SPA / clean-URL fallback matching vercel.json cleanUrls
 app.use((_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(indexPath);
 });
 
