@@ -145,7 +145,7 @@
       <!-- 3 Stats Cards -->
       <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
         <button onclick="switchTab('points')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
-          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-teams">৩৩</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-teams">৩২</div>
           <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">মোট দল</div>
           <div class="text-[11px] font-semibold text-emerald-700 mt-1">তালিকা দেখুন →</div>
         </button>
@@ -325,39 +325,59 @@
       </div>
 
       <!-- Tournament Format Card -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-2.5">
-        <div class="flex items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
-          <span class="text-[#064e3b]">🔀</span> <span id="pub-format-title">টুর্নামেন্ট ফরম্যাট (৬৩টি ম্যাচ)</span>
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#064e3b] min-w-0">
+            <span>🔀</span> <span id="pub-format-title">৩২টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (৮টি গ্রুপ)</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#064e3b] text-[10px] font-bold shrink-0">মোট ৬৩ ম্যাচ</span>
         </div>
-        <div class="space-y-2 text-xs sm:text-sm">
-          <div class="flex items-start gap-2.5">
+
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <!-- Group Stage -->
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
             <div class="w-6 h-6 rounded-full bg-[#064e3b] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">১</div>
-            <div>
-              <div id="pub-r1-title" class="font-bold text-slate-800 leading-tight">রাউন্ড ১: গ্রুপ পর্ব (৪৮ ম্যাচ)</div>
-              <p id="pub-r1-desc" class="text-[11px] text-slate-600 leading-snug">
-                ৩৩টি দল → ৮টি গ্রুপ (A–H)। শীর্ষ ১টি দল সুপার-৮ এ উঠবে।
-              </p>
+            <div class="space-y-1 min-w-0 flex-1">
+              <div id="pub-r1-title" class="font-extrabold text-[#064e3b] leading-tight">গ্রুপ পর্ব (মোট ৪৮টি ম্যাচ)</div>
+              <ul id="pub-r1-desc" class="text-[11px] sm:text-xs text-slate-700 leading-relaxed space-y-0.5">
+                <li>• <b>গ্রুপ সংখ্যা:</b> ৮টি গ্রুপ (গ্রুপ A থেকে H)</li>
+                <li>• <b>প্রতি গ্রুপে দল:</b> ৪টি করে দল (৮ × ৪ = ৩২টি)</li>
+                <li>• <b>গ্রুপ পর্বে ম্যাচ:</b> প্রতি গ্রুপে ৬টি করে ম্যাচ। মোট গ্রুপ ম্যাচ = ৮ × ৬ = ৪৮টি।</li>
+                <li>• <b>পরবর্তী রাউন্ডে উত্তীর্ণ:</b> প্রতিটি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) যাবে <b>রাউন্ড অফ ১৬ (নকআউট)</b>-এ।</li>
+              </ul>
             </div>
           </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">২</div>
-            <div>
-              <div id="pub-r2-title" class="font-bold text-slate-800 leading-tight">রাউন্ড ২: কোয়ার্টার-ফাইনাল / সুপার-৮ (১১ ম্যাচ)</div>
-              <p id="pub-r2-desc" class="text-[11px] text-slate-600 leading-snug">
-                শীর্ষ ৮টি দলের নকআউট ও প্লে-অফ পর্ব থেকে সেরা ৪টি দল সেমিফাইনালে উঠবে।
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">৩</div>
-            <div>
-              <div id="pub-r3-title" class="font-bold text-slate-800 leading-tight">রাউন্ড ৩: সেমিফাইনাল ও ফাইনাল (৪ ম্যাচ)</div>
-              <p id="pub-r3-desc" class="text-[11px] text-slate-600 leading-snug">
-                সেমিফাইনাল, ৩য় স্থান ও গ্র্যান্ড ফাইনালের মাধ্যমে চ্যাম্পিয়ন নির্বাচিত হবে।
-              </p>
+
+          <!-- Knockout Stage -->
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/90">
+            <div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">২</div>
+            <div class="space-y-2 min-w-0 flex-1">
+              <div id="pub-r2-title" class="font-extrabold text-amber-950 leading-tight">নকআউট পর্ব (মোট ১৫টি ম্যাচ)</div>
+              <div class="grid grid-cols-2 gap-2 text-[11px] sm:text-xs">
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 flex items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-700">রাউন্ড অফ ১৬</span>
+                  <span class="font-extrabold text-[#064e3b]">৮টি ম্যাচ</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 flex items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-700">কোয়ার্টার ফাইনাল</span>
+                  <span class="font-extrabold text-[#064e3b]">৪টি ম্যাচ</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 flex items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-700">সেমি-ফাইনাল</span>
+                  <span class="font-extrabold text-[#064e3b]">২টি ম্যাচ</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-100 to-yellow-100 border border-amber-300 flex items-center justify-between gap-1">
+                  <span class="font-bold text-amber-950">🏆 ফাইনাল</span>
+                  <span class="font-extrabold text-amber-950">১টি ম্যাচ</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+
+        <button type="button" onclick="autoSeedSuper8()" class="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-emerald-200 text-[#064e3b] font-bold text-xs sm:text-sm transition">
+          রাউন্ড অফ ১৬ ও নকআউট ব্র্যাকেট দেখুন →
+        </button>
       </div>
 
       <!-- Dedicated Home Sponsors Showcase Gallery -->
@@ -399,10 +419,22 @@
           <p class="text-xs text-slate-500">মোট <span id="sch-total-matches">৬৩</span>টি ম্যাচ • গ্রুপ পর্ব ও নকআউট</p>
         </div>
         <button onclick="autoSeedSuper8()" class="px-3 py-1.5 rounded-lg bg-[#064e3b] text-white text-xs font-bold hover:bg-emerald-800">
-          সুপার-৮ সাজাও
+          রাউন্ড অফ ১৬ সাজাও
         </button>
       </div>
       <div id="schedule-list" class="space-y-2.5"></div>
+
+      <!-- Dynamic Round of 16 -> Quarter -> Semi -> Final Knockout Bracket -->
+      <div id="knockout-bracket-card" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-200/90">
+        <div class="bg-gradient-to-r from-[#064e3b] via-[#045d43] to-[#064e3b] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-sm font-extrabold">
+            <span>🏆</span>
+            <span>নকআউট পর্ব ব্র্যাকেট (১৫টি ম্যাচ)</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] font-extrabold shrink-0">লাইভ তালিকা</span>
+        </div>
+        <div id="knockout-bracket-body" class="p-3.5 sm:p-4 space-y-4"></div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 3: LIVE SCOREBOARD ==================== -->
@@ -528,8 +560,8 @@
     <section id="view-points" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">পয়েন্ট টেবিল (<span id="points-team-count">৩৩</span> দল • ৮ গ্রুপ)</h2>
-          <p class="text-xs text-slate-500">প্রতি গ্রুপের শীর্ষ ১টি দল সুপার-৮ এ উঠবে • যেকোনো দলে ক্লিক করে প্রোফাইল দেখুন</p>
+          <h2 class="text-lg font-bold text-slate-900">পয়েন্ট টেবিল (<span id="points-team-count">৩২</span> দল • ৮ গ্রুপ)</h2>
+          <p class="text-xs text-slate-500">প্রতি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) রাউন্ড অফ ১৬-এ উঠবে • দলে ক্লিক করে প্রোফাইল দেখুন</p>
         </div>
       </div>
       <div id="groups-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -1019,7 +1051,7 @@
         <div class="pt-2 border-t border-slate-100 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs font-bold text-slate-500">
-              সব <span id="adm-team-count">৩৩</span>টি দলের তালিকা ও দ্রুত পয়েন্ট এডিট (নামে ক্লিক করলে প্রোফাইল খুলবে)
+              সব <span id="adm-team-count">৩২</span>টি দলের তালিকা ও দ্রুত পয়েন্ট এডিট (নামে ক্লিক করলে প্রোফাইল খুলবে)
             </div>
             <button type="button" onclick="clearAllTeams()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold shrink-0">
               সব দল মুছুন
@@ -1682,14 +1714,6 @@
           n++;
         }
       });
-      teams.push({
-        id: 'T33',
-        name: 'দল 33 (H5)',
-        players: 'খেলোয়াড় 65 ও 66',
-        group: 'H',
-        pts: 0
-      });
-
       return {
         config: {
           organizer: 'আয়োজনে: পাঁচবিবি এক্সপ্রেস',
@@ -1700,7 +1724,7 @@
           heroBadge: 'সিজন-১ • নকআউট ও রাউন্ড-রবিন',
           logoUrl: DEFAULT_LOGO_URL,
           guestUrl: DEFAULT_LOGO_URL,
-          statTeams: '৩৩',
+          statTeams: '৩২',
           statGroups: '৮',
           statMatches: '৬৩',
           charityTitle: 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
@@ -1833,11 +1857,11 @@
       hLogo.src = resolvedLogo;
       const resolvedGuest = resolveGuestBannerLogo(c.guestUrl);
       document.getElementById('pub-hero-guest').src = resolvedGuest;
-      document.getElementById('stat-teams').textContent = toBnDigits(c.statTeams || '৩৩');
+      document.getElementById('stat-teams').textContent = toBnDigits(c.statTeams || '৩২');
       document.getElementById('stat-groups').textContent = toBnDigits(c.statGroups || '৮');
       document.getElementById('stat-matches').textContent = toBnDigits(c.statMatches || '৬৩');
       document.getElementById('sch-total-matches').textContent = toBnDigits(c.statMatches || '৬৩');
-      document.getElementById('pub-format-title').textContent = `টুর্নামেন্ট ফরম্যাট (${toBnDigits(c.statMatches || '৬৩')}টি ম্যাচ)`;
+      document.getElementById('pub-format-title').textContent = `${toBnDigits(c.statTeams || '৩২')}টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (${toBnDigits(c.statGroups || '৮')}টি গ্রুপ)`;
       const chTitle = document.getElementById('pub-charity-title');
       if (chTitle) chTitle.textContent = c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা';
       const chDesc = document.getElementById('pub-charity-desc');
@@ -1857,7 +1881,7 @@
         'cfg-hero-badge': c.heroBadge,
         'cfg-logo-url': (c.logoUrl && !c.logoUrl.startsWith('data:')) ? c.logoUrl : '',
         'cfg-guest-url': (c.guestUrl && !c.guestUrl.startsWith('data:')) ? c.guestUrl : '',
-        'cfg-stat-teams': toBnDigits(c.statTeams || '৩৩'),
+        'cfg-stat-teams': toBnDigits(c.statTeams || '৩২'),
         'cfg-stat-groups': toBnDigits(c.statGroups || '৮'),
         'cfg-stat-matches': toBnDigits(c.statMatches || '৬৩'),
         'cfg-charity-title': c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
@@ -2208,7 +2232,7 @@
               ${list.length ? list.map((t, i) => `
                 <button type="button" onclick="openTeamProfile('${escapeHtml(t.id)}')" class="w-full text-left px-3.5 py-2 flex items-center justify-between text-xs hover:bg-emerald-50/70 active:bg-emerald-50 transition cursor-pointer">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-4 font-bold ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">${toBnDigits(i + 1)}</span>
+                    <span class="w-4 font-bold ${i === 0 ? 'text-amber-600' : i === 1 ? 'text-emerald-700' : 'text-slate-400'}">${toBnDigits(i + 1)}</span>
                     <img src="${escapeHtml(getTeamLogoSrc(t))}" alt="${escapeHtml(t.name)}" class="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0" />
                     <div class="min-w-0">
                       <div class="font-bold text-slate-800 truncate">${escapeHtml(t.name)}</div>
@@ -2227,6 +2251,7 @@
     }
 
     function renderSchedule() {
+      renderKnockoutBracket();
       const list = state.schedule || [];
       document.getElementById('schedule-list').innerHTML = list.length ? list.map(m => {
         const a = getTeam(m.teamAId), b = getTeam(m.teamBId);
@@ -2315,9 +2340,96 @@
       showToast('ম্যাচটি সময়সূচী থেকে মুছে ফেলা হয়েছে');
     }
 
+    function renderKnockoutBracket() {
+      const box = document.getElementById('knockout-bracket-body');
+      if (!box) return;
+      const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const top2 = {};
+      groups.forEach(g => {
+        const sorted = (state.teams || []).filter(t => t.group === g).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+        top2[g] = {
+          c: sorted[0] || { name: `গ্রুপ ${g} চ্যাম্পিয়ন`, id: '' },
+          r: sorted[1] || { name: `গ্রুপ ${g} রানার্স-আপ`, id: '' }
+        };
+      });
+
+      const r16Pairs = [
+        { no: '১', aLabel: 'A চ্যাম্পিয়ন', a: top2.A.c, bLabel: 'B রানার্স-আপ', b: top2.B.r },
+        { no: '২', aLabel: 'C চ্যাম্পিয়ন', a: top2.C.c, bLabel: 'D রানার্স-আপ', b: top2.D.r },
+        { no: '৩', aLabel: 'E চ্যাম্পিয়ন', a: top2.E.c, bLabel: 'F রানার্স-আপ', b: top2.F.r },
+        { no: '৪', aLabel: 'G চ্যাম্পিয়ন', a: top2.G.c, bLabel: 'H রানার্স-আপ', b: top2.H.r },
+        { no: '৫', aLabel: 'B চ্যাম্পিয়ন', a: top2.B.c, bLabel: 'A রানার্স-আপ', b: top2.A.r },
+        { no: '৬', aLabel: 'D চ্যাম্পিয়ন', a: top2.D.c, bLabel: 'C রানার্স-আপ', b: top2.C.r },
+        { no: '৭', aLabel: 'F চ্যাম্পিয়ন', a: top2.F.c, bLabel: 'E রানার্স-আপ', b: top2.E.r },
+        { no: '৮', aLabel: 'H চ্যাম্পিয়ন', a: top2.H.c, bLabel: 'G রানার্স-আপ', b: top2.G.r }
+      ];
+
+      const renderTeamBtn = (t) => t && t.id
+        ? `<button type="button" onclick="openTeamProfile('${escapeHtml(t.id)}')" class="font-bold text-slate-900 hover:text-[#064e3b] hover:underline truncate">${escapeHtml(t.name)}</button>`
+        : `<span class="font-semibold text-slate-500 truncate">${escapeHtml(t.name)}</span>`;
+
+      box.innerHTML = `
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-[#064e3b] flex items-center justify-between">
+            <span>রাউন্ড অফ ১৬ (৮টি ম্যাচ)</span>
+            <span class="text-[10px] font-semibold text-slate-500">পয়েন্ট টেবিল অনুযায়ী অটো</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${r16Pairs.map(p => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                <div class="text-[10px] font-bold text-emerald-700">ম্যাচ R16-${p.no} • ${p.aLabel} বনাম ${p.bLabel}</div>
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="min-w-0 flex-1 truncate">${renderTeamBtn(p.a)}</div>
+                  <span class="text-[10px] font-bold text-slate-400 shrink-0">VS</span>
+                  <div class="min-w-0 flex-1 text-right truncate">${renderTeamBtn(p.b)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-[#064e3b]">কোয়ার্টার ফাইনাল (৪টি ম্যাচ)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            ${[
+              ['QF-১', 'R16-১ বিজয়ী', 'R16-২ বিজয়ী'],
+              ['QF-২', 'R16-৩ বিজয়ী', 'R16-৪ বিজয়ী'],
+              ['QF-৩', 'R16-৫ বিজয়ী', 'R16-৬ বিজয়ী'],
+              ['QF-৪', 'R16-৭ বিজয়ী', 'R16-৮ বিজয়ী']
+            ].map(q => `
+              <div class="px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2">
+                <span class="font-extrabold text-[#064e3b] shrink-0">${q[0]}</span>
+                <span class="font-semibold text-slate-700 truncate">${q[1]} vs ${q[2]}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold text-[#064e3b]">সেমি-ফাইনাল (২টি ম্যাচ)</div>
+            <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-950"><b>SF-১:</b> QF-১ বিজয়ী vs QF-২ বিজয়ী</div>
+            <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-950"><b>SF-২:</b> QF-৩ বিজয়ী vs QF-৪ বিজয়ী</div>
+          </div>
+          <div class="space-y-1.5 flex flex-col justify-end">
+            <div class="text-xs font-extrabold text-amber-900">🏆 ফাইনাল (১টি ম্যাচ)</div>
+            <div class="p-3 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-amber-400 text-center space-y-0.5 shadow-sm">
+              <div class="text-[10px] font-extrabold text-amber-950">গ্র্যান্ড ফাইনাল</div>
+              <div class="text-xs font-extrabold text-[#064e3b]">SF-১ বিজয়ী vs SF-২ বিজয়ী</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function autoSeedSuper8() {
-      showToast('প্রতি গ্রুপের শীর্ষ ১টি দল নিয়ে সুপার-৮ প্রস্তুত হয়েছে');
-      switchTab('points');
+      switchTab('schedule');
+      renderKnockoutBracket();
+      setTimeout(() => {
+        const el = document.getElementById('knockout-bracket-card');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      showToast('প্রতি গ্রুপের শীর্ষ ২টি দল নিয়ে রাউন্ড অফ ১৬ ব্র্যাকেট সাজানো হয়েছে!');
     }
 
     function getSponsorTier(s, idx) {
