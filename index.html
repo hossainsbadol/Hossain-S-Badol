@@ -540,31 +540,85 @@
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
         <div>
           <h2 class="text-lg font-bold text-[#064e3b]">দল নিবন্ধন করুন</h2>
-          <p class="text-xs text-slate-500">আপনার দলের নাম ও খেলোয়াড়দের তথ্য পূরণ করে জমা দিন</p>
+          <p class="text-xs text-slate-500">দলের নাম, লোগো ও মোবাইল নম্বর অবশ্যই দিন। খেলোয়াড়দের নাম ও ছবি ঐচ্ছিক।</p>
         </div>
         <form onsubmit="submitTeamReg(event)" class="space-y-3">
           <div>
             <label class="text-xs font-semibold text-slate-700">দলের নাম *</label>
             <input id="reg-team" required type="text" placeholder="যেমন: পাঁচবিবি থান্ডার" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="text-xs font-semibold text-slate-700">খেলোয়াড় ১ *</label>
-              <input id="reg-p1" required type="text" placeholder="পূর্ণ নাম" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+
+          <!-- Required Team Logo (URL Link OR Upload) -->
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border-2 border-amber-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-extrabold text-[#064e3b]">দলের লোগো * (অবশ্যই দিতে হবে)</label>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">আবশ্যক</span>
             </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-700">খেলোয়াড় ২ *</label>
-              <input id="reg-p2" required type="text" placeholder="পূর্ণ নাম" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+            <div class="flex items-center gap-3">
+              <img id="reg-logo-preview" src="https://placehold.co/80x80/064e3b/ffffff?text=LOGO" alt="Team Logo" class="w-14 h-14 rounded-full object-cover bg-white border-2 border-amber-400 shrink-0 shadow-sm" />
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <input id="reg-logo" type="text" oninput="syncImgFieldPreview('regLogo', this.value, 'reg-logo-preview', 'https://placehold.co/80x80/064e3b/ffffff?text=LOGO')" placeholder="লোগো ছবির লিংক দিন (https://...)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:border-emerald-600 focus:outline-none" />
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="px-3 py-1.5 rounded-lg bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-[11px] font-bold cursor-pointer transition">
+                    📤 ছবি আপলোড করুন
+                    <input id="reg-logo-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'regLogo', 'reg-logo-preview', 'reg-logo', 320)" />
+                  </label>
+                  <button type="button" onclick="clearImgField('regLogo', 'reg-logo-preview', 'reg-logo', 'reg-logo-file', 'https://placehold.co/80x80/064e3b/ffffff?text=LOGO')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold">মুছুন</button>
+                  <span class="text-[10px] text-slate-500">লিংক দিন অথবা আপলোড করুন</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-700">মোবাইল নম্বর *</label>
-            <input id="reg-phone" required type="tel" placeholder="017XXXXXXXX" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+
+          <!-- Optional Players (Name + Photo via URL Link OR Upload) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-700">খেলোয়াড় ১ (ঐচ্ছিক)</label>
+                <span class="text-[10px] font-semibold text-slate-400">ইচ্ছামতো</span>
+              </div>
+              <input id="reg-p1" type="text" placeholder="খেলোয়াড় ১-এর নাম (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+              <div class="flex items-center gap-2">
+                <img id="reg-p1-preview" src="https://placehold.co/64x64/e2e8f0/475569?text=P1" alt="Player 1" class="w-10 h-10 rounded-full object-cover bg-white border border-slate-300 shrink-0" />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <input id="reg-p1-photo" type="text" oninput="syncImgFieldPreview('regP1', this.value, 'reg-p1-preview', 'https://placehold.co/64x64/e2e8f0/475569?text=P1')" placeholder="ছবির লিংক (ঐচ্ছিক)" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:border-emerald-600 focus:outline-none" />
+                  <div class="flex items-center gap-1.5">
+                    <label class="px-2 py-1 rounded-md bg-white hover:bg-emerald-50 border border-emerald-300 text-[#064e3b] text-[10px] font-bold cursor-pointer">
+                      📷 আপলোড
+                      <input id="reg-p1-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'regP1', 'reg-p1-preview', 'reg-p1-photo', 200)" />
+                    </label>
+                    <button type="button" onclick="clearImgField('regP1', 'reg-p1-preview', 'reg-p1-photo', 'reg-p1-file', 'https://placehold.co/64x64/e2e8f0/475569?text=P1')" class="text-[10px] text-slate-500 hover:text-rose-600 font-semibold">মুছুন</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-700">খেলোয়াড় ২ (ঐচ্ছিক)</label>
+                <span class="text-[10px] font-semibold text-slate-400">ইচ্ছামতো</span>
+              </div>
+              <input id="reg-p2" type="text" placeholder="খেলোয়াড় ২-এর নাম (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+              <div class="flex items-center gap-2">
+                <img id="reg-p2-preview" src="https://placehold.co/64x64/e2e8f0/475569?text=P2" alt="Player 2" class="w-10 h-10 rounded-full object-cover bg-white border border-slate-300 shrink-0" />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <input id="reg-p2-photo" type="text" oninput="syncImgFieldPreview('regP2', this.value, 'reg-p2-preview', 'https://placehold.co/64x64/e2e8f0/475569?text=P2')" placeholder="ছবির লিংক (ঐচ্ছিক)" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:border-emerald-600 focus:outline-none" />
+                  <div class="flex items-center gap-1.5">
+                    <label class="px-2 py-1 rounded-md bg-white hover:bg-emerald-50 border border-emerald-300 text-[#064e3b] text-[10px] font-bold cursor-pointer">
+                      📷 আপলোড
+                      <input id="reg-p2-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'regP2', 'reg-p2-preview', 'reg-p2-photo', 200)" />
+                    </label>
+                    <button type="button" onclick="clearImgField('regP2', 'reg-p2-preview', 'reg-p2-photo', 'reg-p2-file', 'https://placehold.co/64x64/e2e8f0/475569?text=P2')" class="text-[10px] text-slate-500 hover:text-rose-600 font-semibold">মুছুন</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="text-xs font-semibold text-slate-700">দলের লোগো URL (ঐচ্ছিক)</label>
-              <input id="reg-logo" type="text" placeholder="https://..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+              <label class="text-xs font-semibold text-slate-700">মোবাইল নম্বর *</label>
+              <input id="reg-phone" required type="tel" placeholder="017XXXXXXXX" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-700">দলের সোশ্যাল মিডিয়া লিংক (ঐচ্ছিক)</label>
@@ -849,9 +903,35 @@
           <input id="adm-edit-team-name" type="text" placeholder="দলের নাম" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
           <input id="adm-edit-team-pts" type="number" min="0" placeholder="পয়েন্ট" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
         </div>
-        <input id="adm-edit-team-players" type="text" placeholder="খেলোয়াড়দের নাম (যেমন: রাফি ও তামিম)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+        <input id="adm-edit-team-players" type="text" placeholder="খেলোয়াড়দের নাম (ঐচ্ছিক - যেমন: রাফি ও তামিম)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="adm-edit-team-logo" type="text" placeholder="দলের লোগো URL (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
+          <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+            <img id="adm-edit-p1-preview" src="https://placehold.co/56x56/e2e8f0/475569?text=P1" alt="P1" class="w-9 h-9 rounded-full object-cover bg-white border border-slate-300 shrink-0" />
+            <div class="flex-1 min-w-0 space-y-1">
+              <input id="adm-edit-p1-photo" type="text" oninput="syncImgFieldPreview('editP1', this.value, 'adm-edit-p1-preview', 'https://placehold.co/56x56/e2e8f0/475569?text=P1')" placeholder="খেলোয়াড় ১ ছবির লিংক (ঐচ্ছিক)" class="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px]" />
+              <div class="flex items-center gap-1.5">
+                <label class="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#064e3b] text-[10px] font-bold cursor-pointer">
+                  আপলোড <input id="adm-edit-p1-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'editP1', 'adm-edit-p1-preview', 'adm-edit-p1-photo', 200)" />
+                </label>
+                <button type="button" onclick="clearImgField('editP1', 'adm-edit-p1-preview', 'adm-edit-p1-photo', 'adm-edit-p1-file', 'https://placehold.co/56x56/e2e8f0/475569?text=P1')" class="text-[10px] text-slate-500 hover:text-rose-600 font-semibold">মুছুন</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+            <img id="adm-edit-p2-preview" src="https://placehold.co/56x56/e2e8f0/475569?text=P2" alt="P2" class="w-9 h-9 rounded-full object-cover bg-white border border-slate-300 shrink-0" />
+            <div class="flex-1 min-w-0 space-y-1">
+              <input id="adm-edit-p2-photo" type="text" oninput="syncImgFieldPreview('editP2', this.value, 'adm-edit-p2-preview', 'https://placehold.co/56x56/e2e8f0/475569?text=P2')" placeholder="খেলোয়াড় ২ ছবির লিংক (ঐচ্ছিক)" class="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px]" />
+              <div class="flex items-center gap-1.5">
+                <label class="px-2 py-0.5 rounded bg-white border border-emerald-300 text-[#064e3b] text-[10px] font-bold cursor-pointer">
+                  আপলোড <input id="adm-edit-p2-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'editP2', 'adm-edit-p2-preview', 'adm-edit-p2-photo', 200)" />
+                </label>
+                <button type="button" onclick="clearImgField('editP2', 'adm-edit-p2-preview', 'adm-edit-p2-photo', 'adm-edit-p2-file', 'https://placehold.co/56x56/e2e8f0/475569?text=P2')" class="text-[10px] text-slate-500 hover:text-rose-600 font-semibold">মুছুন</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="adm-edit-team-logo" type="text" oninput="syncImgFieldPreview('editLogo', this.value, 'adm-team-logo-preview', 'https://placehold.co/80x80/064e3b/ffffff?text=TEAM')" placeholder="দলের লোগো URL * (লিংক দিন)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
           <input id="adm-edit-team-social" type="text" placeholder="সোশ্যাল মিডিয়া লিংক (Facebook/YouTube)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm" />
         </div>
         <div class="p-3 rounded-xl bg-emerald-50/70 border border-dashed border-emerald-300 flex flex-wrap items-center justify-between gap-3">
@@ -863,8 +943,8 @@
               class="h-12 w-12 object-cover rounded-full bg-white border border-slate-200 p-0.5 shrink-0"
             />
             <div class="min-w-0">
-              <div class="text-xs font-bold text-[#064e3b]">দলের লোগো আপলোড করুন</div>
-              <div class="text-[11px] text-slate-600">PNG, JPG বা WebP (ফোন/পিসি থেকে সরাসরি)</div>
+              <div class="text-xs font-bold text-[#064e3b]">দলের লোগো আপলোড করুন *</div>
+              <div class="text-[11px] text-slate-600">লিংক দিন অথবা PNG, JPG / WebP ছবি আপলোড করুন</div>
             </div>
           </div>
           <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-[#064e3b] text-xs font-bold cursor-pointer transition shrink-0">
@@ -898,10 +978,37 @@
             </select>
             <input id="new-team-pts" type="number" min="0" value="0" placeholder="পয়েন্ট" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="new-team-players" type="text" placeholder="খেলোয়াড়দের নাম" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
-            <input id="new-team-logo" type="text" placeholder="লোগো URL (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+          <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/70 border border-amber-300">
+            <img id="new-team-logo-preview" src="https://placehold.co/64x64/064e3b/ffffff?text=LOGO" alt="Logo" class="w-11 h-11 rounded-full object-cover bg-white border border-amber-400 shrink-0" />
+            <div class="flex-1 min-w-0 space-y-1">
+              <input id="new-team-logo" type="text" oninput="syncImgFieldPreview('newLogo', this.value, 'new-team-logo-preview', 'https://placehold.co/64x64/064e3b/ffffff?text=LOGO')" placeholder="দলের লোগো URL * (অবশ্যই দিতে হবে)" class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs" />
+              <div class="flex items-center gap-2">
+                <label class="px-2.5 py-1 rounded-md bg-[#064e3b] text-amber-300 text-[10px] font-bold cursor-pointer">
+                  📤 লোগো আপলোড <input id="new-team-logo-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'newLogo', 'new-team-logo-preview', 'new-team-logo', 320)" />
+                </label>
+                <button type="button" onclick="clearImgField('newLogo', 'new-team-logo-preview', 'new-team-logo', 'new-team-logo-file', 'https://placehold.co/64x64/064e3b/ffffff?text=LOGO')" class="text-[10px] text-slate-500 hover:text-rose-600 font-semibold">মুছুন</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="new-team-players" type="text" placeholder="খেলোয়াড়দের নাম (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
             <input id="new-team-social" type="text" placeholder="সোশ্যাল লিংক (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="flex items-center gap-2 p-1.5 rounded-xl bg-white border border-slate-200">
+              <img id="new-p1-preview" src="https://placehold.co/48x48/e2e8f0/475569?text=P1" alt="P1" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />
+              <input id="new-p1-photo" type="text" oninput="syncImgFieldPreview('newP1', this.value, 'new-p1-preview', 'https://placehold.co/48x48/e2e8f0/475569?text=P1')" placeholder="খেলোয়াড় ১ ছবির লিংক (ঐচ্ছিক)" class="flex-1 min-w-0 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[11px]" />
+              <label class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-[#064e3b] text-[10px] font-bold cursor-pointer shrink-0">
+                📷 <input id="new-p1-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'newP1', 'new-p1-preview', 'new-p1-photo', 200)" />
+              </label>
+            </div>
+            <div class="flex items-center gap-2 p-1.5 rounded-xl bg-white border border-slate-200">
+              <img id="new-p2-preview" src="https://placehold.co/48x48/e2e8f0/475569?text=P2" alt="P2" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />
+              <input id="new-p2-photo" type="text" oninput="syncImgFieldPreview('newP2', this.value, 'new-p2-preview', 'https://placehold.co/48x48/e2e8f0/475569?text=P2')" placeholder="খেলোয়াড় ২ ছবির লিংক (ঐচ্ছিক)" class="flex-1 min-w-0 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[11px]" />
+              <label class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-[#064e3b] text-[10px] font-bold cursor-pointer shrink-0">
+                📷 <input id="new-p2-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'newP2', 'new-p2-preview', 'new-p2-photo', 200)" />
+              </label>
+            </div>
           </div>
           <button type="button" onclick="addNewTeam()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
             + দল যোগ করো
@@ -1025,11 +1132,42 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input id="adm-reg-team" required type="text" placeholder="দলের নাম *" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
               <input id="adm-reg-phone" required type="tel" placeholder="মোবাইল নম্বর *" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
-              <input id="adm-reg-p1" required type="text" placeholder="খেলোয়াড় ১ *" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
-              <input id="adm-reg-p2" required type="text" placeholder="খেলোয়াড় ২ *" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
-              <input id="adm-reg-logo" type="text" placeholder="লোগো URL (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
-              <input id="adm-reg-social" type="text" placeholder="সোশ্যাল লিংক (ঐচ্ছিক)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
             </div>
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/80 border border-amber-300">
+              <img id="adm-reg-logo-preview" src="https://placehold.co/64x64/064e3b/ffffff?text=LOGO" alt="Logo" class="w-11 h-11 rounded-full object-cover bg-white border border-amber-400 shrink-0" />
+              <div class="flex-1 min-w-0 space-y-1">
+                <input id="adm-reg-logo" type="text" oninput="syncImgFieldPreview('admRegLogo', this.value, 'adm-reg-logo-preview', 'https://placehold.co/64x64/064e3b/ffffff?text=LOGO')" placeholder="দলের লোগো URL * (অবশ্যই দিতে হবে)" class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs" />
+                <div class="flex items-center gap-2">
+                  <label class="px-2.5 py-1 rounded-md bg-[#064e3b] text-amber-300 text-[10px] font-bold cursor-pointer">
+                    📤 লোগো আপলোড <input id="adm-reg-logo-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'admRegLogo', 'adm-reg-logo-preview', 'adm-reg-logo', 320)" />
+                  </label>
+                  <button type="button" onclick="clearImgField('admRegLogo', 'adm-reg-logo-preview', 'adm-reg-logo', 'adm-reg-logo-file', 'https://placehold.co/64x64/064e3b/ffffff?text=LOGO')" class="text-[10px] text-slate-500 hover:text-rose-600 font-semibold">মুছুন</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="p-2 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <input id="adm-reg-p1" type="text" placeholder="খেলোয়াড় ১-এর নাম (ঐচ্ছিক)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs" />
+                <div class="flex items-center gap-2">
+                  <img id="adm-reg-p1-preview" src="https://placehold.co/48x48/e2e8f0/475569?text=P1" alt="P1" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />
+                  <input id="adm-reg-p1-photo" type="text" oninput="syncImgFieldPreview('admRegP1', this.value, 'adm-reg-p1-preview', 'https://placehold.co/48x48/e2e8f0/475569?text=P1')" placeholder="ছবির লিংক (ঐচ্ছিক)" class="flex-1 min-w-0 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[11px]" />
+                  <label class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-[#064e3b] text-[10px] font-bold cursor-pointer shrink-0">
+                    📷 <input id="adm-reg-p1-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'admRegP1', 'adm-reg-p1-preview', 'adm-reg-p1-photo', 200)" />
+                  </label>
+                </div>
+              </div>
+              <div class="p-2 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <input id="adm-reg-p2" type="text" placeholder="খেলোয়াড় ২-এর নাম (ঐচ্ছিক)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs" />
+                <div class="flex items-center gap-2">
+                  <img id="adm-reg-p2-preview" src="https://placehold.co/48x48/e2e8f0/475569?text=P2" alt="P2" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />
+                  <input id="adm-reg-p2-photo" type="text" oninput="syncImgFieldPreview('admRegP2', this.value, 'adm-reg-p2-preview', 'https://placehold.co/48x48/e2e8f0/475569?text=P2')" placeholder="ছবির লিংক (ঐচ্ছিক)" class="flex-1 min-w-0 px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[11px]" />
+                  <label class="px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-[#064e3b] text-[10px] font-bold cursor-pointer shrink-0">
+                    📷 <input id="adm-reg-p2-file" type="file" accept="image/*" class="hidden" onchange="handleImgFieldUpload(event, 'admRegP2', 'adm-reg-p2-preview', 'adm-reg-p2-photo', 200)" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <input id="adm-reg-social" type="text" placeholder="সোশ্যাল লিংক (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <select id="adm-reg-pay-method" class="px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold">
                 <option value="বিকাশ">বিকাশ</option>
@@ -1189,9 +1327,10 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-          <div class="text-[11px] font-bold text-slate-500">খেলোয়াড়দের নাম</div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="text-[11px] font-bold text-slate-500">খেলোয়াড়দের তথ্য</div>
           <div id="tp-players" class="text-sm font-bold text-slate-900">—</div>
+          <div id="tp-player-cards" class="hidden grid grid-cols-2 gap-2 pt-1"></div>
         </div>
 
         <a id="tp-social" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
@@ -1204,6 +1343,66 @@
         </div>
 
         <button type="button" onclick="closeTeamProfile()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Thank-You Confirmation Modal -->
+  <div id="reg-success-modal" onclick="if(event.target===this) closeRegSuccessModal(false)" class="hidden fixed inset-0 z-[65] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-amber-400 via-yellow-300 to-emerald-500 shadow-2xl">
+      <div class="bg-white rounded-[22px] overflow-hidden">
+        <div class="bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white px-5 py-5 text-center space-y-2 relative">
+          <div class="w-14 h-14 mx-auto rounded-full bg-amber-400 text-[#05382a] flex items-center justify-center text-3xl shadow-lg border-4 border-white/20">✓</div>
+          <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
+            নিবন্ধন সফল হয়েছে!
+          </div>
+          <h3 class="text-xl font-extrabold leading-snug">অসংখ্য ধন্যবাদ! 🎉</h3>
+          <p class="text-xs text-emerald-50 leading-relaxed">
+            পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-০১-এ আপনার দলের নিবন্ধন সফলভাবে জমা হয়েছে।
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-3.5">
+          <!-- Submitted Summary Card -->
+          <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <img id="rs-logo" src="https://placehold.co/64x64/064e3b/ffffff?text=T" alt="Team Logo" class="w-12 h-12 rounded-full object-cover bg-white border-2 border-amber-400 shrink-0 shadow-sm" />
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-emerald-700">নিবন্ধিত দল</div>
+                <div id="rs-team" class="text-base font-extrabold text-[#064e3b] truncate">—</div>
+                <div id="rs-phone" class="text-xs font-semibold text-slate-600 tabular-nums">—</div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-emerald-200/80 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">পেমেন্ট মাধ্যম</div>
+                <div id="rs-method" class="font-bold text-slate-800">—</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">TrxID</div>
+                <div id="rs-trx" class="font-bold text-slate-900 tabular-nums truncate">—</div>
+              </div>
+            </div>
+            <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-600 font-semibold">বর্তমান অবস্থা:</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-bold">⏳ যাচাই প্রক্রিয়াধীন</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] sm:text-xs text-slate-600 text-center leading-relaxed">
+            আমাদের টিম আপনার পেমেন্ট তথ্য যাচাই করে শীঘ্রই দলের অনুমোদন ও গ্রুপ নির্ধারণ করে দেবে। যেকোনো প্রয়োজনে যোগাযোগ:
+            <a href="tel:01707019349" class="font-extrabold text-[#064e3b] hover:underline tabular-nums">01707019349</a>
+          </p>
+
+          <div class="flex gap-2">
+            <button type="button" onclick="closeRegSuccessModal(false)" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              আরেকটি দল
+            </button>
+            <button type="button" onclick="closeRegSuccessModal(true)" class="flex-1 py-2.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs font-extrabold transition shadow-sm">
+              হোম পেজে যান
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1342,20 +1541,93 @@
       reader.readAsDataURL(file);
     }
 
-    function handleTeamLogoUpload(event) {
+    let uploadedImgs = {};
+
+    function compressImageToDataUrl(file, maxSide = 280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('ফাইল পড়া যায়নি'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => resolve(ev.target.result);
+          img.onload = () => {
+            const w = img.width || maxSide;
+            const h = img.height || maxSide;
+            const scale = Math.min(1, maxSide / Math.max(w, h));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              resolve(canvas.toDataURL('image/webp', quality));
+            } catch {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImgFieldUpload(event, key, previewId, urlInputId, maxSide = 280) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       if (!file.type.startsWith('image/')) {
         showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
         return;
       }
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedTeamLogo = e.target.result;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, maxSide, 0.78);
+        uploadedImgs[key] = dataUrl;
+        const prev = document.getElementById(previewId);
+        if (prev) prev.src = dataUrl;
+        const urlIn = document.getElementById(urlInputId);
+        if (urlIn) urlIn.value = '';
+        showToast('ছবি নির্বাচন হয়েছে!');
+      } catch {
+        showToast('ছবি লোড করা যায়নি, লিংক দিয়ে চেষ্টা করুন');
+      }
+    }
+
+    function syncImgFieldPreview(key, urlVal, previewId, fallback) {
+      const trimmed = String(urlVal || '').trim();
+      if (trimmed) {
+        uploadedImgs[key] = '';
+        const prev = document.getElementById(previewId);
+        if (prev) prev.src = safeUrl(trimmed, fallback);
+      } else if (!uploadedImgs[key]) {
+        const prev = document.getElementById(previewId);
+        if (prev) prev.src = fallback;
+      }
+    }
+
+    function clearImgField(key, previewId, urlInputId, fileInputId, fallback) {
+      uploadedImgs[key] = '';
+      const urlIn = document.getElementById(urlInputId);
+      if (urlIn) urlIn.value = '';
+      const fileIn = document.getElementById(fileInputId);
+      if (fileIn) fileIn.value = '';
+      const prev = document.getElementById(previewId);
+      if (prev) prev.src = fallback;
+    }
+
+    async function handleTeamLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
+        return;
+      }
+      try {
+        uploadedTeamLogo = await compressImageToDataUrl(file, 320, 0.8);
         document.getElementById('adm-team-logo-preview').src = uploadedTeamLogo;
+        document.getElementById('adm-edit-team-logo').value = '';
         showToast('দলের লোগো নির্বাচিত হয়েছে! আপডেট বাটনে ক্লিক করুন');
-      };
-      reader.readAsDataURL(file);
+      } catch {
+        showToast('লোগো লোড করা যায়নি');
+      }
     }
 
     function showToast(msg) {
@@ -1561,11 +1833,11 @@
       hLogo.src = resolvedLogo;
       const resolvedGuest = resolveGuestBannerLogo(c.guestUrl);
       document.getElementById('pub-hero-guest').src = resolvedGuest;
-      document.getElementById('stat-teams').textContent = c.statTeams || '৩৩';
-      document.getElementById('stat-groups').textContent = c.statGroups;
-      document.getElementById('stat-matches').textContent = c.statMatches;
-      document.getElementById('sch-total-matches').textContent = c.statMatches;
-      document.getElementById('pub-format-title').textContent = `টুর্নামেন্ট ফরম্যাট (${c.statMatches}টি ম্যাচ)`;
+      document.getElementById('stat-teams').textContent = toBnDigits(c.statTeams || '৩৩');
+      document.getElementById('stat-groups').textContent = toBnDigits(c.statGroups || '৮');
+      document.getElementById('stat-matches').textContent = toBnDigits(c.statMatches || '৬৩');
+      document.getElementById('sch-total-matches').textContent = toBnDigits(c.statMatches || '৬৩');
+      document.getElementById('pub-format-title').textContent = `টুর্নামেন্ট ফরম্যাট (${toBnDigits(c.statMatches || '৬৩')}টি ম্যাচ)`;
       const chTitle = document.getElementById('pub-charity-title');
       if (chTitle) chTitle.textContent = c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা';
       const chDesc = document.getElementById('pub-charity-desc');
@@ -1585,9 +1857,9 @@
         'cfg-hero-badge': c.heroBadge,
         'cfg-logo-url': (c.logoUrl && !c.logoUrl.startsWith('data:')) ? c.logoUrl : '',
         'cfg-guest-url': (c.guestUrl && !c.guestUrl.startsWith('data:')) ? c.guestUrl : '',
-        'cfg-stat-teams': c.statTeams,
-        'cfg-stat-groups': c.statGroups,
-        'cfg-stat-matches': c.statMatches,
+        'cfg-stat-teams': toBnDigits(c.statTeams || '৩৩'),
+        'cfg-stat-groups': toBnDigits(c.statGroups || '৮'),
+        'cfg-stat-matches': toBnDigits(c.statMatches || '৬৩'),
         'cfg-charity-title': c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
         'cfg-charity-desc': c.charityDesc || 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
       };
@@ -1609,9 +1881,9 @@
         heroBadge: document.getElementById('cfg-hero-badge').value.trim(),
         logoUrl: uploadedSiteLogo || logoInput || state.config.logoUrl || DEFAULT_LOGO_URL,
         guestUrl: uploadedGuestPhoto || guestInput || resolveGuestBannerLogo(state.config.guestUrl) || DEFAULT_LOGO_URL,
-        statTeams: document.getElementById('cfg-stat-teams').value.trim(),
-        statGroups: document.getElementById('cfg-stat-groups').value.trim(),
-        statMatches: document.getElementById('cfg-stat-matches').value.trim(),
+        statTeams: toBnDigits(document.getElementById('cfg-stat-teams').value.trim()),
+        statGroups: toBnDigits(document.getElementById('cfg-stat-groups').value.trim()),
+        statMatches: toBnDigits(document.getElementById('cfg-stat-matches').value.trim()),
         charityTitle: document.getElementById('cfg-charity-title').value.trim(),
         charityDesc: document.getElementById('cfg-charity-desc').value.trim()
       };
@@ -1923,20 +2195,20 @@
     function renderGroups() {
       const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
       const totalCountEl = document.getElementById('points-team-count');
-      if (totalCountEl) totalCountEl.textContent = state.teams.length;
+      if (totalCountEl) totalCountEl.textContent = toBnDigits(state.teams.length);
       document.getElementById('groups-grid').innerHTML = groups.map(g => {
         const list = state.teams.filter(t => t.group === g).sort((a, b) => (b.pts || 0) - (a.pts || 0));
         return `
           <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80">
             <div class="bg-[#064e3b] text-white px-3.5 py-2 flex items-center justify-between text-xs font-bold">
               <span>গ্রুপ ${escapeHtml(g)}</span>
-              <span class="text-emerald-200 font-normal">পয়েন্ট (${list.length} দল)</span>
+              <span class="text-emerald-200 font-normal">পয়েন্ট (${toBnDigits(list.length)} দল)</span>
             </div>
             <div class="divide-y divide-slate-100">
               ${list.length ? list.map((t, i) => `
                 <button type="button" onclick="openTeamProfile('${escapeHtml(t.id)}')" class="w-full text-left px-3.5 py-2 flex items-center justify-between text-xs hover:bg-emerald-50/70 active:bg-emerald-50 transition cursor-pointer">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-4 font-bold ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">${i + 1}</span>
+                    <span class="w-4 font-bold ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">${toBnDigits(i + 1)}</span>
                     <img src="${escapeHtml(getTeamLogoSrc(t))}" alt="${escapeHtml(t.name)}" class="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0" />
                     <div class="min-w-0">
                       <div class="font-bold text-slate-800 truncate">${escapeHtml(t.name)}</div>
@@ -2264,7 +2536,7 @@
     function renderAdminTeamList() {
       const container = document.getElementById('adm-team-quick-list');
       const countEl = document.getElementById('adm-team-count');
-      if (countEl) countEl.textContent = state.teams.length;
+      if (countEl) countEl.textContent = toBnDigits(state.teams.length);
       if (!container) return;
       if (!state.teams.length) {
         container.innerHTML = '<div class="sm:col-span-2 text-center text-xs text-slate-500 py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">দলের তালিকা খালি। উপরের ফর্ম থেকে নতুন দল যোগ করুন।</div>';
@@ -2295,7 +2567,7 @@
       if (!t) return;
       openConfirmModal(`"${t.name}" দলটি তালিকা থেকে মুছে ফেলতে চান?`, () => {
         state.teams = state.teams.filter(x => x.id !== id);
-        state.config.statTeams = String(state.teams.length);
+        state.config.statTeams = toBnDigits(state.teams.length);
         if (state.live.teamAId === id) state.live.teamAId = state.teams[0]?.id || '';
         if (state.live.teamBId === id) state.live.teamBId = state.teams[1]?.id || state.teams[0]?.id || '';
         if (activeProfileTeamId === id) closeTeamProfile();
@@ -2314,7 +2586,7 @@
       if (!state.teams.length) { showToast('দলের তালিকা আগে থেকেই খালি'); return; }
       openConfirmModal('সবগুলো দল তালিকা থেকে একসাথে মুছে ফেলতে চান?', () => {
         state.teams = [];
-        state.config.statTeams = '0';
+        state.config.statTeams = '০';
         state.live.teamAId = '';
         state.live.teamBId = '';
         closeTeamProfile();
@@ -2335,18 +2607,29 @@
     function addNewTeam() {
       const name = document.getElementById('new-team-name').value.trim();
       if (!name) { showToast('নতুন দলের নাম লিখুন'); return; }
+      const logoUrl = document.getElementById('new-team-logo').value.trim();
+      const logo = uploadedImgs.newLogo || logoUrl;
+      if (!logo) {
+        showToast('দলের লোগো অবশ্যই দিতে হবে (লিংক দিন অথবা ছবি আপলোড করুন)');
+        document.getElementById('new-team-logo').focus();
+        return;
+      }
       const group = document.getElementById('new-team-group').value || 'A';
       const pts = Math.max(0, parseInt(document.getElementById('new-team-pts').value, 10) || 0);
-      const players = document.getElementById('new-team-players').value.trim() || 'খেলোয়াড় তথ্য পরে যোগ করুন';
-      const logo = document.getElementById('new-team-logo').value.trim();
+      const players = document.getElementById('new-team-players').value.trim();
+      const p1Photo = uploadedImgs.newP1 || document.getElementById('new-p1-photo').value.trim() || '';
+      const p2Photo = uploadedImgs.newP2 || document.getElementById('new-p2-photo').value.trim() || '';
       const social = document.getElementById('new-team-social').value.trim();
       const id = nextTeamId();
-      state.teams.push({ id, name, players, group, pts, logo, social });
-      state.config.statTeams = String(state.teams.length);
-      ['new-team-name', 'new-team-players', 'new-team-logo', 'new-team-social'].forEach(elId => {
+      state.teams.push({ id, name, players, group, pts, logo, social, p1Photo, p2Photo });
+      state.config.statTeams = toBnDigits(state.teams.length);
+      ['new-team-name', 'new-team-players', 'new-team-social'].forEach(elId => {
         const el = document.getElementById(elId);
         if (el) el.value = '';
       });
+      clearImgField('newLogo', 'new-team-logo-preview', 'new-team-logo', 'new-team-logo-file', 'https://placehold.co/64x64/064e3b/ffffff?text=LOGO');
+      clearImgField('newP1', 'new-p1-preview', 'new-p1-photo', 'new-p1-file', 'https://placehold.co/48x48/e2e8f0/475569?text=P1');
+      clearImgField('newP2', 'new-p2-preview', 'new-p2-photo', 'new-p2-file', 'https://placehold.co/48x48/e2e8f0/475569?text=P2');
       document.getElementById('new-team-pts').value = '0';
       saveState();
       showToast(`"${name}" দলটি গ্রুপ ${group}-এ যুক্ত হয়েছে!`);
@@ -2392,6 +2675,29 @@
       document.getElementById('tp-group').textContent = 'গ্রুপ ' + (t.group || '-');
       document.getElementById('tp-players').textContent = t.players || 'তথ্য যোগ করা হয়নি';
       document.getElementById('tp-pts').textContent = t.pts || 0;
+
+      const pCardsEl = document.getElementById('tp-player-cards');
+      if (pCardsEl) {
+        const p1Img = safeUrl(t.p1Photo, '');
+        const p2Img = safeUrl(t.p2Photo, '');
+        if (p1Img || p2Img) {
+          const nameParts = String(t.players || '').split(/\s+ও\s+|,\s*/).map(s => s.trim()).filter(Boolean);
+          const cards = [
+            { img: p1Img, label: nameParts[0] || 'খেলোয়াড় ১' },
+            { img: p2Img, label: nameParts[1] || 'খেলোয়াড় ২' }
+          ].filter(c => c.img);
+          pCardsEl.innerHTML = cards.map(c => `
+            <div class="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-white border border-slate-200 text-center">
+              <img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.label)}" class="w-14 h-14 rounded-full object-cover border-2 border-emerald-200" />
+              <div class="text-[11px] font-bold text-slate-800 truncate w-full">${escapeHtml(c.label)}</div>
+            </div>
+          `).join('');
+          pCardsEl.classList.remove('hidden');
+        } else {
+          pCardsEl.classList.add('hidden');
+          pCardsEl.innerHTML = '';
+        }
+      }
 
       const socEl = document.getElementById('tp-social');
       const socHref = safeUrl(t.social, '');
@@ -2444,21 +2750,47 @@
       uploadedTeamLogo = '';
       const fileIn = document.getElementById('adm-team-logo-file');
       if (fileIn) fileIn.value = '';
+
+      uploadedImgs.editP1 = '';
+      uploadedImgs.editP2 = '';
+      const p1In = document.getElementById('adm-edit-p1-photo');
+      const p2In = document.getElementById('adm-edit-p2-photo');
+      if (p1In && document.activeElement !== p1In) p1In.value = (t.p1Photo && !t.p1Photo.startsWith('data:')) ? t.p1Photo : '';
+      if (p2In && document.activeElement !== p2In) p2In.value = (t.p2Photo && !t.p2Photo.startsWith('data:')) ? t.p2Photo : '';
+      const p1Prev = document.getElementById('adm-edit-p1-preview');
+      const p2Prev = document.getElementById('adm-edit-p2-preview');
+      if (p1Prev) p1Prev.src = safeUrl(t.p1Photo, 'https://placehold.co/56x56/e2e8f0/475569?text=P1');
+      if (p2Prev) p2Prev.src = safeUrl(t.p2Photo, 'https://placehold.co/56x56/e2e8f0/475569?text=P2');
+      const p1File = document.getElementById('adm-edit-p1-file');
+      const p2File = document.getElementById('adm-edit-p2-file');
+      if (p1File) p1File.value = '';
+      if (p2File) p2File.value = '';
     }
 
     function saveTeamEdit() {
       const id = document.getElementById('adm-edit-team-id').value;
       const t = state.teams.find(x => x.id === id);
       if (!t) return;
+      const logoUrl = document.getElementById('adm-edit-team-logo').value.trim();
+      const nextLogo = uploadedTeamLogo || logoUrl || t.logo || '';
+      if (!nextLogo) {
+        showToast('দলের লোগো অবশ্যই দিতে হবে (লিংক দিন অথবা ছবি আপলোড করুন)');
+        return;
+      }
       t.name = document.getElementById('adm-edit-team-name').value.trim() || t.name;
       t.players = document.getElementById('adm-edit-team-players').value.trim();
       t.pts = Math.max(0, parseInt(document.getElementById('adm-edit-team-pts').value, 10) || 0);
-      const logoUrl = document.getElementById('adm-edit-team-logo').value.trim();
-      t.logo = uploadedTeamLogo || logoUrl || t.logo || '';
+      t.logo = nextLogo;
+      const p1Url = document.getElementById('adm-edit-p1-photo').value.trim();
+      const p2Url = document.getElementById('adm-edit-p2-photo').value.trim();
+      t.p1Photo = uploadedImgs.editP1 || p1Url || (t.p1Photo && t.p1Photo.startsWith('data:') ? t.p1Photo : '');
+      t.p2Photo = uploadedImgs.editP2 || p2Url || (t.p2Photo && t.p2Photo.startsWith('data:') ? t.p2Photo : '');
       t.social = document.getElementById('adm-edit-team-social').value.trim();
       uploadedTeamLogo = '';
+      uploadedImgs.editP1 = '';
+      uploadedImgs.editP2 = '';
       saveState();
-      showToast('দলের তথ্য, লোগো ও সোশ্যাল লিংক আপডেট হয়েছে!');
+      showToast('দলের তথ্য, লোগো, খেলোয়াড়ের ছবি ও সোশ্যাল লিংক আপডেট হয়েছে!');
     }
 
     function changeScore(side, d) {
@@ -2639,7 +2971,19 @@
         if (!trx) trx = m[3].trim();
         if (!status) status = m[4].trim();
       }
-      return { cleanP2, method, sender, trx, status };
+      let p1Photo = r.p1_photo || '';
+      let p2Photo = r.p2_photo || '';
+      const p1m = cleanP2.match(/\s*\[P1:([^\]]*)\]/);
+      if (p1m) {
+        if (!p1Photo) p1Photo = p1m[1].trim();
+        cleanP2 = cleanP2.replace(/\s*\[P1:[^\]]*\]/, '').trim();
+      }
+      const p2m = cleanP2.match(/\s*\[P2:([^\]]*)\]/);
+      if (p2m) {
+        if (!p2Photo) p2Photo = p2m[1].trim();
+        cleanP2 = cleanP2.replace(/\s*\[P2:[^\]]*\]/, '').trim();
+      }
+      return { cleanP2, method, sender, trx, status, p1Photo, p2Photo };
     }
 
     async function insertRegistrationRecord(fullRow) {
@@ -2649,14 +2993,17 @@
       const missingCol = error.code === 'PGRST204' || msg.includes('column') || msg.includes('schema cache');
       if (!missingCol) return { error };
 
-      // পুরোনো Supabase স্কিমায় পেমেন্ট কলাম না থাকলে player2-এ পেমেন্ট তথ্য নিরাপদভাবে সংরক্ষণ করে জমা দাও
-      const tag = (fullRow.payment_method || fullRow.sender_number || fullRow.trx_id)
-        ? ` [PAY:${fullRow.payment_method || ''}|${fullRow.sender_number || ''}|${fullRow.trx_id || ''}|${fullRow.payment_status || 'পেন্ডিং'}]`
-        : '';
+      // পুরোনো Supabase স্কিমায় অতিরিক্ত কলাম না থাকলে player2-এ পেমেন্ট ও খেলোয়াড় ছবির তথ্য নিরাপদভাবে সংরক্ষণ করো
+      let meta = '';
+      if (fullRow.p1_photo) meta += ` [P1:${fullRow.p1_photo}]`;
+      if (fullRow.p2_photo) meta += ` [P2:${fullRow.p2_photo}]`;
+      if (fullRow.payment_method || fullRow.sender_number || fullRow.trx_id) {
+        meta += ` [PAY:${fullRow.payment_method || ''}|${fullRow.sender_number || ''}|${fullRow.trx_id || ''}|${fullRow.payment_status || 'পেন্ডিং'}]`;
+      }
       const baseRow = {
         team_name: fullRow.team_name,
-        player1: fullRow.player1,
-        player2: fullRow.player2 + tag,
+        player1: fullRow.player1 || '',
+        player2: (fullRow.player2 || '') + meta,
         phone: fullRow.phone,
         logo_url: fullRow.logo_url,
         social_url: fullRow.social_url
@@ -2667,13 +3014,21 @@
 
     async function submitTeamReg(e) {
       e.preventDefault();
+      const logoVal = uploadedImgs.regLogo || document.getElementById('reg-logo').value.trim();
+      if (!logoVal) {
+        showToast('দলের লোগো অবশ্যই দিতে হবে! লিংক দিন অথবা ছবি আপলোড করুন।');
+        document.getElementById('reg-logo').focus();
+        return;
+      }
       const methodEl = document.querySelector('input[name="reg-pay-method"]:checked');
       const row = {
         team_name: document.getElementById('reg-team').value.trim(),
         player1: document.getElementById('reg-p1').value.trim(),
         player2: document.getElementById('reg-p2').value.trim(),
+        p1_photo: uploadedImgs.regP1 || document.getElementById('reg-p1-photo').value.trim() || null,
+        p2_photo: uploadedImgs.regP2 || document.getElementById('reg-p2-photo').value.trim() || null,
         phone: document.getElementById('reg-phone').value.trim(),
-        logo_url: document.getElementById('reg-logo').value.trim() || null,
+        logo_url: logoVal,
         social_url: document.getElementById('reg-social').value.trim() || null,
         payment_method: methodEl ? methodEl.value : 'বিকাশ',
         sender_number: document.getElementById('reg-sender').value.trim() || null,
@@ -2686,19 +3041,51 @@
         return;
       }
       e.target.reset();
+      clearImgField('regLogo', 'reg-logo-preview', 'reg-logo', 'reg-logo-file', 'https://placehold.co/80x80/064e3b/ffffff?text=LOGO');
+      clearImgField('regP1', 'reg-p1-preview', 'reg-p1-photo', 'reg-p1-file', 'https://placehold.co/64x64/e2e8f0/475569?text=P1');
+      clearImgField('regP2', 'reg-p2-preview', 'reg-p2-photo', 'reg-p2-file', 'https://placehold.co/64x64/e2e8f0/475569?text=P2');
       if (adminUnlocked) loadRegistrations(false);
-      showToast('পেমেন্ট তথ্যসহ নিবন্ধন "নিবন্ধন" ফোল্ডারে জমা হয়েছে!');
-      switchTab('home');
+      openRegSuccessModal(row);
+    }
+
+    function openRegSuccessModal(row) {
+      const logoFallback = 'https://placehold.co/64x64/064e3b/ffffff?text=' + encodeURIComponent(((row && row.team_name) || 'T').charAt(0));
+      const logoEl = document.getElementById('rs-logo');
+      if (logoEl) logoEl.src = safeUrl(row && row.logo_url, logoFallback);
+      const teamEl = document.getElementById('rs-team');
+      if (teamEl) teamEl.textContent = (row && row.team_name) || 'আপনার দল';
+      const phoneEl = document.getElementById('rs-phone');
+      if (phoneEl) phoneEl.textContent = (row && row.phone) ? '📞 ' + row.phone : '';
+      const methodEl = document.getElementById('rs-method');
+      if (methodEl) methodEl.textContent = (row && row.payment_method) || 'মোবাইল ব্যাংকিং';
+      const trxEl = document.getElementById('rs-trx');
+      if (trxEl) trxEl.textContent = (row && row.trx_id) || 'দেওয়া হয়নি';
+      const m = document.getElementById('reg-success-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeRegSuccessModal(goHome) {
+      const m = document.getElementById('reg-success-modal');
+      if (m) m.classList.add('hidden');
+      if (goHome) switchTab('home');
     }
 
     async function submitAdminTeamReg(e) {
       e.preventDefault();
+      const logoVal = uploadedImgs.admRegLogo || document.getElementById('adm-reg-logo').value.trim();
+      if (!logoVal) {
+        showToast('দলের লোগো অবশ্যই দিতে হবে! লিংক দিন অথবা ছবি আপলোড করুন।');
+        document.getElementById('adm-reg-logo').focus();
+        return;
+      }
       const row = {
         team_name: document.getElementById('adm-reg-team').value.trim(),
         player1: document.getElementById('adm-reg-p1').value.trim(),
         player2: document.getElementById('adm-reg-p2').value.trim(),
+        p1_photo: uploadedImgs.admRegP1 || document.getElementById('adm-reg-p1-photo').value.trim() || null,
+        p2_photo: uploadedImgs.admRegP2 || document.getElementById('adm-reg-p2-photo').value.trim() || null,
         phone: document.getElementById('adm-reg-phone').value.trim(),
-        logo_url: document.getElementById('adm-reg-logo').value.trim() || null,
+        logo_url: logoVal,
         social_url: document.getElementById('adm-reg-social').value.trim() || null,
         payment_method: document.getElementById('adm-reg-pay-method').value,
         sender_number: document.getElementById('adm-reg-sender').value.trim() || null,
@@ -2711,6 +3098,9 @@
         return;
       }
       e.target.reset();
+      clearImgField('admRegLogo', 'adm-reg-logo-preview', 'adm-reg-logo', 'adm-reg-logo-file', 'https://placehold.co/64x64/064e3b/ffffff?text=LOGO');
+      clearImgField('admRegP1', 'adm-reg-p1-preview', 'adm-reg-p1-photo', 'adm-reg-p1-file', 'https://placehold.co/48x48/e2e8f0/475569?text=P1');
+      clearImgField('admRegP2', 'adm-reg-p2-preview', 'adm-reg-p2-photo', 'adm-reg-p2-file', 'https://placehold.co/48x48/e2e8f0/475569?text=P2');
       loadRegistrations(false);
       showToast(`"${row.team_name}" অ্যাডমিন থেকে নিবন্ধন ফোল্ডারে যুক্ত হয়েছে!`);
     }
@@ -2783,7 +3173,13 @@
                 <img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(r.team_name)}" class="w-11 h-11 rounded-full object-cover border border-emerald-200 bg-white shrink-0" />
                 <div class="min-w-0">
                   <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(r.team_name)}</div>
-                  <div class="text-xs text-slate-600 truncate">খেলোয়াড়: ${escapeHtml(r.player1)} ও ${escapeHtml(pay.cleanP2)}</div>
+                  <div class="text-xs text-slate-600 truncate">খেলোয়াড়: ${escapeHtml([r.player1, pay.cleanP2].filter(Boolean).join(' ও ') || 'দেওয়া হয়নি')}</div>
+                  ${(pay.p1Photo || pay.p2Photo) ? `
+                    <div class="flex items-center gap-1.5 mt-1">
+                      ${pay.p1Photo ? `<img src="${escapeHtml(safeUrl(pay.p1Photo, ''))}" alt="P1" class="w-6 h-6 rounded-full object-cover border border-emerald-200" />` : ''}
+                      ${pay.p2Photo ? `<img src="${escapeHtml(safeUrl(pay.p2Photo, ''))}" alt="P2" class="w-6 h-6 rounded-full object-cover border border-emerald-200" />` : ''}
+                    </div>
+                  ` : ''}
                   <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-2">
                     <a href="tel:${escapeHtml(r.phone)}" class="text-[#064e3b] font-semibold hover:underline">📞 ${escapeHtml(r.phone)}</a>
                     ${socialHref ? `<a href="${escapeHtml(socialHref)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">🔗 সোশ্যাল</a>` : ''}
@@ -2824,16 +3220,19 @@
       const grpEl = document.getElementById('reg-grp-' + regId);
       const group = grpEl ? grpEl.value : 'A';
       const id = nextTeamId();
+      const playersText = [r.player1, pay.cleanP2].filter(Boolean).join(' ও ');
       state.teams.push({
         id,
         name: r.team_name,
-        players: `${r.player1} ও ${pay.cleanP2}`,
+        players: playersText,
         group,
         pts: 0,
         logo: r.logo_url || '',
+        p1Photo: pay.p1Photo || '',
+        p2Photo: pay.p2Photo || '',
         social: r.social_url || ''
       });
-      state.config.statTeams = String(state.teams.length);
+      state.config.statTeams = toBnDigits(state.teams.length);
       saveState();
       showToast(`"${r.team_name}" দলটি গ্রুপ ${group}-এ যুক্ত হয়েছে ও প্রোফাইল তৈরি হয়েছে!`);
     }
@@ -2979,6 +3378,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeRegSuccessModal(false);
         closeConfirmModal();
         closeTeamProfile();
         closePinModal();
