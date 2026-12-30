@@ -792,29 +792,23 @@
               <span class="text-xs sm:text-sm font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">মাত্র ২,০০০ টাকা</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
               <label class="cursor-pointer">
                 <input type="radio" name="reg-pay-method" value="বিকাশ" checked onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
-                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-[#e2136e] peer-checked:bg-pink-50/70 peer-checked:text-[#c91061] transition">
-                  বিকাশ (bKash)
+                <div class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-center text-[11px] sm:text-sm font-extrabold text-slate-700 peer-checked:border-[#e2136e] peer-checked:bg-pink-50/70 peer-checked:text-[#c91061] transition leading-tight">
+                  বিকাশ<span class="block sm:inline sm:ml-1 text-[10px] sm:text-xs font-bold opacity-80">(bKash)</span>
                 </div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="reg-pay-method" value="নগদ" onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
-                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-orange-500 peer-checked:bg-orange-50/70 peer-checked:text-orange-600 transition">
-                  নগদ (Nagad)
+                <div class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-center text-[11px] sm:text-sm font-extrabold text-slate-700 peer-checked:border-orange-500 peer-checked:bg-orange-50/70 peer-checked:text-orange-600 transition leading-tight">
+                  নগদ<span class="block sm:inline sm:ml-1 text-[10px] sm:text-xs font-bold opacity-80">(Nagad)</span>
                 </div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="reg-pay-method" value="রকেট" onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
-                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-purple-600 peer-checked:bg-purple-50/70 peer-checked:text-purple-700 transition">
-                  রকেট (Rocket)
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="reg-pay-method" value="ব্যাংক ট্রান্সফার" onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
-                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-[#064e3b] peer-checked:bg-emerald-50/70 peer-checked:text-[#064e3b] transition">
-                  ব্যাংক ট্রান্সফার
+                <div class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-center text-[11px] sm:text-sm font-extrabold text-slate-700 peer-checked:border-purple-600 peer-checked:bg-purple-50/70 peer-checked:text-purple-700 transition leading-tight">
+                  রকেট<span class="block sm:inline sm:ml-1 text-[10px] sm:text-xs font-bold opacity-80">(Rocket)</span>
                 </div>
               </label>
             </div>
@@ -4861,8 +4855,7 @@
       const labelMap = {
         'বিকাশ': 'বিকাশ পার্সোনাল নম্বর:',
         'নগদ': 'নগদ পার্সোনাল নম্বর:',
-        'রকেট': 'রকেট পার্সোনাল নম্বর:',
-        'ব্যাংক ট্রান্সফার': 'ব্যাংক / পেমেন্ট যোগাযোগ নম্বর:'
+        'রকেট': 'রকেট পার্সোনাল নম্বর:'
       };
       if (labelEl) labelEl.textContent = labelMap[method] || 'পেমেন্ট নম্বর:';
       if (numEl) numEl.textContent = '01707019349';
@@ -4959,7 +4952,7 @@
         return;
       }
       const methodEl = document.querySelector('input[name="reg-pay-method"]:checked');
-      const allowedMethods = ['বিকাশ', 'নগদ', 'রকেট', 'ব্যাংক ট্রান্সফার'];
+      const allowedMethods = ['বিকাশ', 'নগদ', 'রকেট'];
       const chosenMethod = methodEl && allowedMethods.includes(methodEl.value) ? methodEl.value : 'বিকাশ';
       const socialRaw = document.getElementById('reg-social').value.trim();
       const row = {
