@@ -228,7 +228,7 @@
               মাদক নয়, খেলাধুলা হোক তারুণ্যের প্রথম পছন্দ!
             </div>
             <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-amber-300">
-              <span>🏆</span> <span id="pub-hero-badge">সিজন-১ • নকআউট ও রাউন্ড-রবিন</span>
+              <span>🏆</span> <span id="pub-hero-badge">সিজন-১ • লটারি নকআউট (বেস্ট অফ ৩)</span>
             </div>
             <h1 id="pub-hero-title" class="text-lg sm:text-2xl font-bold leading-snug tracking-tight">
               পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১
@@ -275,7 +275,7 @@
           <div class="text-[11px] font-semibold text-emerald-700 mt-1">গ্রুপ দেখুন →</div>
         </button>
         <button onclick="switchTab('schedule')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
-          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-matches">৫৯</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-matches">২৪</div>
           <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">মোট ম্যাচ</div>
           <div class="text-[11px] font-semibold text-emerald-700 mt-1">সূচী দেখুন →</div>
         </button>
@@ -450,47 +450,51 @@
       <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#064e3b] min-w-0">
-            <span>🔀</span> <span id="pub-format-title">১৬টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (২টি গ্রুপ)</span>
+            <span>🔀</span> <span id="pub-format-title">১৬ দলের ২ গ্রুপ লটারি নকআউট ফরম্যাট</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#064e3b] text-[10px] font-bold shrink-0">মোট ৫৯ ম্যাচ</span>
+          <span id="pub-format-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#064e3b] text-[10px] font-bold shrink-0">বেস্ট অফ ৩</span>
         </div>
 
-        <div class="space-y-2.5 text-xs sm:text-sm">
-          <!-- Group Stage -->
+        <div class="space-y-2 text-xs sm:text-sm">
+          <!-- Stage 1: Round 1 -->
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
             <div class="w-6 h-6 rounded-full bg-[#064e3b] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">১</div>
             <div class="space-y-1 min-w-0 flex-1">
-              <div id="pub-r1-title" class="font-extrabold text-[#064e3b] leading-tight">গ্রুপ পর্ব (মোট ৫৬টি ম্যাচ)</div>
+              <div id="pub-r1-title" class="font-extrabold text-[#064e3b] leading-tight">রাউন্ড-১: গ্রুপ নকআউট (৮ টাই • সর্বোচ্চ ২৪ ম্যাচ)</div>
               <ul id="pub-r1-desc" class="text-[11px] sm:text-xs text-slate-700 leading-relaxed space-y-0.5">
-                <li>• <b>গ্রুপ সংখ্যা:</b> ২টি গ্রুপ (গ্রুপ A ও গ্রুপ B)</li>
-                <li>• <b>প্রতি গ্রুপে দল:</b> ৮টি করে দল (২ × ৮ = ১৬টি)</li>
-                <li>• <b>গ্রুপ পর্বে ম্যাচ:</b> প্রতি গ্রুপে ২৮টি করে ম্যাচ। মোট গ্রুপ ম্যাচ = ২ × ২৮ = ৫৬টি।</li>
-                <li>• <b>পরবর্তী রাউন্ডে উত্তীর্ণ:</b> প্রতিটি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) যাবে <b>সেমি-ফাইনাল (নকআউট)</b>-এ।</li>
+                <li>• <b>২টি গ্রুপ:</b> গ্রুপ A (A1–A8) ও গ্রুপ B (B1–B8), প্রতি গ্রুপে ৮ দল।</li>
+                <li>• <b>লটারি জোড়া:</b> প্রতি গ্রুপে ৪টি জোড়া — প্রতিটিতে <b>বেস্ট অফ ৩</b> (২টি জিতলে কোয়ার্টার ফাইনাল)।</li>
+                <li>• <b>উত্তীর্ণ:</b> গ্রুপ A থেকে ৪ দল (<b>Q1–Q4</b>) ও গ্রুপ B থেকে ৪ দল (<b>X1–X4</b>)।</li>
               </ul>
             </div>
           </div>
 
-          <!-- Knockout Stage -->
+          <!-- Stage 2: QF, SF, Final -->
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/90">
             <div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">২</div>
             <div class="space-y-2 min-w-0 flex-1">
-              <div id="pub-r2-title" class="font-extrabold text-amber-950 leading-tight">নকআউট পর্ব (মোট ৩টি ম্যাচ)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] sm:text-xs">
-                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 flex items-center justify-between gap-1">
-                  <span class="font-semibold text-slate-700">সেমি-ফাইনাল</span>
-                  <span class="font-extrabold text-[#064e3b]">২টি ম্যাচ</span>
+              <div id="pub-r2-title" class="font-extrabold text-amber-950 leading-tight">কোয়ার্টার → সেমিফাইনাল → ফাইনাল (বেস্ট অফ ৩)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 space-y-0.5">
+                  <div class="font-bold text-[#064e3b]">কোয়ার্টার ফাইনাল (৪ টাই)</div>
+                  <div class="text-[10px] text-slate-600">Q1 vs Q3, Q2 vs Q4 • X1 vs X3, X2 vs X4</div>
                 </div>
-                <div class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-100 to-yellow-100 border border-amber-300 flex items-center justify-between gap-1">
-                  <span class="font-bold text-amber-950">🏆 ফাইনাল</span>
-                  <span class="font-extrabold text-amber-950">১টি ম্যাচ</span>
+                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 space-y-0.5">
+                  <div class="font-bold text-[#064e3b]">সেমিফাইনাল (২ টাই)</div>
+                  <div class="text-[10px] text-slate-600">৪ বিজয়ী (Y1–Y4) লটারি জোড়ায়</div>
+                </div>
+                <div class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-100 to-yellow-100 border border-amber-300 space-y-0.5">
+                  <div class="font-bold text-amber-950">🏆 ফাইনাল (১ টাই)</div>
+                  <div class="text-[10px] text-amber-900">২ জয়ে চ্যাম্পিয়ন ও রানার্স আপ</div>
                 </div>
               </div>
+              <p class="text-[10px] text-slate-600 leading-snug">মোট ১৫টি নকআউট সিরিজ (রাউন্ড-১: ৮, কোয়ার্টার: ৪, সেমি: ২, ফাইনাল: ১)। রাউন্ড-১ এ সর্বোচ্চ ২৪টি ম্যাচ।</p>
             </div>
           </div>
         </div>
 
         <button type="button" onclick="autoSeedSuper8()" class="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-emerald-200 text-[#064e3b] font-bold text-xs sm:text-sm transition">
-          সেমি-ফাইনাল ও ফাইনাল ব্র্যাকেট দেখুন →
+          সম্পূর্ণ লটারি ও নকআউট ব্র্যাকেট দেখুন →
         </button>
       </div>
 
@@ -527,27 +531,31 @@
 
     <!-- ==================== VIEW 2: SCHEDULE ==================== -->
     <section id="view-schedule" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">খেলার সময়সূচী ও ফিক্সচার</h2>
-          <p class="text-xs text-slate-500">মোট <span id="sch-total-matches">৫৯</span>টি ম্যাচ • গ্রুপ পর্ব ও নকআউট</p>
+          <h2 class="text-lg font-bold text-slate-900">খেলার সময়সূচী ও ব্র্যাকেট</h2>
+          <p class="text-xs text-slate-500">রাউন্ড-১ (সর্বোচ্চ <span id="sch-total-matches">২৪</span> ম্যাচ) • বেস্ট অফ ৩ লটারি নকআউট</p>
         </div>
-        <button onclick="autoSeedSuper8()" class="px-3 py-1.5 rounded-lg bg-[#064e3b] text-white text-xs font-bold hover:bg-emerald-800">
-          নকআউট ব্র্যাকেট সাজাও
+        <button onclick="autoSeedSuper8()" class="px-3 py-1.5 rounded-lg bg-[#064e3b] text-white text-xs font-bold hover:bg-emerald-800 shrink-0">
+          ব্র্যাকেট দেখুন
         </button>
       </div>
-      <div id="schedule-list" class="space-y-2.5"></div>
 
-      <!-- Dynamic Semi -> Final Knockout Bracket (16-Team, 2-Group Format) -->
+      <!-- Dynamic 4-Stage Best-of-3 Knockout Bracket (16 Teams, 2 Groups) -->
       <div id="knockout-bracket-card" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-200/90">
         <div class="bg-gradient-to-r from-[#064e3b] via-[#045d43] to-[#064e3b] text-white px-4 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-sm font-extrabold">
             <span>🏆</span>
-            <span>নকআউট পর্ব ব্র্যাকেট (৩টি ম্যাচ)</span>
+            <span>লটারি ও নকআউট ব্র্যাকেট (বেস্ট অফ ৩)</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] font-extrabold shrink-0">লাইভ তালিকা</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] font-extrabold shrink-0">লাইভ আপডেট</span>
         </div>
         <div id="knockout-bracket-body" class="p-3.5 sm:p-4 space-y-4"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+        <div class="text-sm font-extrabold text-[#064e3b]">নির্ধারিত ম্যাচ সূচী</div>
+        <div id="schedule-list" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -676,8 +684,8 @@
     <section id="view-points" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">পয়েন্ট টেবিল (<span id="points-team-count">১৬</span> দল • ২ গ্রুপ)</h2>
-          <p class="text-xs text-slate-500">প্রতি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) সেমি-ফাইনালে উঠবে • দলে ক্লিক করে প্রোফাইল দেখুন</p>
+          <h2 class="text-lg font-bold text-slate-900">গ্রুপ ও দল তালিকা (<span id="points-team-count">১৬</span> দল • ২ গ্রুপ)</h2>
+          <p class="text-xs text-slate-500">গ্রুপ A (A1–A8) ও গ্রুপ B (B1–B8) • বেস্ট অফ ৩ জিতে প্রতি গ্রুপ থেকে ৪ দল কোয়ার্টার ফাইনালে যাবে</p>
         </div>
       </div>
       <div id="groups-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -1301,6 +1309,27 @@
         <div id="admin-schedule-list" class="space-y-2 max-h-60 overflow-y-auto pt-1"></div>
       </div>
 
+      <!-- 5.1. Lottery & Best-of-3 Knockout Bracket Manager -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-300 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[#064e3b]">৫.১. লটারি ও নকআউট ব্র্যাকেট ম্যানেজার</h3>
+            <p class="text-[11px] text-slate-500">১৬ দল (A1–A8, B1–B8) → Q1–Q4 / X1–X4 → Y1–Y4 → ফাইনাল (বেস্ট অফ ৩)</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">অটো প্রগ্রেশন</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="drawRound1Lottery()" class="px-3 py-1.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs font-bold transition">🎲 রাউন্ড-১ লটারি (A ও B)</button>
+          <button type="button" onclick="drawQuarterLottery()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">🎲 কোয়ার্টার লটারি</button>
+          <button type="button" onclick="drawSemiLottery()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">🎲 সেমিফাইনাল লটারি</button>
+          <button type="button" onclick="syncBracketToSchedule()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">📅 ফিক্সচারে পাঠাও</button>
+          <button type="button" onclick="resetBracketOnly()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition">রিসেট</button>
+        </div>
+
+        <div id="admin-bracket-body" class="space-y-4"></div>
+      </div>
+
       <!-- 6. Registrations Folder ("নিবন্ধন") -->
       <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-300">
         <div class="bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-amber-200">
@@ -1446,7 +1475,7 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
         <div>
           <h3 class="text-base font-bold text-[#064e3b]">৯. ব্যাকআপ ও রিসেট</h3>
-          <p class="text-xs text-slate-500">সব ডেটা ব্যাকআপ রাখুন অথবা ১৬ দল ও ২ গ্রুপের নতুন ডিফল্ট সেটআপে রিসেট করুন</p>
+          <p class="text-xs text-slate-500">সব ডেটা ব্যাকআপ রাখুন অথবা ১৬ দল, ২ গ্রুপ (A ও B) ও বেস্ট-অফ-৩ লটারি ব্র্যাকেটের ডিফল্ট সেটআপে রিসেট করুন</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="exportAllJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">JSON Export</button>
@@ -1729,11 +1758,13 @@
         </div>
 
         <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
-          <h4 class="font-extrabold text-[#064e3b]">২. খেলার ফরম্যাট ও টাই-ব্রেকার</h4>
+          <h4 class="font-extrabold text-[#064e3b]">২. খেলার ফরম্যাট ও নিয়ম (বেস্ট অফ ৩ লটারি নকআউট)</h4>
           <ul class="list-disc pl-4 space-y-1">
-            <li><strong>গ্রুপ পর্ব:</strong> ১৬ দল ২টি গ্রুপে (A ও B) প্রতি গ্রুপে ৮টি করে দল নিয়ে খেলবে (মোট ৫৬টি ম্যাচ)। প্রতি গ্রুপের শীর্ষ ২ দল সেমি-ফাইনালে উঠবে।</li>
-            <li><strong>নকআউট পর্ব:</strong> সেমি-ফাইনাল (২টি ম্যাচ: A1 vs B2, B1 vs A2) → ফাইনাল (১টি ম্যাচ), মোট ৩টি ম্যাচ।</li>
-            <li><strong>পয়েন্ট ও টাই-ব্রেকার:</strong> (১) মোট পয়েন্ট/জয়, (২) সেট ডিফারেন্স, (৩) পয়েন্ট/র‍্যালি ডিফারেন্স, (৪) হেড-টু-হেড।</li>
+            <li><strong>গ্রুপ বিভাজন:</strong> মোট ১৬টি দল ২টি গ্রুপে — গ্রুপ A (A1–A8) ও গ্রুপ B (B1–B8)।</li>
+            <li><strong>রাউন্ড-১ (গ্রুপ নকআউট):</strong> লটারির মাধ্যমে প্রতি গ্রুপে ৪টি জোড়া হবে (মোট ৮টি টাই, প্রতিটিতে বেস্ট অফ ৩ = সর্বোচ্চ ২৪টি ম্যাচ)। যে দল ২টি ম্যাচ জিতবে সে কোয়ার্টার ফাইনালে উঠবে (গ্রুপ A → Q1–Q4, গ্রুপ B → X1–X4)।</li>
+            <li><strong>কোয়ার্টার ফাইনাল:</strong> লটারির মাধ্যমে Q1 vs Q3, Q2 vs Q4 (গ্রুপ A) এবং X1 vs X3, X2 vs X4 (গ্রুপ B) — প্রতিটিতে বেস্ট অফ ৩। বিজয়ী ৪ দল (Y1–Y4) সেমিফাইনালে উঠবে।</li>
+            <li><strong>সেমিফাইনাল:</strong> Y1–Y4 লটারির মাধ্যমে ২টি জোড়ায় বেস্ট অফ ৩ খেলবে; বিজয়ী ২ দল ফাইনালে যাবে।</li>
+            <li><strong>ফাইনাল:</strong> ২টি ফাইনালিস্ট দল বেস্ট অফ ৩ খেলবে — ২টি ম্যাচ জয়ী দল চ্যাম্পিয়ন ও অপর দল রানার্স আপ।</li>
           </ul>
         </div>
 
@@ -1888,17 +1919,158 @@
       return out;
     }
 
+    function clampBo3(v) {
+      const n = parseInt(v, 10);
+      if (!Number.isFinite(n) || n < 0) return 0;
+      return n > 2 ? 2 : n;
+    }
+
+    function createDefaultBracket(teams) {
+      const all = Array.isArray(teams) ? teams : [];
+      const gA = all.filter(t => t && t.group === 'A').map(t => t.id);
+      const gB = all.filter(t => t && t.group === 'B').map(t => t.id);
+      const mkR1 = (ids, prefix) => [0, 1, 2, 3].map(i => ({
+        code: prefix + (i + 1),
+        teamA: ids[i * 2] || '',
+        teamB: ids[i * 2 + 1] || '',
+        winsA: 0,
+        winsB: 0,
+        winner: ''
+      }));
+      return {
+        r1A: mkR1(gA, 'Q'),
+        r1B: mkR1(gB, 'X'),
+        qfA: [
+          { code: 'Y1', slotA: 'Q1', slotB: 'Q3', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' },
+          { code: 'Y2', slotA: 'Q2', slotB: 'Q4', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' }
+        ],
+        qfB: [
+          { code: 'Y3', slotA: 'X1', slotB: 'X3', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' },
+          { code: 'Y4', slotA: 'X2', slotB: 'X4', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' }
+        ],
+        sf: [
+          { code: 'SF1', slotA: 'Y1', slotB: 'Y2', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' },
+          { code: 'SF2', slotA: 'Y3', slotB: 'Y4', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' }
+        ],
+        final: { code: 'F', slotA: 'SF1', slotB: 'SF2', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '', runnerUp: '' }
+      };
+    }
+
+    function sanitizeMatchObj(raw, fallback) {
+      const m = isPlainObject(raw) ? stripDangerousKeys(raw) : {};
+      const winsA = clampBo3(m.winsA);
+      const winsB = clampBo3(m.winsB);
+      const teamA = typeof m.teamA === 'string' ? m.teamA : (fallback.teamA || '');
+      const teamB = typeof m.teamB === 'string' ? m.teamB : (fallback.teamB || '');
+      let winner = '';
+      if (winsA === 2 && winsB < 2 && teamA) winner = teamA;
+      else if (winsB === 2 && winsA < 2 && teamB) winner = teamB;
+      const out = {
+        code: typeof m.code === 'string' ? m.code : fallback.code,
+        teamA,
+        teamB,
+        winsA,
+        winsB,
+        winner
+      };
+      if (fallback.slotA) out.slotA = typeof m.slotA === 'string' ? m.slotA : fallback.slotA;
+      if (fallback.slotB) out.slotB = typeof m.slotB === 'string' ? m.slotB : fallback.slotB;
+      if (Object.prototype.hasOwnProperty.call(fallback, 'runnerUp')) {
+        out.runnerUp = winner ? (winner === teamA ? teamB : teamA) : '';
+      }
+      return out;
+    }
+
+    function sanitizeBracket(raw, teams) {
+      const def = createDefaultBracket(teams);
+      if (!isPlainObject(raw)) return def;
+      const b = stripDangerousKeys(raw);
+      const mapArr = (arr, defArr) => defArr.map((d, i) => sanitizeMatchObj(Array.isArray(arr) ? arr[i] : null, d));
+      return {
+        r1A: mapArr(b.r1A, def.r1A),
+        r1B: mapArr(b.r1B, def.r1B),
+        qfA: mapArr(b.qfA, def.qfA),
+        qfB: mapArr(b.qfB, def.qfB),
+        sf: mapArr(b.sf, def.sf),
+        final: sanitizeMatchObj(b.final, def.final)
+      };
+    }
+
+    function propagateBracket(brk) {
+      if (!brk) return brk;
+      const slotMap = {};
+      ['r1A', 'r1B'].forEach(key => {
+        (brk[key] || []).forEach(m => {
+          if (m.winsA === 2 && m.winsB < 2 && m.teamA) m.winner = m.teamA;
+          else if (m.winsB === 2 && m.winsA < 2 && m.teamB) m.winner = m.teamB;
+          else m.winner = '';
+          slotMap[m.code] = m.winner || '';
+        });
+      });
+      const syncTie = (m) => {
+        const nextA = m.slotA ? (slotMap[m.slotA] || '') : m.teamA;
+        const nextB = m.slotB ? (slotMap[m.slotB] || '') : m.teamB;
+        if (nextA !== m.teamA || nextB !== m.teamB) {
+          m.teamA = nextA;
+          m.teamB = nextB;
+          if (!nextA || !nextB) {
+            m.winsA = 0;
+            m.winsB = 0;
+            m.winner = '';
+          } else if (m.winner && m.winner !== nextA && m.winner !== nextB) {
+            m.winsA = 0;
+            m.winsB = 0;
+            m.winner = '';
+          }
+        }
+        if (m.teamA && m.teamB) {
+          if (m.winsA === 2 && m.winsB < 2) m.winner = m.teamA;
+          else if (m.winsB === 2 && m.winsA < 2) m.winner = m.teamB;
+          else m.winner = '';
+        } else {
+          m.winner = '';
+        }
+        slotMap[m.code] = m.winner || '';
+      };
+      (brk.qfA || []).forEach(syncTie);
+      (brk.qfB || []).forEach(syncTie);
+      (brk.sf || []).forEach(syncTie);
+      if (brk.final) {
+        syncTie(brk.final);
+        brk.final.runnerUp = brk.final.winner
+          ? (brk.final.winner === brk.final.teamA ? brk.final.teamB : brk.final.teamA)
+          : '';
+      }
+      return brk;
+    }
+
+    function ensureBracket() {
+      if (!state.bracket || !isPlainObject(state.bracket)) {
+        state.bracket = createDefaultBracket(state.teams);
+      }
+      return propagateBracket(state.bracket);
+    }
+
     function sanitizeStateShape(raw) {
       const def = createDefaultState();
       if (!isPlainObject(raw)) return def;
       const clean = stripDangerousKeys(raw);
+      const teams = Array.isArray(clean.teams) ? clean.teams.filter(isPlainObject).map(stripDangerousKeys) : def.teams;
+      const cfg = isPlainObject(clean.config) ? Object.assign({}, def.config, stripDangerousKeys(clean.config)) : def.config;
+      // Migrate old pre-bracket defaults smoothly without touching custom admin values
+      if (!isPlainObject(clean.bracket)) {
+        if (cfg.statMatches === '৫৯' || cfg.statMatches === '59') cfg.statMatches = '২৪';
+        if (cfg.heroBadge === 'সিজন-১ • নকআউট ও রাউন্ড-রবিন') cfg.heroBadge = def.config.heroBadge;
+      }
+      const bracket = propagateBracket(sanitizeBracket(clean.bracket, teams));
       return {
-        config: isPlainObject(clean.config) ? Object.assign({}, def.config, stripDangerousKeys(clean.config)) : def.config,
+        config: cfg,
         live: isPlainObject(clean.live) ? Object.assign({}, def.live, stripDangerousKeys(clean.live)) : def.live,
-        teams: Array.isArray(clean.teams) ? clean.teams.filter(isPlainObject).map(stripDangerousKeys) : def.teams,
+        teams,
         sponsors: Array.isArray(clean.sponsors) ? clean.sponsors.filter(isPlainObject).map(stripDangerousKeys) : def.sponsors,
         schedule: Array.isArray(clean.schedule) ? clean.schedule.filter(isPlainObject).map(stripDangerousKeys) : def.schedule,
-        notices: Array.isArray(clean.notices) ? clean.notices.filter(isPlainObject).map(stripDangerousKeys) : def.notices
+        notices: Array.isArray(clean.notices) ? clean.notices.filter(isPlainObject).map(stripDangerousKeys) : def.notices,
+        bracket
       };
     }
 
@@ -2120,12 +2292,12 @@
           heroTitle: 'পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১',
           heroSupport: 'সার্বিক সহযোগিতায় : উপজেলা নির্বাহী অফিসার (ইউ,এন,ও) পাঁচবিবি, জয়পুরহাট।',
           heroSlogan: 'মাদক নয়, খেলাধুলা হোক তারুণ্যের প্রথম পছন্দ!',
-          heroBadge: 'সিজন-১ • নকআউট ও রাউন্ড-রবিন',
+          heroBadge: 'সিজন-১ • লটারি নকআউট (বেস্ট অফ ৩)',
           logoUrl: DEFAULT_LOGO_URL,
           guestUrl: DEFAULT_LOGO_URL,
           statTeams: '১৬',
           statGroups: '২',
-          statMatches: '৫৯',
+          statMatches: '২৪',
           charityTitle: 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
           charityDesc: 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
         },
@@ -2152,11 +2324,16 @@
           { name: 'ফিলজোন ফ্যাশন', tier: 'গোল্ড স্পনসর', tagline: 'প্রিমিয়াম লাইফস্টাইল ও স্পোর্টস কালেকশন', logo: 'https://placehold.co/160x80/0f172a/38bdf8?text=FeelZone', link: 'https://feelzonebd.com' }
         ],
         schedule: [
-          { stage: 'গ্রুপ A', court: 'কোর্ট ১', teamAId: 'T1', teamBId: 'T2', time: 'সন্ধ্যা ৬:০০', status: 'চলমান' },
-          { stage: 'গ্রুপ A', court: 'কোর্ট ২', teamAId: 'T3', teamBId: 'T4', time: 'সন্ধ্যা ৬:৩০', status: 'আসন্ন' },
-          { stage: 'গ্রুপ B', court: 'কোর্ট ১', teamAId: 'T9', teamBId: 'T10', time: 'সন্ধ্যা ৭:০০', status: 'আসন্ন' },
-          { stage: 'গ্রুপ B', court: 'কোর্ট ২', teamAId: 'T11', teamBId: 'T12', time: 'সন্ধ্যা ৭:৩০', status: 'আসন্ন' }
+          { stage: 'গ্রুপ A • রাউন্ড-১ (Q1)', court: 'কোর্ট ১', teamAId: 'T1', teamBId: 'T2', time: 'সন্ধ্যা ৬:০০ (বেস্ট অফ ৩)', status: 'চলমান' },
+          { stage: 'গ্রুপ A • রাউন্ড-১ (Q2)', court: 'কোর্ট ২', teamAId: 'T3', teamBId: 'T4', time: 'সন্ধ্যা ৬:৩০ (বেস্ট অফ ৩)', status: 'আসন্ন' },
+          { stage: 'গ্রুপ A • রাউন্ড-১ (Q3)', court: 'কোর্ট ১', teamAId: 'T5', teamBId: 'T6', time: 'সন্ধ্যা ৭:০০ (বেস্ট অফ ৩)', status: 'আসন্ন' },
+          { stage: 'গ্রুপ A • রাউন্ড-১ (Q4)', court: 'কোর্ট ২', teamAId: 'T7', teamBId: 'T8', time: 'সন্ধ্যা ৭:৩০ (বেস্ট অফ ৩)', status: 'আসন্ন' },
+          { stage: 'গ্রুপ B • রাউন্ড-১ (X1)', court: 'কোর্ট ১', teamAId: 'T9', teamBId: 'T10', time: 'রাত ৮:০০ (বেস্ট অফ ৩)', status: 'আসন্ন' },
+          { stage: 'গ্রুপ B • রাউন্ড-১ (X2)', court: 'কোর্ট ২', teamAId: 'T11', teamBId: 'T12', time: 'রাত ৮:৩০ (বেস্ট অফ ৩)', status: 'আসন্ন' },
+          { stage: 'গ্রুপ B • রাউন্ড-১ (X3)', court: 'কোর্ট ১', teamAId: 'T13', teamBId: 'T14', time: 'রাত ৯:০০ (বেস্ট অফ ৩)', status: 'আসন্ন' },
+          { stage: 'গ্রুপ B • রাউন্ড-১ (X4)', court: 'কোর্ট ২', teamAId: 'T15', teamBId: 'T16', time: 'রাত ৯:৩০ (বেস্ট অফ ৩)', status: 'আসন্ন' }
         ],
+        bracket: createDefaultBracket(teams),
         notices: [
           {
             text: 'পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-০১-এর রেজিস্ট্রেশন ও দল নিবন্ধনের শেষ তারিখ ৩ জানুয়ারি ২০২৭।',
@@ -2616,9 +2793,9 @@
       document.getElementById('pub-hero-guest').src = resolvedGuest;
       document.getElementById('stat-teams').textContent = toBnDigits(c.statTeams || '১৬');
       document.getElementById('stat-groups').textContent = toBnDigits(c.statGroups || '২');
-      document.getElementById('stat-matches').textContent = toBnDigits(c.statMatches || '৫৯');
-      document.getElementById('sch-total-matches').textContent = toBnDigits(c.statMatches || '৫৯');
-      document.getElementById('pub-format-title').textContent = `${toBnDigits(c.statTeams || '১৬')}টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (${toBnDigits(c.statGroups || '২')}টি গ্রুপ)`;
+      document.getElementById('stat-matches').textContent = toBnDigits(c.statMatches || '২৪');
+      document.getElementById('sch-total-matches').textContent = toBnDigits(c.statMatches || '২৪');
+      document.getElementById('pub-format-title').textContent = `${toBnDigits(c.statTeams || '১৬')} দলের ${toBnDigits(c.statGroups || '২')} গ্রুপ লটারি নকআউট ফরম্যাট`;
       const chTitle = document.getElementById('pub-charity-title');
       if (chTitle) chTitle.textContent = c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা';
       const chDesc = document.getElementById('pub-charity-desc');
@@ -2640,7 +2817,7 @@
         'cfg-guest-url': (c.guestUrl && !c.guestUrl.startsWith('data:')) ? c.guestUrl : '',
         'cfg-stat-teams': toBnDigits(c.statTeams || '১৬'),
         'cfg-stat-groups': toBnDigits(c.statGroups || '২'),
-        'cfg-stat-matches': toBnDigits(c.statMatches || '৫৯'),
+        'cfg-stat-matches': toBnDigits(c.statMatches || '২৪'),
         'cfg-charity-title': c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
         'cfg-charity-desc': c.charityDesc || 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
       };
@@ -3406,23 +3583,34 @@
       }
     }
 
+    function getTeamBracketBadge(teamId) {
+      if (!teamId || !state.bracket) return '';
+      const b = propagateBracket(state.bracket);
+      if (b.final && b.final.winner === teamId) return '<span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[9px] font-extrabold">🏆 চ্যাম্পিয়ন</span>';
+      if (b.final && b.final.runnerUp === teamId) return '<span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[9px] font-bold">🥈 রানার্স আপ</span>';
+      if (b.final && (b.final.teamA === teamId || b.final.teamB === teamId)) return '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9px] font-bold">ফাইনাল</span>';
+      if ((b.sf || []).some(m => m.teamA === teamId || m.teamB === teamId)) return '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-[#064e3b] text-[9px] font-bold">সেমি</span>';
+      if ([...(b.qfA || []), ...(b.qfB || [])].some(m => m.teamA === teamId || m.teamB === teamId)) return '<span class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[9px] font-bold">কোয়ার্টার</span>';
+      return '';
+    }
+
     function renderGroups() {
       const groups = ['A', 'B'];
       const totalCountEl = document.getElementById('points-team-count');
       if (totalCountEl) totalCountEl.textContent = toBnDigits(state.teams.length);
       document.getElementById('groups-grid').innerHTML = groups.map(g => {
-        const list = state.teams.filter(t => t.group === g).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+        const list = state.teams.filter(t => t.group === g);
         return `
           <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80">
             <div class="bg-[#064e3b] text-white px-3.5 py-2 flex items-center justify-between text-xs font-bold">
-              <span>গ্রুপ ${escapeHtml(g)}</span>
-              <span class="text-emerald-200 font-normal">পয়েন্ট (${toBnDigits(list.length)} দল)</span>
+              <span>গ্রুপ ${escapeHtml(g)} (${escapeHtml(g)}1–${escapeHtml(g)}${toBnDigits(list.length)})</span>
+              <span class="text-emerald-200 font-normal">${toBnDigits(list.length)} দল</span>
             </div>
             <div class="divide-y divide-slate-100">
               ${list.length ? list.map((t, i) => `
-                <button type="button" data-team-id="${escapeHtml(t.id)}" class="w-full text-left px-3.5 py-2 flex items-center justify-between text-xs hover:bg-emerald-50/70 active:bg-emerald-50 transition cursor-pointer">
+                <button type="button" data-team-id="${escapeHtml(t.id)}" class="w-full text-left px-3.5 py-2 flex items-center justify-between gap-2 text-xs hover:bg-emerald-50/70 active:bg-emerald-50 transition cursor-pointer">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-4 font-bold ${i === 0 ? 'text-amber-600' : i === 1 ? 'text-emerald-700' : 'text-slate-400'}">${toBnDigits(i + 1)}</span>
+                    <span class="w-6 text-[10px] font-extrabold text-[#064e3b] shrink-0">${escapeHtml(g)}${i + 1}</span>
                     <img src="${escapeHtml(getTeamLogoSrc(t))}" alt="${escapeHtml(t.name)}" class="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0" />
                     <div class="min-w-0">
                       <div class="font-bold text-slate-800 truncate">${escapeHtml(t.name)}</div>
@@ -3430,7 +3618,7 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-[#064e3b] font-extrabold">${Number(t.pts) || 0}</span>
+                    ${getTeamBracketBadge(t.id)}
                     <span class="text-[11px] text-slate-400">›</span>
                   </div>
                 </button>
@@ -3533,56 +3721,399 @@
       showToast('ম্যাচটি সময়সূচী থেকে মুছে ফেলা হয়েছে');
     }
 
+    function findTeamOrPlaceholder(teamId, fallbackLabel) {
+      if (teamId) {
+        const found = (state.teams || []).find(t => t.id === teamId);
+        if (found) return found;
+      }
+      return { id: '', name: fallbackLabel || 'নির্ধারিত হয়নি', players: '' };
+    }
+
+    function shuffleCopy(arr) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function getBracketStageList(brk, stage) {
+      if (stage === 'final') return brk.final ? [brk.final] : [];
+      return Array.isArray(brk[stage]) ? brk[stage] : [];
+    }
+
+    function renderBo3Pips(wins) {
+      const w = clampBo3(wins);
+      return `<span class="inline-flex items-center gap-0.5 shrink-0" aria-label="${w} জয়">` +
+        [0, 1].map(i => `<span class="w-2 h-2 rounded-full ${i < w ? 'bg-emerald-600' : 'bg-slate-200'}"></span>`).join('') +
+        `</span>`;
+    }
+
+    function renderPublicTieCard(m, label, accentClass) {
+      const tA = findTeamOrPlaceholder(m.teamA, m.slotA ? `${m.slotA} বিজয়ী` : 'দল নির্ধারিত নয়');
+      const tB = findTeamOrPlaceholder(m.teamB, m.slotB ? `${m.slotB} বিজয়ী` : 'দল নির্ধারিত নয়');
+      const winA = m.winner && m.teamA && m.winner === m.teamA;
+      const winB = m.winner && m.teamB && m.winner === m.teamB;
+      const row = (t, wins, isWin, isLoss) => `
+        <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg ${isWin ? 'bg-emerald-100/80 border border-emerald-300' : 'bg-white border border-slate-100'} ${isLoss ? 'opacity-65' : ''}">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${t.id ? `<img src="${escapeHtml(getTeamLogoSrc(t))}" alt="" class="w-5 h-5 rounded-full object-cover border border-slate-200 shrink-0" />` : `<span class="w-5 h-5 rounded-full bg-slate-100 text-[9px] font-bold text-slate-400 flex items-center justify-center shrink-0">?</span>`}
+            ${t.id
+              ? `<button type="button" data-team-id="${escapeHtml(t.id)}" class="text-xs font-bold ${isWin ? 'text-[#064e3b]' : 'text-slate-800'} hover:text-[#064e3b] hover:underline truncate text-left">${escapeHtml(t.name)}</button>`
+              : `<span class="text-[11px] font-semibold text-slate-400 truncate">${escapeHtml(t.name)}</span>`}
+            ${isWin ? '<span class="text-[9px] font-extrabold text-emerald-700 shrink-0">✓</span>' : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${renderBo3Pips(wins)}
+            <span class="w-4 text-right text-xs font-extrabold ${isWin ? 'text-[#064e3b]' : 'text-slate-600'}">${toBnDigits(clampBo3(wins))}</span>
+          </div>
+        </div>`;
+      return `
+        <div class="p-2.5 rounded-xl border ${accentClass} space-y-1.5">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-bold">
+            <span class="text-[#064e3b] truncate">${escapeHtml(label)}</span>
+            <span class="text-slate-500 shrink-0">${m.winner ? 'সম্পন্ন' : 'বেস্ট অফ ৩'}</span>
+          </div>
+          <div class="space-y-1">
+            ${row(tA, m.winsA, winA, winB)}
+            ${row(tB, m.winsB, winB, winA)}
+          </div>
+        </div>`;
+    }
+
     function renderKnockoutBracket() {
       const box = document.getElementById('knockout-bracket-body');
       if (!box) return;
-      const groups = ['A', 'B'];
-      const top2 = {};
-      groups.forEach(g => {
-        const sorted = (state.teams || []).filter(t => t.group === g).sort((a, b) => (b.pts || 0) - (a.pts || 0));
-        top2[g] = {
-          c: sorted[0] || { name: `গ্রুপ ${g} চ্যাম্পিয়ন`, id: '' },
-          r: sorted[1] || { name: `গ্রুপ ${g} রানার্স-আপ`, id: '' }
-        };
-      });
+      const b = ensureBracket();
+      const f = b.final || {};
+      const champ = f.winner ? findTeamOrPlaceholder(f.winner, '') : null;
+      const runner = f.runnerUp ? findTeamOrPlaceholder(f.runnerUp, '') : null;
 
-      const sfPairs = [
-        { no: '১', aLabel: 'A চ্যাম্পিয়ন', a: top2.A.c, bLabel: 'B রানার্স-আপ', b: top2.B.r },
-        { no: '২', aLabel: 'B চ্যাম্পিয়ন', a: top2.B.c, bLabel: 'A রানার্স-আপ', b: top2.A.r }
-      ];
+      box.innerHTML = `
+        <!-- Stage 1: Round 1 (A1-A8 -> Q1-Q4, B1-B8 -> X1-X4) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#064e3b]">
+            <span>১. রাউন্ড-১ গ্রুপ নকআউট (৮ টাই • সর্বোচ্চ ২৪ ম্যাচ)</span>
+            <span class="text-[10px] font-semibold text-slate-500">২ জয়ে কোয়ার্টার</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800 px-1">গ্রুপ A (A1–A8 → Q1–Q4)</div>
+              <div class="space-y-1.5">
+                ${(b.r1A || []).map((m, i) => renderPublicTieCard(m, `গ্রুপ A • ম্যাচ ${toBnDigits(i + 1)} → ${m.code}`, 'bg-emerald-50/60 border-emerald-200')).join('')}
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold text-teal-800 px-1">গ্রুপ B (B1–B8 → X1–X4)</div>
+              <div class="space-y-1.5">
+                ${(b.r1B || []).map((m, i) => renderPublicTieCard(m, `গ্রুপ B • ম্যাচ ${toBnDigits(i + 1)} → ${m.code}`, 'bg-teal-50/60 border-teal-200')).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
 
-      const renderTeamBtn = (t) => t && t.id
-        ? `<button type="button" data-team-id="${escapeHtml(t.id)}" class="font-bold text-slate-900 hover:text-[#064e3b] hover:underline truncate">${escapeHtml(t.name)}</button>`
-        : `<span class="font-semibold text-slate-500 truncate">${escapeHtml(t.name)}</span>`;
+        <!-- Stage 2: Quarter-Finals (Q1-Q4 & X1-X4 -> Y1-Y4) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#064e3b]">
+            <span>২. কোয়ার্টার ফাইনাল (৪ টাই • বেস্ট অফ ৩)</span>
+            <span class="text-[10px] font-semibold text-slate-500">বিজয়ীরা → Y1–Y4</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${(b.qfA || []).map(m => renderPublicTieCard(m, `QF (A): ${m.slotA} vs ${m.slotB} → ${m.code}`, 'bg-sky-50/70 border-sky-200')).join('')}
+            ${(b.qfB || []).map(m => renderPublicTieCard(m, `QF (B): ${m.slotA} vs ${m.slotB} → ${m.code}`, 'bg-indigo-50/70 border-indigo-200')).join('')}
+          </div>
+        </div>
+
+        <!-- Stage 3: Semi-Finals (Y1-Y4 -> SF1, SF2) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#064e3b]">
+            <span>৩. সেমিফাইনাল (২ টাই • বেস্ট অফ ৩)</span>
+            <span class="text-[10px] font-semibold text-slate-500">বিজয়ী ২ দল → ফাইনাল</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${(b.sf || []).map((m, i) => renderPublicTieCard(m, `সেমি-${toBnDigits(i + 1)}: ${m.slotA} vs ${m.slotB}`, 'bg-amber-50/70 border-amber-200')).join('')}
+          </div>
+        </div>
+
+        <!-- Stage 4: Grand Final (Best of 3) -->
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-amber-900">🏆 ৪. গ্র্যান্ড ফাইনাল (বেস্ট অফ ৩)</div>
+          ${renderPublicTieCard(f, 'ফাইনাল: SF1 বিজয়ী vs SF2 বিজয়ী', 'bg-gradient-to-br from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400')}
+          ${champ && champ.id ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="p-3 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-amber-500 text-center space-y-0.5 shadow-sm">
+                <div class="text-[10px] font-extrabold text-amber-950">🏆 চ্যাম্পিয়ন</div>
+                <div class="text-sm font-extrabold text-[#064e3b] truncate">${escapeHtml(champ.name)}</div>
+              </div>
+              ${runner && runner.id ? `
+                <div class="p-3 rounded-xl bg-slate-100 border border-slate-300 text-center space-y-0.5">
+                  <div class="text-[10px] font-extrabold text-slate-600">🥈 রানার্স আপ</div>
+                  <div class="text-sm font-extrabold text-slate-800 truncate">${escapeHtml(runner.name)}</div>
+                </div>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      renderAdminBracket();
+    }
+
+    function renderAdminTieRow(stage, idx, m, label) {
+      const isR1 = stage === 'r1A' || stage === 'r1B';
+      const groupFilter = stage === 'r1A' ? 'A' : 'B';
+      const teamPool = (state.teams || []).filter(t => !isR1 || t.group === groupFilter);
+      const tA = findTeamOrPlaceholder(m.teamA, m.slotA ? `${m.slotA} বিজয়ী` : 'দল বেছে নিন');
+      const tB = findTeamOrPlaceholder(m.teamB, m.slotB ? `${m.slotB} বিজয়ী` : 'দল বেছে নিন');
+      const canScore = Boolean(m.teamA && m.teamB);
+      const optionsHtml = (selId) => `<option value="">-- দল নির্বাচন --</option>` +
+        teamPool.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === selId ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
+      const winA = m.winner && m.teamA && m.winner === m.teamA;
+      const winB = m.winner && m.teamB && m.winner === m.teamB;
+
+      return `
+        <div class="p-2.5 rounded-xl bg-slate-50 border ${m.winner ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-[#064e3b] truncate">${escapeHtml(label)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${canScore ? `<button type="button" data-brk-action="load-live" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold">লাইভ</button>` : ''}
+              <span class="text-[10px] font-bold ${m.winner ? 'text-emerald-700' : 'text-slate-500'}">${m.winner ? 'সম্পন্ন' : 'বেস্ট অফ ৩'}</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              ${isR1
+                ? `<select data-brk-action="pick-team" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" data-brk-side="A" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold">${optionsHtml(m.teamA)}</select>`
+                : `<div class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold truncate ${winA ? 'text-[#064e3b] border-emerald-400' : 'text-slate-700'}">${escapeHtml(tA.name)} ${winA ? '✓' : ''}</div>`}
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-brk-action="win-dec" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" data-brk-side="A" ${!canScore || m.winsA <= 0 ? 'disabled' : ''} class="w-6 h-6 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 disabled:opacity-40">−</button>
+                <span class="w-5 text-center font-extrabold ${winA ? 'text-[#064e3b]' : 'text-slate-800'}">${toBnDigits(clampBo3(m.winsA))}</span>
+                <button type="button" data-brk-action="win-inc" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" data-brk-side="A" ${!canScore || m.winsA >= 2 || m.winner ? 'disabled' : ''} class="w-6 h-6 rounded-lg bg-[#064e3b] text-white font-bold disabled:opacity-40">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${isR1
+                ? `<select data-brk-action="pick-team" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" data-brk-side="B" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold">${optionsHtml(m.teamB)}</select>`
+                : `<div class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold truncate ${winB ? 'text-[#064e3b] border-emerald-400' : 'text-slate-700'}">${escapeHtml(tB.name)} ${winB ? '✓' : ''}</div>`}
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-brk-action="win-dec" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" data-brk-side="B" ${!canScore || m.winsB <= 0 ? 'disabled' : ''} class="w-6 h-6 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 disabled:opacity-40">−</button>
+                <span class="w-5 text-center font-extrabold ${winB ? 'text-[#064e3b]' : 'text-slate-800'}">${toBnDigits(clampBo3(m.winsB))}</span>
+                <button type="button" data-brk-action="win-inc" data-brk-stage="${escapeHtml(stage)}" data-brk-idx="${idx}" data-brk-side="B" ${!canScore || m.winsB >= 2 || m.winner ? 'disabled' : ''} class="w-6 h-6 rounded-lg bg-[#064e3b] text-white font-bold disabled:opacity-40">+</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderAdminBracket() {
+      const box = document.getElementById('admin-bracket-body');
+      if (!box) return;
+      const b = ensureBracket();
+      const f = b.final || {};
+      const champ = f.winner ? findTeamOrPlaceholder(f.winner, '') : null;
+      const runner = f.runnerUp ? findTeamOrPlaceholder(f.runnerUp, '') : null;
 
       box.innerHTML = `
         <div class="space-y-2">
-          <div class="text-xs font-extrabold text-[#064e3b] flex items-center justify-between">
-            <span>সেমি-ফাইনাল (২টি ম্যাচ)</span>
-            <span class="text-[10px] font-semibold text-slate-500">পয়েন্ট টেবিল অনুযায়ী অটো</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${sfPairs.map(p => `
-              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs space-y-1.5">
-                <div class="text-[10px] font-bold text-amber-800">ম্যাচ SF-${p.no} • ${p.aLabel} বনাম ${p.bLabel}</div>
-                <div class="flex items-center justify-between gap-1.5">
-                  <div class="min-w-0 flex-1 truncate">${renderTeamBtn(p.a)}</div>
-                  <span class="text-[10px] font-bold text-slate-400 shrink-0">VS</span>
-                  <div class="min-w-0 flex-1 text-right truncate">${renderTeamBtn(p.b)}</div>
-                </div>
-              </div>
-            `).join('')}
+          <div class="text-xs font-extrabold text-emerald-800">১. রাউন্ড-১ • গ্রুপ A (A1–A8 → Q1–Q4)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${(b.r1A || []).map((m, i) => renderAdminTieRow('r1A', i, m, `ম্যাচ A-${toBnDigits(i + 1)} → ${m.code}`)).join('')}
           </div>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="text-xs font-extrabold text-amber-900">🏆 ফাইনাল (১টি ম্যাচ)</div>
-          <div class="p-3 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-amber-400 text-center space-y-0.5 shadow-sm">
-            <div class="text-[10px] font-extrabold text-amber-950">গ্র্যান্ড ফাইনাল</div>
-            <div class="text-xs font-extrabold text-[#064e3b]">SF-১ বিজয়ী vs SF-২ বিজয়ী</div>
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-teal-800">১. রাউন্ড-১ • গ্রুপ B (B1–B8 → X1–X4)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${(b.r1B || []).map((m, i) => renderAdminTieRow('r1B', i, m, `ম্যাচ B-${toBnDigits(i + 1)} → ${m.code}`)).join('')}
           </div>
         </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-sky-900">২. কোয়ার্টার ফাইনাল (Q1–Q4 ও X1–X4 → Y1–Y4)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${(b.qfA || []).map((m, i) => renderAdminTieRow('qfA', i, m, `QF (A): ${m.slotA} vs ${m.slotB} → ${m.code}`)).join('')}
+            ${(b.qfB || []).map((m, i) => renderAdminTieRow('qfB', i, m, `QF (B): ${m.slotA} vs ${m.slotB} → ${m.code}`)).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-amber-900">৩. সেমিফাইনাল (Y1–Y4 → ফাইনাল)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${(b.sf || []).map((m, i) => renderAdminTieRow('sf', i, m, `সেমি-${toBnDigits(i + 1)}: ${m.slotA} vs ${m.slotB}`)).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-amber-950">🏆 ৪. ফাইনাল (বেস্ট অফ ৩)</div>
+          ${renderAdminTieRow('final', 0, f, 'ফাইনাল: SF1 বিজয়ী vs SF2 বিজয়ী')}
+          ${champ && champ.id ? `
+            <div class="p-2.5 rounded-xl bg-amber-100 border border-amber-300 text-xs font-extrabold text-[#064e3b] flex flex-wrap items-center justify-between gap-2">
+              <span>🏆 চ্যাম্পিয়ন: ${escapeHtml(champ.name)}</span>
+              ${runner && runner.id ? `<span class="text-slate-700">🥈 রানার্স আপ: ${escapeHtml(runner.name)}</span>` : ''}
+            </div>
+          ` : ''}
+        </div>
       `;
+    }
+
+    function bracketAdjustWin(stage, idx, side, delta) {
+      if (!requireAdmin()) return;
+      const b = ensureBracket();
+      const list = getBracketStageList(b, stage);
+      const m = list[idx];
+      if (!m || !m.teamA || !m.teamB) return;
+      const key = side === 'A' ? 'winsA' : 'winsB';
+      const otherKey = side === 'A' ? 'winsB' : 'winsA';
+      let next = clampBo3((m[key] || 0) + delta);
+      if (delta > 0 && (m[otherKey] || 0) >= 2) return;
+      m[key] = next;
+      propagateBracket(b);
+      saveState();
+      if (m.winner) {
+        const winName = findTeamOrPlaceholder(m.winner, '').name;
+        showToast(stage === 'final' ? `🏆 চ্যাম্পিয়ন: ${winName}!` : `${winName} পরের রাউন্ডে উত্তীর্ণ!`);
+      }
+    }
+
+    function bracketPickTeam(stage, idx, side, teamId) {
+      if (!requireAdmin()) return;
+      if (stage !== 'r1A' && stage !== 'r1B') return;
+      const b = ensureBracket();
+      const m = b[stage][idx];
+      if (!m) return;
+      const key = side === 'A' ? 'teamA' : 'teamB';
+      m[key] = String(teamId || '');
+      m.winsA = 0;
+      m.winsB = 0;
+      m.winner = '';
+      propagateBracket(b);
+      saveState();
+      showToast('ব্র্যাকেটে দল পরিবর্তন হয়েছে');
+    }
+
+    function bracketLoadLive(stage, idx) {
+      if (!requireAdmin()) return;
+      const b = ensureBracket();
+      const m = getBracketStageList(b, stage)[idx];
+      if (!m || !m.teamA || !m.teamB) return;
+      const metaMap = {
+        r1A: `গ্রুপ A • রাউন্ড-১ (${m.code})`,
+        r1B: `গ্রুপ B • রাউন্ড-১ (${m.code})`,
+        qfA: `কোয়ার্টার ফাইনাল A (${m.slotA} vs ${m.slotB})`,
+        qfB: `কোয়ার্টার ফাইনাল B (${m.slotA} vs ${m.slotB})`,
+        sf: `সেমিফাইনাল (${m.slotA} vs ${m.slotB})`,
+        final: '🏆 গ্র্যান্ড ফাইনাল (বেস্ট অফ ৩)'
+      };
+      state.live.teamAId = m.teamA;
+      state.live.teamBId = m.teamB;
+      state.live.scoreA = 0;
+      state.live.scoreB = 0;
+      state.live.setNo = 1;
+      state.live.winner = '';
+      state.live.history = [];
+      state.live.meta = metaMap[stage] || 'লাইভ ম্যাচ';
+      state.live.displayMode = 'live';
+      saveState({ liveFast: true });
+      showToast('ম্যাচটি লাইভ স্কোরবোর্ডে লোড হয়েছে!');
+    }
+
+    function drawRound1Lottery() {
+      if (!requireAdmin()) return;
+      const doDraw = () => {
+        const gA = shuffleCopy((state.teams || []).filter(t => t.group === 'A').map(t => t.id));
+        const gB = shuffleCopy((state.teams || []).filter(t => t.group === 'B').map(t => t.id));
+        const b = ensureBracket();
+        b.r1A = [0, 1, 2, 3].map(i => ({ code: 'Q' + (i + 1), teamA: gA[i * 2] || '', teamB: gA[i * 2 + 1] || '', winsA: 0, winsB: 0, winner: '' }));
+        b.r1B = [0, 1, 2, 3].map(i => ({ code: 'X' + (i + 1), teamA: gB[i * 2] || '', teamB: gB[i * 2 + 1] || '', winsA: 0, winsB: 0, winner: '' }));
+        b.qfA.forEach(m => { m.teamA = ''; m.teamB = ''; m.winsA = 0; m.winsB = 0; m.winner = ''; });
+        b.qfB.forEach(m => { m.teamA = ''; m.teamB = ''; m.winsA = 0; m.winsB = 0; m.winner = ''; });
+        b.sf.forEach(m => { m.teamA = ''; m.teamB = ''; m.winsA = 0; m.winsB = 0; m.winner = ''; });
+        b.final = { code: 'F', slotA: 'SF1', slotB: 'SF2', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '', runnerUp: '' };
+        propagateBracket(b);
+        saveState();
+        showToast('🎲 রাউন্ড-১ লটারি সম্পন্ন! গ্রুপ A ও B-এর ৪+৪ জোড়া তৈরি হয়েছে।');
+      };
+      const b = ensureBracket();
+      const hasResults = [...b.r1A, ...b.r1B].some(m => (m.winsA || 0) > 0 || (m.winsB || 0) > 0);
+      if (hasResults) {
+        showConfirmModal('রাউন্ড-১ লটারি পুনরায় করবেন?', 'আগের রাউন্ড-১ ও পরের রাউন্ডের ফলাফল মুছে নতুন জোড়া তৈরি হবে।', doDraw, 'হ্যাঁ, লটারি করুন');
+      } else {
+        doDraw();
+      }
+    }
+
+    function drawQuarterLottery() {
+      if (!requireAdmin()) return;
+      const q = shuffleCopy(['Q1', 'Q2', 'Q3', 'Q4']);
+      const x = shuffleCopy(['X1', 'X2', 'X3', 'X4']);
+      const b = ensureBracket();
+      b.qfA = [
+        { code: 'Y1', slotA: q[0], slotB: q[1], teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' },
+        { code: 'Y2', slotA: q[2], slotB: q[3], teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' }
+      ];
+      b.qfB = [
+        { code: 'Y3', slotA: x[0], slotB: x[1], teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' },
+        { code: 'Y4', slotA: x[2], slotB: x[3], teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' }
+      ];
+      b.sf.forEach(m => { m.teamA = ''; m.teamB = ''; m.winsA = 0; m.winsB = 0; m.winner = ''; });
+      b.final = { code: 'F', slotA: 'SF1', slotB: 'SF2', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '', runnerUp: '' };
+      propagateBracket(b);
+      saveState();
+      showToast(`🎲 কোয়ার্টার লটারি সম্পন্ন! (${q[0]} vs ${q[1]}, ${q[2]} vs ${q[3]} | ${x[0]} vs ${x[1]}, ${x[2]} vs ${x[3]})`);
+    }
+
+    function drawSemiLottery() {
+      if (!requireAdmin()) return;
+      const y = shuffleCopy(['Y1', 'Y2', 'Y3', 'Y4']);
+      const b = ensureBracket();
+      b.sf = [
+        { code: 'SF1', slotA: y[0], slotB: y[1], teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' },
+        { code: 'SF2', slotA: y[2], slotB: y[3], teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '' }
+      ];
+      b.final = { code: 'F', slotA: 'SF1', slotB: 'SF2', teamA: '', teamB: '', winsA: 0, winsB: 0, winner: '', runnerUp: '' };
+      propagateBracket(b);
+      saveState();
+      showToast(`🎲 সেমিফাইনাল লটারি সম্পন্ন! (${y[0]} vs ${y[1]} এবং ${y[2]} vs ${y[3]})`);
+    }
+
+    function syncBracketToSchedule() {
+      if (!requireAdmin()) return;
+      showConfirmModal('ব্র্যাকেট ম্যাচগুলো ফিক্সচারে পাঠাবেন?', 'বর্তমান সময়সূচী বদলে রাউন্ড-১, কোয়ার্টার, সেমি ও ফাইনালের তৈরি হওয়া ম্যাচগুলো যোগ হবে।', () => {
+        const b = ensureBracket();
+        const items = [];
+        const pushTie = (stage, court, time, m) => {
+          if (!m || !m.teamA || !m.teamB) return;
+          items.push({
+            stage,
+            court,
+            time: `${time} (বেস্ট অফ ৩)`,
+            teamAId: m.teamA,
+            teamBId: m.teamB,
+            status: m.winner ? 'সম্পন্ন' : 'আসন্ন'
+          });
+        };
+        const r1Times = ['সন্ধ্যা ৬:০০', 'সন্ধ্যা ৬:৩০', 'সন্ধ্যা ৭:০০', 'সন্ধ্যা ৭:৩০'];
+        b.r1A.forEach((m, i) => pushTie(`গ্রুপ A • রাউন্ড-১ (${m.code})`, i % 2 === 0 ? 'কোর্ট ১' : 'কোর্ট ২', r1Times[i], m));
+        b.r1B.forEach((m, i) => pushTie(`গ্রুপ B • রাউন্ড-১ (${m.code})`, i % 2 === 0 ? 'কোর্ট ১' : 'কোর্ট ২', ['রাত ৮:০০', 'রাত ৮:৩০', 'রাত ৯:০০', 'রাত ৯:৩০'][i], m));
+        b.qfA.forEach((m, i) => pushTie(`কোয়ার্টার A (${m.slotA} vs ${m.slotB})`, i % 2 === 0 ? 'কোর্ট ১' : 'কোর্ট ২', 'পরবর্তী দিন সন্ধ্যা ৬:০০', m));
+        b.qfB.forEach((m, i) => pushTie(`কোয়ার্টার B (${m.slotA} vs ${m.slotB})`, i % 2 === 0 ? 'কোর্ট ১' : 'কোর্ট ২', 'পরবর্তী দিন সন্ধ্যা ৭:০০', m));
+        b.sf.forEach((m, i) => pushTie(`সেমিফাইনাল-${toBnDigits(i + 1)} (${m.slotA} vs ${m.slotB})`, 'কোর্ট ১', 'সেমিফাইনাল সেশন', m));
+        pushTie('🏆 গ্র্যান্ড ফাইনাল', 'কোর্ট ১', 'ফাইনাল সেশন', b.final);
+        state.schedule = items;
+        saveState();
+        showToast('ব্র্যাকেট ম্যাচগুলো ফিক্সচারে আপডেট হয়েছে!');
+      }, 'হ্যাঁ, পাঠান');
+    }
+
+    function resetBracketOnly() {
+      if (!requireAdmin()) return;
+      showConfirmModal('নকআউট ব্র্যাকেট রিসেট করবেন?', 'সব ম্যাচের ফলাফল মুছে নতুন ডিফল্ট ব্র্যাকেট (Q1 vs Q3, Q2 vs Q4 ও X1 vs X3, X2 vs X4) তৈরি হবে।', () => {
+        state.bracket = createDefaultBracket(state.teams);
+        saveState();
+        showToast('ব্র্যাকেট রিসেট হয়েছে!');
+      }, 'হ্যাঁ, রিসেট');
     }
 
     function autoSeedSuper8() {
@@ -3592,7 +4123,7 @@
         const el = document.getElementById('knockout-bracket-card');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
-      showToast('২টি গ্রুপের শীর্ষ ২টি করে দল নিয়ে সেমি-ফাইনাল ব্র্যাকেট সাজানো হয়েছে!');
+      showToast('১৬ দলের বেস্ট-অফ-৩ লটারি ব্র্যাকেট খোলা হয়েছে!');
     }
 
     function getSponsorTier(s, idx) {
@@ -4887,6 +5418,29 @@
         const input = e.target.closest('input[data-team-action="pts-set"]');
         if (!input || !admTeamListEl.contains(input)) return;
         setTeamPoints(input.getAttribute('data-team-id'), input.value);
+      });
+    }
+
+    const admBracketEl = document.getElementById('admin-bracket-body');
+    if (admBracketEl) {
+      admBracketEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-brk-action]');
+        if (!btn || !admBracketEl.contains(btn)) return;
+        const action = btn.getAttribute('data-brk-action');
+        const stage = btn.getAttribute('data-brk-stage');
+        const idx = parseInt(btn.getAttribute('data-brk-idx'), 10) || 0;
+        const side = btn.getAttribute('data-brk-side');
+        if (action === 'win-inc') bracketAdjustWin(stage, idx, side, 1);
+        else if (action === 'win-dec') bracketAdjustWin(stage, idx, side, -1);
+        else if (action === 'load-live') bracketLoadLive(stage, idx);
+      });
+      admBracketEl.addEventListener('change', (e) => {
+        const sel = e.target.closest('select[data-brk-action="pick-team"]');
+        if (!sel || !admBracketEl.contains(sel)) return;
+        const stage = sel.getAttribute('data-brk-stage');
+        const idx = parseInt(sel.getAttribute('data-brk-idx'), 10) || 0;
+        const side = sel.getAttribute('data-brk-side');
+        bracketPickTeam(stage, idx, side, sel.value);
       });
     }
 
