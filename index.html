@@ -199,13 +199,14 @@
       </div>
 
       <button
+        id="header-auth-btn"
         onclick="openAdminGate()"
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-emerald-300/40 text-xs sm:text-sm font-semibold text-white transition shrink-0"
       >
         <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
         </svg>
-        অ্যাডমিন
+        <span id="header-auth-label">অ্যাডমিন</span>
       </button>
     </div>
   </header>
@@ -263,17 +264,17 @@
       <!-- 3 Stats Cards -->
       <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
         <button onclick="switchTab('points')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
-          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-teams">৩২</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-teams">১৬</div>
           <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">মোট দল</div>
           <div class="text-[11px] font-semibold text-emerald-700 mt-1">তালিকা দেখুন →</div>
         </button>
         <button onclick="switchTab('points')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
-          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-groups">৮</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-groups">৪</div>
           <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">গ্রুপ সংখ্যা</div>
           <div class="text-[11px] font-semibold text-emerald-700 mt-1">গ্রুপ দেখুন →</div>
         </button>
         <button onclick="switchTab('schedule')" class="bg-white rounded-2xl p-3 sm:p-4 text-center shadow-sm border border-slate-100 hover:border-emerald-300 transition">
-          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-matches">৬৩</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#064e3b]" id="stat-matches">৩১</div>
           <div class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5">মোট ম্যাচ</div>
           <div class="text-[11px] font-semibold text-emerald-700 mt-1">সূচী দেখুন →</div>
         </button>
@@ -448,9 +449,9 @@
       <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#064e3b] min-w-0">
-            <span>🔀</span> <span id="pub-format-title">৩২টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (৮টি গ্রুপ)</span>
+            <span>🔀</span> <span id="pub-format-title">১৬টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (৪টি গ্রুপ)</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#064e3b] text-[10px] font-bold shrink-0">মোট ৬৩ ম্যাচ</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#064e3b] text-[10px] font-bold shrink-0">মোট ৩১ ম্যাচ</span>
         </div>
 
         <div class="space-y-2.5 text-xs sm:text-sm">
@@ -458,12 +459,12 @@
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
             <div class="w-6 h-6 rounded-full bg-[#064e3b] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">১</div>
             <div class="space-y-1 min-w-0 flex-1">
-              <div id="pub-r1-title" class="font-extrabold text-[#064e3b] leading-tight">গ্রুপ পর্ব (মোট ৪৮টি ম্যাচ)</div>
+              <div id="pub-r1-title" class="font-extrabold text-[#064e3b] leading-tight">গ্রুপ পর্ব (মোট ২৪টি ম্যাচ)</div>
               <ul id="pub-r1-desc" class="text-[11px] sm:text-xs text-slate-700 leading-relaxed space-y-0.5">
-                <li>• <b>গ্রুপ সংখ্যা:</b> ৮টি গ্রুপ (গ্রুপ A থেকে H)</li>
-                <li>• <b>প্রতি গ্রুপে দল:</b> ৪টি করে দল (৮ × ৪ = ৩২টি)</li>
-                <li>• <b>গ্রুপ পর্বে ম্যাচ:</b> প্রতি গ্রুপে ৬টি করে ম্যাচ। মোট গ্রুপ ম্যাচ = ৮ × ৬ = ৪৮টি।</li>
-                <li>• <b>পরবর্তী রাউন্ডে উত্তীর্ণ:</b> প্রতিটি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) যাবে <b>রাউন্ড অফ ১৬ (নকআউট)</b>-এ।</li>
+                <li>• <b>গ্রুপ সংখ্যা:</b> ৪টি গ্রুপ (গ্রুপ A থেকে D)</li>
+                <li>• <b>প্রতি গ্রুপে দল:</b> ৪টি করে দল (৪ × ৪ = ১৬টি)</li>
+                <li>• <b>গ্রুপ পর্বে ম্যাচ:</b> প্রতি গ্রুপে ৬টি করে ম্যাচ। মোট গ্রুপ ম্যাচ = ৪ × ৬ = ২৪টি।</li>
+                <li>• <b>পরবর্তী রাউন্ডে উত্তীর্ণ:</b> প্রতিটি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) যাবে <b>কোয়ার্টার ফাইনাল (নকআউট)</b>-এ।</li>
               </ul>
             </div>
           </div>
@@ -472,12 +473,8 @@
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/90">
             <div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">২</div>
             <div class="space-y-2 min-w-0 flex-1">
-              <div id="pub-r2-title" class="font-extrabold text-amber-950 leading-tight">নকআউট পর্ব (মোট ১৫টি ম্যাচ)</div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] sm:text-xs">
-                <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 flex items-center justify-between gap-1">
-                  <span class="font-semibold text-slate-700">রাউন্ড অফ ১৬</span>
-                  <span class="font-extrabold text-[#064e3b]">৮টি ম্যাচ</span>
-                </div>
+              <div id="pub-r2-title" class="font-extrabold text-amber-950 leading-tight">নকআউট পর্ব (মোট ৭টি ম্যাচ)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] sm:text-xs">
                 <div class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 flex items-center justify-between gap-1">
                   <span class="font-semibold text-slate-700">কোয়ার্টার ফাইনাল</span>
                   <span class="font-extrabold text-[#064e3b]">৪টি ম্যাচ</span>
@@ -496,7 +493,7 @@
         </div>
 
         <button type="button" onclick="autoSeedSuper8()" class="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-emerald-200 text-[#064e3b] font-bold text-xs sm:text-sm transition">
-          রাউন্ড অফ ১৬ ও নকআউট ব্র্যাকেট দেখুন →
+          কোয়ার্টার ফাইনাল ও নকআউট ব্র্যাকেট দেখুন →
         </button>
       </div>
 
@@ -536,20 +533,20 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold text-slate-900">খেলার সময়সূচী ও ফিক্সচার</h2>
-          <p class="text-xs text-slate-500">মোট <span id="sch-total-matches">৬৩</span>টি ম্যাচ • গ্রুপ পর্ব ও নকআউট</p>
+          <p class="text-xs text-slate-500">মোট <span id="sch-total-matches">৩১</span>টি ম্যাচ • গ্রুপ পর্ব ও নকআউট</p>
         </div>
         <button onclick="autoSeedSuper8()" class="px-3 py-1.5 rounded-lg bg-[#064e3b] text-white text-xs font-bold hover:bg-emerald-800">
-          রাউন্ড অফ ১৬ সাজাও
+          নকআউট ব্র্যাকেট সাজাও
         </button>
       </div>
       <div id="schedule-list" class="space-y-2.5"></div>
 
-      <!-- Dynamic Round of 16 -> Quarter -> Semi -> Final Knockout Bracket -->
+      <!-- Dynamic Quarter -> Semi -> Final Knockout Bracket (16-Team Format) -->
       <div id="knockout-bracket-card" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-200/90">
         <div class="bg-gradient-to-r from-[#064e3b] via-[#045d43] to-[#064e3b] text-white px-4 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-sm font-extrabold">
             <span>🏆</span>
-            <span>নকআউট পর্ব ব্র্যাকেট (১৫টি ম্যাচ)</span>
+            <span>নকআউট পর্ব ব্র্যাকেট (৭টি ম্যাচ)</span>
           </div>
           <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] font-extrabold shrink-0">লাইভ তালিকা</span>
         </div>
@@ -678,12 +675,12 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: POINTS & 32 TEAMS ==================== -->
+    <!-- ==================== VIEW 4: POINTS & 16 TEAMS ==================== -->
     <section id="view-points" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">পয়েন্ট টেবিল (<span id="points-team-count">৩২</span> দল • ৮ গ্রুপ)</h2>
-          <p class="text-xs text-slate-500">প্রতি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) রাউন্ড অফ ১৬-এ উঠবে • দলে ক্লিক করে প্রোফাইল দেখুন</p>
+          <h2 class="text-lg font-bold text-slate-900">পয়েন্ট টেবিল (<span id="points-team-count">১৬</span> দল • ৪ গ্রুপ)</h2>
+          <p class="text-xs text-slate-500">প্রতি গ্রুপের শীর্ষ ২টি দল (চ্যাম্পিয়ন ও রানার্স-আপ) কোয়ার্টার ফাইনালে উঠবে • দলে ক্লিক করে প্রোফাইল দেখুন</p>
         </div>
       </div>
       <div id="groups-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -872,11 +869,25 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: FULL ADMIN PANEL ==================== -->
+    <!-- ==================== VIEW 6: FULL ADMIN PANEL / SCORER MODE ==================== -->
     <section id="view-admin" class="hidden space-y-4">
 
+      <!-- Active Role Banner + Logout -->
+      <div id="adm-role-banner" class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-[#053b2c] text-white shadow-sm border border-emerald-500/40">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="adm-role-icon" class="text-base">🛡️</span>
+          <div class="min-w-0">
+            <div id="adm-role-title" class="text-xs sm:text-sm font-extrabold truncate">অ্যাডমিন প্যানেল চালু</div>
+            <div id="adm-role-sub" class="text-[10px] sm:text-[11px] text-emerald-200 truncate">সব সেটিংস ও স্কোর পরিচালনার পূর্ণ অনুমতি</div>
+          </div>
+        </div>
+        <button type="button" onclick="logoutAuth()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-rose-600 text-white text-xs font-bold border border-white/20 transition shrink-0">
+          লগআউট
+        </button>
+      </div>
+
       <!-- 1. Live Score Control -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 space-y-4">
+      <div id="adm-live-control-card" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-[#064e3b]">১. লাইভ স্কোর ও ডিসপ্লে কন্ট্রোল</h3>
           <button onclick="switchTab('live')" class="text-xs font-bold text-emerald-700 hover:underline">ভিউ দেখুন →</button>
@@ -969,6 +980,9 @@
           <button onclick="resetMatch()" class="px-3 py-2 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">ম্যাচ রিসেট</button>
         </div>
       </div>
+
+      <!-- Admin-only management sections (hidden in Scorer-only login mode) -->
+      <div id="admin-only-sections" class="space-y-4">
 
       <!-- 2. Site & Dashboard Customization -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
@@ -1085,7 +1099,7 @@
         </button>
       </div>
 
-      <!-- 3. Team Editor (All 32 Teams) -->
+      <!-- 3. Team Editor (All 16 Teams) -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-[#064e3b]">৩. দল, লোগো, সোশ্যাল মিডিয়া ও পয়েন্ট এডিটর</h3>
@@ -1164,10 +1178,6 @@
               <option value="B">গ্রুপ B</option>
               <option value="C">গ্রুপ C</option>
               <option value="D">গ্রুপ D</option>
-              <option value="E">গ্রুপ E</option>
-              <option value="F">গ্রুপ F</option>
-              <option value="G">গ্রুপ G</option>
-              <option value="H">গ্রুপ H</option>
             </select>
             <input id="new-team-pts" type="number" min="0" value="0" placeholder="পয়েন্ট" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
           </div>
@@ -1212,7 +1222,7 @@
         <div class="pt-2 border-t border-slate-100 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs font-bold text-slate-500">
-              সব <span id="adm-team-count">৩২</span>টি দলের তালিকা ও দ্রুত পয়েন্ট এডিট (নামে ক্লিক করলে প্রোফাইল খুলবে)
+              সব <span id="adm-team-count">১৬</span>টি দলের তালিকা ও দ্রুত পয়েন্ট এডিট (নামে ক্লিক করলে প্রোফাইল খুলবে)
             </div>
             <button type="button" onclick="clearAllTeams()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold shrink-0">
               সব দল মুছুন
@@ -1403,7 +1413,41 @@
         <div id="admin-notice-list" class="space-y-2"></div>
       </div>
 
-      <!-- 8. Backup & Reset -->
+      <!-- 8. Scorer Login & Password Control -->
+      <div id="adm-scorer-manager" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[#064e3b]">৮. স্কোরার লগইন ও পাসওয়ার্ড কন্ট্রোল</h3>
+            <p class="text-[11px] text-slate-500">স্কোরাররা শুধু লাইভ স্কোর আপডেট করতে পারবে — অন্য কোনো সেটিংস বদলাতে পারবে না।</p>
+          </div>
+          <button type="button" onclick="loadScorers(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 shrink-0">রিফ্রেশ</button>
+        </div>
+
+        <div id="scorer-setup-note" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 leading-relaxed">
+          <b>সেটআপ প্রয়োজন:</b> স্কোরার অ্যাকাউন্ট চালু করতে Supabase Dashboard → SQL Editor-এ আপডেট করা <b>schema.sql</b> ফাইলটি একবার Run করুন।
+        </div>
+
+        <form onsubmit="createScorerAccount(event)" class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-[#064e3b]">➕ নতুন স্কোরার তৈরি করুন</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="scr-new-name" type="text" placeholder="নাম (যেমন: রাকিব)" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:border-emerald-600 focus:outline-none" />
+            <input id="scr-new-user" required type="text" placeholder="ইউজার আইডি (যেমন: scorer1)" autocomplete="off" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:border-emerald-600 focus:outline-none" />
+            <div class="relative">
+              <input id="scr-new-pass" required type="password" minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password" class="w-full px-3 py-2 pr-9 rounded-xl bg-white border border-slate-200 text-xs focus:border-emerald-600 focus:outline-none" />
+              <button type="button" onclick="togglePassInput('scr-new-pass')" aria-label="পাসওয়ার্ড দেখুন" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#064e3b] text-xs">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs font-extrabold transition shadow-sm">
+            স্কোরার অ্যাকাউন্ট তৈরি করুন
+          </button>
+        </form>
+
+        <div id="admin-scorer-list" class="space-y-2">
+          <div class="text-xs text-slate-500 text-center py-2">কোনো স্কোরার অ্যাকাউন্ট লোড হয়নি</div>
+        </div>
+      </div>
+
+      <!-- 9. Backup & Reset -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-semibold text-slate-600">সব ডেটা ব্যাকআপ বা ডিফল্টে রিসেট করুন</span>
         <div class="flex gap-2">
@@ -1411,6 +1455,8 @@
           <button onclick="resetEverything()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">রিসেট</button>
         </div>
       </div>
+
+      </div><!-- /admin-only-sections -->
     </section>
 
     <!-- All-Pages Sponsor Logo Strip -->
@@ -1465,17 +1511,76 @@
     </div>
   </nav>
 
-  <!-- Admin PIN Modal -->
-  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-white rounded-2xl p-5 space-y-3 shadow-2xl">
-      <h3 class="text-base font-bold text-[#064e3b]">অ্যাডমিন আনলক</h3>
-      <p class="text-xs text-slate-500">অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
-      <input id="admin-email" type="email" placeholder="ইমেইল" autocomplete="username" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-emerald-600 focus:outline-none" />
-      <input id="admin-password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-emerald-600 focus:outline-none" />
-      <div id="pin-error" class="hidden text-xs text-rose-600 font-semibold text-center">ইমেইল বা পাসওয়ার্ড ভুল!</div>
+  <!-- Admin & Scorer Login Modal -->
+  <div id="pin-modal" onclick="if(event.target===this) closePinModal()" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl overflow-hidden bg-white shadow-2xl border border-emerald-900/15">
+      <div class="bg-[#053b2c] text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <h3 class="text-base font-extrabold truncate">অ্যাডমিন ও স্কোরার লগইন</h3>
+        </div>
+        <button type="button" onclick="closePinModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold transition shrink-0">✕</button>
+      </div>
+
+      <form onsubmit="submitLoginModal(event)" class="p-5 space-y-4">
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-slate-700">রোল নির্বাচন করুন</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="login-role-admin" onclick="selectLoginRole('admin')" class="py-2.5 rounded-xl text-sm font-extrabold bg-[#064e3b] text-white border-2 border-[#064e3b] transition">
+              অ্যাডমিন
+            </button>
+            <button type="button" id="login-role-scorer" onclick="selectLoginRole('scorer')" class="py-2.5 rounded-xl text-sm font-extrabold bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition">
+              স্কোরার
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label for="admin-email" class="text-xs font-bold text-slate-700">ইউজার আইডি / ইমেইল</label>
+          <input id="admin-email" type="text" required placeholder="admin@example.com" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-[#064e3b] focus:outline-none" />
+        </div>
+
+        <div class="space-y-1">
+          <label for="admin-password" class="text-xs font-bold text-slate-700">পাসওয়ার্ড</label>
+          <div class="relative">
+            <input id="admin-password" type="password" required placeholder="আপনার পাসওয়ার্ড লিখুন" autocomplete="current-password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:border-[#064e3b] focus:outline-none" />
+            <button type="button" onclick="togglePassInput('admin-password')" aria-label="পাসওয়ার্ড দেখুন" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#064e3b] transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="pin-error" class="hidden text-xs text-rose-600 font-bold text-center bg-rose-50 border border-rose-200 rounded-xl py-2 px-3">ইমেইল বা পাসওয়ার্ড ভুল!</div>
+
+        <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition">
+          <span class="text-amber-300">→]</span>
+          <span>লগইন করুন</span>
+        </button>
+
+        <p id="login-helper-text" class="text-[11px] text-slate-500 text-center leading-relaxed">
+          অ্যাডমিন প্যানেল থেকে প্রদত্ত ইউজার আইডি ও পাসওয়ার্ড দিয়েই এখানে লগইন করতে হবে।
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scorer Password Reset Modal -->
+  <div id="scorer-reset-modal" onclick="if(event.target===this) closeScorerResetModal()" class="hidden fixed inset-0 z-[60] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white rounded-2xl p-5 space-y-3 shadow-2xl border border-slate-200">
+      <h3 class="text-sm font-extrabold text-[#064e3b]">স্কোরার পাসওয়ার্ড পরিবর্তন</h3>
+      <p id="scorer-reset-label" class="text-xs text-slate-600"></p>
+      <div class="relative">
+        <input id="scorer-reset-pass" type="password" minlength="6" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password" class="w-full px-3 py-2.5 pr-9 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-[#064e3b] focus:outline-none" />
+        <button type="button" onclick="togglePassInput('scorer-reset-pass')" aria-label="পাসওয়ার্ড দেখুন" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#064e3b] text-xs">👁</button>
+      </div>
       <div class="flex gap-2 pt-1">
-        <button onclick="closePinModal()" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">বাতিল</button>
-        <button onclick="verifyAdminPin()" class="flex-1 py-2 rounded-xl bg-[#064e3b] text-white text-sm font-bold">প্রবেশ</button>
+        <button type="button" onclick="closeScorerResetModal()" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">বাতিল</button>
+        <button type="button" onclick="confirmScorerPasswordReset()" class="flex-1 py-2 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs font-extrabold">সেভ করুন</button>
       </div>
     </div>
   </div>
@@ -1618,7 +1723,7 @@
         <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
           <h4 class="font-extrabold text-[#064e3b]">১. দলের যোগ্যতা ও নিবন্ধন নীতিমালা</h4>
           <ul class="list-disc pl-4 space-y-1">
-            <li>মোট ৩২টি দল (দ্বৈত/ডাবলস) অংশগ্রহণ করবে।</li>
+            <li>মোট ১৬টি দল (দ্বৈত/ডাবলস) অংশগ্রহণ করবে।</li>
             <li>প্রতিটি দলের উভয় খেলোয়াড়ের বৈধ এনআইডি অথবা জন্ম নিবন্ধন নম্বর, জন্ম তারিখ ও পাসপোর্ট সাইজ ছবি প্রদান বাধ্যতামূলক।</li>
             <li>উপজেলা পাঁচবিবি নির্ধারিত থাকায় সঠিক মৌজা/গ্রাম ও ইউনিয়নের তথ্য দিতে হবে।</li>
             <li>নিবন্ধন ফি ২,০০০ টাকা। সঠিক ট্রানজেকশন আইডি ও স্ক্রিনশট যাচাই সাপেক্ষে নিবন্ধন চূড়ান্ত হবে। নিবন্ধন ফি ফেরতযোগ্য নয়।</li>
@@ -1628,8 +1733,8 @@
         <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
           <h4 class="font-extrabold text-[#064e3b]">২. খেলার ফরম্যাট ও টাই-ব্রেকার</h4>
           <ul class="list-disc pl-4 space-y-1">
-            <li><strong>গ্রুপ পর্ব:</strong> ৩২ দল ৮টি গ্রুপে (A–H) ৩টি করে ম্যাচ খেলবে। প্রতি গ্রুপের শীর্ষ ১ দল সুপার-৮ এ উঠবে।</li>
-            <li><strong>কোয়ার্টার-ফাইনাল (সুপার-৮):</strong> ৮ দল ২টি গ্রুপে ৩টি করে ম্যাচ খেলবে। প্রতি গ্রুপের শীর্ষ ২ দল সেমি-ফাইনালে উঠবে।</li>
+            <li><strong>গ্রুপ পর্ব:</strong> ১৬ দল ৪টি গ্রুপে (A–D) প্রতি গ্রুপে ৪টি করে দল নিয়ে খেলবে (মোট ২৪টি ম্যাচ)। প্রতি গ্রুপের শীর্ষ ২ দল কোয়ার্টার ফাইনালে উঠবে।</li>
+            <li><strong>নকআউট পর্ব:</strong> কোয়ার্টার ফাইনাল (৪টি ম্যাচ) → সেমি-ফাইনাল (২টি ম্যাচ) → ফাইনাল (১টি ম্যাচ), মোট ৭টি ম্যাচ।</li>
             <li><strong>পয়েন্ট ও টাই-ব্রেকার:</strong> (১) মোট পয়েন্ট/জয়, (২) সেট ডিফারেন্স, (৩) পয়েন্ট/র‍্যালি ডিফারেন্স, (৪) হেড-টু-হেড।</li>
           </ul>
         </div>
@@ -1692,6 +1797,10 @@
     const DEFAULT_LOGO_URL = '/assets/aistudio/logo_fd6e87de.jpg';
     const sb = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
     let adminUnlocked = false;
+    let scorerSession = null; // { id, username, display_name, password } — শুধুমাত্র মেমোরিতে থাকবে (localStorage নয়)
+    let activeLoginRole = 'admin';
+    let scorersList = [];
+    let resetTargetScorerId = null;
     let saveTimer = null;
     let spIdx = 0;
     let lastSponsorBannerIdx = -1;
@@ -1933,7 +2042,7 @@
     }
 
     function createDefaultState() {
-      const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const groups = ['A', 'B', 'C', 'D'];
       const sampleNames = [
         'পাঁচবিবি কিংস', 'বালিঘাটা স্ম্যাশার্স', 'রতনপুর রাইডার্স', 'ধরঞ্জী ড্রাগনস',
         'আটাপুর অ্যাভেঞ্জার্স', 'বাগজানা ওয়ারিয়র্স', 'আয়মা রসুলপুর একাদশ', 'মোহাম্মদপুর স্ট্রাইকার্স'
@@ -1962,9 +2071,9 @@
           heroBadge: 'সিজন-১ • নকআউট ও রাউন্ড-রবিন',
           logoUrl: DEFAULT_LOGO_URL,
           guestUrl: DEFAULT_LOGO_URL,
-          statTeams: '৩২',
-          statGroups: '৮',
-          statMatches: '৬৩',
+          statTeams: '১৬',
+          statGroups: '৪',
+          statMatches: '৩১',
           charityTitle: 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
           charityDesc: 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
         },
@@ -2181,9 +2290,40 @@
         });
     }
 
-    async function pushState() {
-      if (!adminUnlocked) return;
+    async function pushState(opts = {}) {
       const nowIso = new Date().toISOString();
+      if (!adminUnlocked && scorerSession) {
+        // স্কোরার শুধু লাইভ স্কোর অংশ (state.live + সেট/ম্যাচ জয়ের পয়েন্ট) নিরাপদভাবে আপডেট করতে পারবে
+        lastLocalPushAt = Date.now();
+        writeCachedState(state);
+        const teamPtsPayload = (opts && opts.teamPts) ? opts.teamPts : null;
+        try {
+          const { data, error } = await sb.rpc('scorer_update_live', {
+            p_username: scorerSession.username,
+            p_password: scorerSession.password,
+            p_live: state.live,
+            p_teams: teamPtsPayload
+          });
+          if (error) {
+            showToast('স্কোর সেভ ব্যর্থ: ' + error.message);
+            return;
+          }
+          if (!data || !data.ok) {
+            showToast((data && data.error) || 'স্কোরার সেশন মেয়াদোত্তীর্ণ বা নিষ্ক্রিয়। আবার লগইন করুন।');
+            logoutAuth();
+            return;
+          }
+          lastLocalPushAt = Date.now();
+          if (data.updated_at) lastSyncedUpdatedAt = data.updated_at;
+          writeCachedState(state);
+          broadcastStateUpdated(lastSyncedUpdatedAt);
+          showToast('স্কোর আপডেট হয়েছে ✔');
+        } catch (err) {
+          showToast('স্কোর সেভ ব্যর্থ: নেটওয়ার্ক সমস্যা');
+        }
+        return;
+      }
+      if (!adminUnlocked) return;
       lastLocalPushAt = Date.now();
       writeCachedState(state);
       const { data, error } = await sb
@@ -2215,7 +2355,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         saveTimer = null;
-        pushState();
+        pushState(opts);
       }, liveFast ? 120 : 300);
     }
 
@@ -2242,9 +2382,13 @@
       clearTimeout(fallbackTimer);
 
       adminUnlocked = !!(sessRes && sessRes.data && sessRes.data.session);
+      applyRolePanelUI();
       renderAll();
       hideInitialLoader();
-      if (adminUnlocked) loadRegistrations(false);
+      if (adminUnlocked) {
+        loadRegistrations(false);
+        loadScorers(false);
+      }
       subscribeRealtime();
       startSyncPolling();
     }
@@ -2287,11 +2431,11 @@
       hLogo.src = resolvedLogo;
       const resolvedGuest = resolveGuestBannerLogo(c.guestUrl);
       document.getElementById('pub-hero-guest').src = resolvedGuest;
-      document.getElementById('stat-teams').textContent = toBnDigits(c.statTeams || '৩২');
-      document.getElementById('stat-groups').textContent = toBnDigits(c.statGroups || '৮');
-      document.getElementById('stat-matches').textContent = toBnDigits(c.statMatches || '৬৩');
-      document.getElementById('sch-total-matches').textContent = toBnDigits(c.statMatches || '৬৩');
-      document.getElementById('pub-format-title').textContent = `${toBnDigits(c.statTeams || '৩২')}টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (${toBnDigits(c.statGroups || '৮')}টি গ্রুপ)`;
+      document.getElementById('stat-teams').textContent = toBnDigits(c.statTeams || '১৬');
+      document.getElementById('stat-groups').textContent = toBnDigits(c.statGroups || '৪');
+      document.getElementById('stat-matches').textContent = toBnDigits(c.statMatches || '৩১');
+      document.getElementById('sch-total-matches').textContent = toBnDigits(c.statMatches || '৩১');
+      document.getElementById('pub-format-title').textContent = `${toBnDigits(c.statTeams || '১৬')}টি দলের গ্রুপ পর্বের সেরা ফরম্যাট (${toBnDigits(c.statGroups || '৪')}টি গ্রুপ)`;
       const chTitle = document.getElementById('pub-charity-title');
       if (chTitle) chTitle.textContent = c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা';
       const chDesc = document.getElementById('pub-charity-desc');
@@ -2311,9 +2455,9 @@
         'cfg-hero-badge': c.heroBadge,
         'cfg-logo-url': (c.logoUrl && !c.logoUrl.startsWith('data:')) ? c.logoUrl : '',
         'cfg-guest-url': (c.guestUrl && !c.guestUrl.startsWith('data:')) ? c.guestUrl : '',
-        'cfg-stat-teams': toBnDigits(c.statTeams || '৩২'),
-        'cfg-stat-groups': toBnDigits(c.statGroups || '৮'),
-        'cfg-stat-matches': toBnDigits(c.statMatches || '৬৩'),
+        'cfg-stat-teams': toBnDigits(c.statTeams || '১৬'),
+        'cfg-stat-groups': toBnDigits(c.statGroups || '৪'),
+        'cfg-stat-matches': toBnDigits(c.statMatches || '৩১'),
         'cfg-charity-title': c.charityTitle || 'মানবিক উদ্যোগ ও সামাজিক দায়বদ্ধতা',
         'cfg-charity-desc': c.charityDesc || 'এই টুর্নামেন্ট থেকে প্রাপ্ত অর্থের একটি অংশ এলাকার অসহায়, গরিব ও দুঃখী মানুষের মাঝে বিতরণ করা হবে।'
       };
@@ -2365,27 +2509,297 @@
     }
 
     function openAdminGate() {
-      if (adminUnlocked) { switchTab('admin'); return; }
-      document.getElementById('admin-password').value = '';
-      document.getElementById('pin-error').classList.add('hidden');
-      document.getElementById('pin-modal').classList.remove('hidden');
-    }
-    function closePinModal() { document.getElementById('pin-modal').classList.add('hidden'); }
-    async function verifyAdminPin() {
-      const email = document.getElementById('admin-email').value.trim();
-      const password = document.getElementById('admin-password').value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        document.getElementById('pin-error').classList.remove('hidden');
+      if (adminUnlocked || scorerSession) {
+        applyRolePanelUI();
+        switchTab('admin');
         return;
       }
-      adminUnlocked = true;
       document.getElementById('admin-password').value = '';
-      closePinModal();
-      switchTab('admin');
-      renderAll();
-      loadRegistrations(false);
-      showToast('অ্যাডমিন প্যানেল আনলক হয়েছে');
+      document.getElementById('pin-error').classList.add('hidden');
+      selectLoginRole(activeLoginRole || 'admin');
+      document.getElementById('pin-modal').classList.remove('hidden');
+    }
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function selectLoginRole(role) {
+      activeLoginRole = role === 'scorer' ? 'scorer' : 'admin';
+      const btnA = document.getElementById('login-role-admin');
+      const btnS = document.getElementById('login-role-scorer');
+      const emailEl = document.getElementById('admin-email');
+      const helperEl = document.getElementById('login-helper-text');
+      const errEl = document.getElementById('pin-error');
+      if (errEl) errEl.classList.add('hidden');
+      const activeCls = 'py-2.5 rounded-xl text-sm font-extrabold bg-[#064e3b] text-white border-2 border-[#064e3b] transition';
+      const idleCls = 'py-2.5 rounded-xl text-sm font-extrabold bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition';
+      if (btnA) btnA.className = activeLoginRole === 'admin' ? activeCls : idleCls;
+      if (btnS) btnS.className = activeLoginRole === 'scorer' ? activeCls : idleCls;
+      if (emailEl) {
+        emailEl.placeholder = activeLoginRole === 'scorer' ? 'scorer1 (স্কোরার ইউজার আইডি)' : 'admin@example.com';
+      }
+      if (helperEl) {
+        helperEl.textContent = activeLoginRole === 'scorer'
+          ? 'স্কোরার হিসেবে লগইন করে সরাসরি লাইভ স্কোর ও সেট আপডেট করতে পারবেন।'
+          : 'অ্যাডমিন প্যানেল থেকে প্রদত্ত ইউজার আইডি ও পাসওয়ার্ড দিয়েই এখানে লগইন করতে হবে।';
+      }
+    }
+
+    function togglePassInput(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function applyRolePanelUI() {
+      const adminOnly = document.getElementById('admin-only-sections');
+      const roleIcon = document.getElementById('adm-role-icon');
+      const roleTitle = document.getElementById('adm-role-title');
+      const roleSub = document.getElementById('adm-role-sub');
+      const headerLabel = document.getElementById('header-auth-label');
+
+      if (adminUnlocked) {
+        if (adminOnly) adminOnly.classList.remove('hidden');
+        if (roleIcon) roleIcon.textContent = '🛡️';
+        if (roleTitle) roleTitle.textContent = 'অ্যাডমিন প্যানেল চালু';
+        if (roleSub) roleSub.textContent = 'সব সেটিংস, স্কোরার ও স্কোর পরিচালনার পূর্ণ অনুমতি';
+        if (headerLabel) headerLabel.textContent = 'অ্যাডমিন';
+      } else if (scorerSession) {
+        if (adminOnly) adminOnly.classList.add('hidden');
+        if (roleIcon) roleIcon.textContent = '🏸';
+        if (roleTitle) roleTitle.textContent = `স্কোরার কন্ট্রোল চালু • ${scorerSession.display_name || scorerSession.username}`;
+        if (roleSub) roleSub.textContent = 'শুধু লাইভ স্কোর, সার্ভ, সেট ও ম্যাচ ফলাফল আপডেটের অনুমতি';
+        if (headerLabel) headerLabel.textContent = 'স্কোরার';
+      } else {
+        if (adminOnly) adminOnly.classList.remove('hidden');
+        if (headerLabel) headerLabel.textContent = 'অ্যাডমিন';
+      }
+    }
+
+    async function submitLoginModal(e) {
+      e.preventDefault();
+      await verifyAdminPin();
+    }
+
+    async function verifyAdminPin() {
+      const userOrEmail = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const errEl = document.getElementById('pin-error');
+      const submitBtn = document.getElementById('login-submit-btn');
+      if (errEl) errEl.classList.add('hidden');
+      if (!userOrEmail || !password) {
+        if (errEl) { errEl.textContent = 'ইউজার আইডি ও পাসওয়ার্ড দিন!'; errEl.classList.remove('hidden'); }
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        if (activeLoginRole === 'scorer') {
+          const { data, error } = await sb.rpc('scorer_login_verify', {
+            p_username: userOrEmail,
+            p_password: password
+          });
+          if (error) {
+            const msg = String(error.message || '').toLowerCase();
+            if (errEl) {
+              errEl.textContent = (msg.includes('function') || msg.includes('schema cache'))
+                ? 'স্কোরার লগইন চালু করতে Supabase-এ আপডেট করা schema.sql একবার Run করুন।'
+                : 'লগইন যাচাই করা যায়নি: ' + error.message;
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          if (!data || !data.ok) {
+            if (errEl) {
+              errEl.textContent = 'স্কোরার ইউজার আইডি বা পাসওয়ার্ড ভুল অথবা অ্যাকাউন্ট বন্ধ আছে!';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          adminUnlocked = false;
+          scorerSession = {
+            id: data.id,
+            username: data.username,
+            display_name: data.display_name || data.username,
+            password
+          };
+          document.getElementById('admin-password').value = '';
+          closePinModal();
+          applyRolePanelUI();
+          switchTab('admin');
+          renderAll();
+          showToast(`স্বাগতম ${scorerSession.display_name}! স্কোরার কন্ট্রোল চালু হয়েছে।`);
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email: userOrEmail, password });
+          if (error) {
+            if (errEl) {
+              errEl.textContent = 'ইমেইল বা পাসওয়ার্ড ভুল!';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          scorerSession = null;
+          adminUnlocked = true;
+          document.getElementById('admin-password').value = '';
+          closePinModal();
+          applyRolePanelUI();
+          switchTab('admin');
+          renderAll();
+          loadRegistrations(false);
+          loadScorers(false);
+          showToast('অ্যাডমিন প্যানেল আনলক হয়েছে');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    async function logoutAuth() {
+      if (adminUnlocked) {
+        try { await sb.auth.signOut(); } catch (_) {}
+      }
+      adminUnlocked = false;
+      scorerSession = null;
+      applyRolePanelUI();
+      switchTab('home');
+      showToast('লগআউট হয়েছে');
+    }
+
+    // ---------- Admin Scorer Accounts Management ----------
+    async function loadScorers(showMsg) {
+      if (!adminUnlocked) return;
+      const listEl = document.getElementById('admin-scorer-list');
+      const noteEl = document.getElementById('scorer-setup-note');
+      if (!listEl) return;
+      const { data, error } = await sb.rpc('admin_list_scorers');
+      if (error) {
+        if (noteEl) noteEl.classList.remove('hidden');
+        listEl.innerHTML = '<div class="text-xs text-slate-500 text-center py-2">Supabase-এ schema.sql চালানোর পর এখানে স্কোরার তালিকা দেখাবে।</div>';
+        if (showMsg) showToast('স্কোরার তালিকা লোড হয়নি (schema.sql Run করুন)');
+        return;
+      }
+      if (noteEl) noteEl.classList.add('hidden');
+      scorersList = Array.isArray(data) ? data : [];
+      renderAdminScorers();
+      if (showMsg) showToast('স্কোরার তালিকা আপডেট হয়েছে');
+    }
+
+    function renderAdminScorers() {
+      const listEl = document.getElementById('admin-scorer-list');
+      if (!listEl) return;
+      if (!scorersList.length) {
+        listEl.innerHTML = '<div class="text-xs text-slate-500 text-center py-3 bg-slate-50 rounded-xl border border-dashed border-slate-200">এখনো কোনো স্কোরার তৈরি করা হয়নি।</div>';
+        return;
+      }
+      listEl.innerHTML = scorersList.map(s => {
+        const badgeCls = s.is_active
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : 'bg-slate-200 text-slate-600 border-slate-300';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-slate-900 truncate">${escapeHtml(s.display_name || s.username)}</span>
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${badgeCls}">${s.is_active ? 'সক্রিয়' : 'বন্ধ'}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 font-semibold">আইডি: <span class="text-[#064e3b]">${escapeHtml(s.username)}</span></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openScorerResetModal(${Number(s.id)})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-800 font-bold">পাসওয়ার্ড</button>
+              <button type="button" onclick="toggleScorerActive(${Number(s.id)}, ${s.is_active ? 'false' : 'true'})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold">${s.is_active ? 'বন্ধ করুন' : 'চালু করুন'}</button>
+              <button type="button" onclick="deleteScorerAccount(${Number(s.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-bold">মুছুন</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function createScorerAccount(e) {
+      e.preventDefault();
+      if (!adminUnlocked) return;
+      const name = document.getElementById('scr-new-name').value.trim();
+      const username = document.getElementById('scr-new-user').value.trim().toLowerCase();
+      const password = document.getElementById('scr-new-pass').value;
+      if (!/^[a-z0-9._@-]{3,60}$/.test(username)) {
+        showToast('ইউজার আইডিতে ৩–৬০টি ইংরেজি অক্ষর, সংখ্যা বা . _ @ - ব্যবহার করুন');
+        return;
+      }
+      if (password.length < 6) {
+        showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
+        return;
+      }
+      const { error } = await sb.rpc('admin_create_scorer', {
+        p_username: username,
+        p_password: password,
+        p_display_name: name || username
+      });
+      if (error) {
+        const msg = String(error.message || '');
+        if (msg.toLowerCase().includes('unique') || msg.toLowerCase().includes('duplicate')) {
+          showToast('এই ইউজার আইডি আগেই তৈরি করা আছে!');
+        } else {
+          showToast('তৈরি ব্যর্থ: ' + msg);
+        }
+        return;
+      }
+      e.target.reset();
+      showToast('নতুন স্কোরার অ্যাকাউন্ট তৈরি হয়েছে ✔');
+      loadScorers(false);
+    }
+
+    async function toggleScorerActive(id, nextActive) {
+      if (!adminUnlocked) return;
+      const { error } = await sb.rpc('admin_update_scorer', {
+        p_id: Number(id),
+        p_is_active: !!nextActive
+      });
+      if (error) { showToast('আপডেট ব্যর্থ: ' + error.message); return; }
+      showToast(nextActive ? 'স্কোরার চালু হয়েছে' : 'স্কোরার বন্ধ করা হয়েছে');
+      loadScorers(false);
+    }
+
+    function openScorerResetModal(id) {
+      const s = scorersList.find(x => Number(x.id) === Number(id));
+      if (!s) return;
+      resetTargetScorerId = Number(id);
+      const lbl = document.getElementById('scorer-reset-label');
+      const passIn = document.getElementById('scorer-reset-pass');
+      if (lbl) lbl.textContent = `ইউজার আইডি: ${s.username} (${s.display_name || s.username})`;
+      if (passIn) { passIn.value = ''; passIn.type = 'password'; }
+      document.getElementById('scorer-reset-modal').classList.remove('hidden');
+    }
+
+    function closeScorerResetModal() {
+      resetTargetScorerId = null;
+      const m = document.getElementById('scorer-reset-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    async function confirmScorerPasswordReset() {
+      if (!adminUnlocked || !resetTargetScorerId) return;
+      const newPass = document.getElementById('scorer-reset-pass').value;
+      if (newPass.length < 6) {
+        showToast('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
+        return;
+      }
+      const { error } = await sb.rpc('admin_update_scorer', {
+        p_id: resetTargetScorerId,
+        p_new_password: newPass
+      });
+      if (error) { showToast('পাসওয়ার্ড পরিবর্তন ব্যর্থ: ' + error.message); return; }
+      closeScorerResetModal();
+      showToast('স্কোরার পাসওয়ার্ড আপডেট হয়েছে ✔');
+    }
+
+    function deleteScorerAccount(id) {
+      if (!adminUnlocked) return;
+      const s = scorersList.find(x => Number(x.id) === Number(id));
+      if (!s) return;
+      openConfirmModal(`"${s.display_name || s.username}" (${s.username}) স্কোরার অ্যাকাউন্টটি মুছে ফেলবেন?`, async () => {
+        const { error } = await sb.rpc('admin_delete_scorer', { p_id: Number(id) });
+        if (error) { showToast('মুছতে ব্যর্থ: ' + error.message); return; }
+        showToast('স্কোরার অ্যাকাউন্ট মুছে ফেলা হয়েছে');
+        loadScorers(false);
+      });
     }
 
 
@@ -2800,7 +3214,7 @@
     }
 
     function renderGroups() {
-      const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const groups = ['A', 'B', 'C', 'D'];
       const totalCountEl = document.getElementById('points-team-count');
       if (totalCountEl) totalCountEl.textContent = toBnDigits(state.teams.length);
       document.getElementById('groups-grid').innerHTML = groups.map(g => {
@@ -2926,7 +3340,7 @@
     function renderKnockoutBracket() {
       const box = document.getElementById('knockout-bracket-body');
       if (!box) return;
-      const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      const groups = ['A', 'B', 'C', 'D'];
       const top2 = {};
       groups.forEach(g => {
         const sorted = (state.teams || []).filter(t => t.group === g).sort((a, b) => (b.pts || 0) - (a.pts || 0));
@@ -2936,15 +3350,11 @@
         };
       });
 
-      const r16Pairs = [
+      const qfPairs = [
         { no: '১', aLabel: 'A চ্যাম্পিয়ন', a: top2.A.c, bLabel: 'B রানার্স-আপ', b: top2.B.r },
         { no: '২', aLabel: 'C চ্যাম্পিয়ন', a: top2.C.c, bLabel: 'D রানার্স-আপ', b: top2.D.r },
-        { no: '৩', aLabel: 'E চ্যাম্পিয়ন', a: top2.E.c, bLabel: 'F রানার্স-আপ', b: top2.F.r },
-        { no: '৪', aLabel: 'G চ্যাম্পিয়ন', a: top2.G.c, bLabel: 'H রানার্স-আপ', b: top2.H.r },
-        { no: '৫', aLabel: 'B চ্যাম্পিয়ন', a: top2.B.c, bLabel: 'A রানার্স-আপ', b: top2.A.r },
-        { no: '৬', aLabel: 'D চ্যাম্পিয়ন', a: top2.D.c, bLabel: 'C রানার্স-আপ', b: top2.C.r },
-        { no: '৭', aLabel: 'F চ্যাম্পিয়ন', a: top2.F.c, bLabel: 'E রানার্স-আপ', b: top2.E.r },
-        { no: '৮', aLabel: 'H চ্যাম্পিয়ন', a: top2.H.c, bLabel: 'G রানার্স-আপ', b: top2.G.r }
+        { no: '৩', aLabel: 'B চ্যাম্পিয়ন', a: top2.B.c, bLabel: 'A রানার্স-আপ', b: top2.A.r },
+        { no: '৪', aLabel: 'D চ্যাম্পিয়ন', a: top2.D.c, bLabel: 'C রানার্স-আপ', b: top2.C.r }
       ];
 
       const renderTeamBtn = (t) => t && t.id
@@ -2954,35 +3364,18 @@
       box.innerHTML = `
         <div class="space-y-2">
           <div class="text-xs font-extrabold text-[#064e3b] flex items-center justify-between">
-            <span>রাউন্ড অফ ১৬ (৮টি ম্যাচ)</span>
+            <span>কোয়ার্টার ফাইনাল (৪টি ম্যাচ)</span>
             <span class="text-[10px] font-semibold text-slate-500">পয়েন্ট টেবিল অনুযায়ী অটো</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${r16Pairs.map(p => `
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                <div class="text-[10px] font-bold text-emerald-700">ম্যাচ R16-${p.no} • ${p.aLabel} বনাম ${p.bLabel}</div>
+            ${qfPairs.map(p => `
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1">
+                <div class="text-[10px] font-bold text-emerald-700">ম্যাচ QF-${p.no} • ${p.aLabel} বনাম ${p.bLabel}</div>
                 <div class="flex items-center justify-between gap-1.5">
                   <div class="min-w-0 flex-1 truncate">${renderTeamBtn(p.a)}</div>
                   <span class="text-[10px] font-bold text-slate-400 shrink-0">VS</span>
                   <div class="min-w-0 flex-1 text-right truncate">${renderTeamBtn(p.b)}</div>
                 </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="text-xs font-extrabold text-[#064e3b]">কোয়ার্টার ফাইনাল (৪টি ম্যাচ)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-            ${[
-              ['QF-১', 'R16-১ বিজয়ী', 'R16-২ বিজয়ী'],
-              ['QF-২', 'R16-৩ বিজয়ী', 'R16-৪ বিজয়ী'],
-              ['QF-৩', 'R16-৫ বিজয়ী', 'R16-৬ বিজয়ী'],
-              ['QF-৪', 'R16-৭ বিজয়ী', 'R16-৮ বিজয়ী']
-            ].map(q => `
-              <div class="px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2">
-                <span class="font-extrabold text-[#064e3b] shrink-0">${q[0]}</span>
-                <span class="font-semibold text-slate-700 truncate">${q[1]} vs ${q[2]}</span>
               </div>
             `).join('')}
           </div>
@@ -3012,7 +3405,7 @@
         const el = document.getElementById('knockout-bracket-card');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
-      showToast('প্রতি গ্রুপের শীর্ষ ২টি দল নিয়ে রাউন্ড অফ ১৬ ব্র্যাকেট সাজানো হয়েছে!');
+      showToast('প্রতি গ্রুপের শীর্ষ ২টি দল নিয়ে কোয়ার্টার ফাইনাল ব্র্যাকেট সাজানো হয়েছে!');
     }
 
     function getSponsorTier(s, idx) {
@@ -3503,15 +3896,15 @@
     function changeScore(side, d) {
       if (side === 'a') { state.live.scoreA = Math.max(0, state.live.scoreA + d); state.live.serve = 'A'; }
       else { state.live.scoreB = Math.max(0, state.live.scoreB + d); state.live.serve = 'B'; }
-      checkAutoSetWin();
-      saveState({ liveFast: true });
+      const teamPts = checkAutoSetWin();
+      saveState({ liveFast: true, teamPts });
     }
     function setDirectScore(side, val) {
       const num = Math.max(0, parseInt(val, 10) || 0);
       if (side === 'a') { state.live.scoreA = num; state.live.serve = 'A'; }
       else { state.live.scoreB = num; state.live.serve = 'B'; }
-      checkAutoSetWin();
-      saveState({ liveFast: true });
+      const teamPts = checkAutoSetWin();
+      saveState({ liveFast: true, teamPts });
     }
 
     function checkAutoSetWin() {
@@ -3528,16 +3921,26 @@
         state.live.scoreA = 0;
         state.live.scoreB = 0;
         showToast(`🏆 ${winnerTeam.name} সেট জিতেছে! অটো +2 পয়েন্ট যোগ হয়েছে`);
+        return winnerTeam.id ? { id: winnerTeam.id, pts: winnerTeam.pts } : null;
       }
+      return null;
     }
 
     function switchServe() { state.live.serve = state.live.serve === 'A' ? 'B' : 'A'; saveState({ liveFast: true }); }
     function saveNextSet() {
       state.live.history.push(`S${state.live.setNo}: ${state.live.scoreA}-${state.live.scoreB}`);
-      if (state.live.scoreA > state.live.scoreB) getTeam(state.live.teamAId).pts += 2;
-      else if (state.live.scoreB > state.live.scoreA) getTeam(state.live.teamBId).pts += 2;
+      let teamPts = null;
+      if (state.live.scoreA > state.live.scoreB) {
+        const wt = getTeam(state.live.teamAId);
+        wt.pts = (wt.pts || 0) + 2;
+        if (wt.id) teamPts = { id: wt.id, pts: wt.pts };
+      } else if (state.live.scoreB > state.live.scoreA) {
+        const wt = getTeam(state.live.teamBId);
+        wt.pts = (wt.pts || 0) + 2;
+        if (wt.id) teamPts = { id: wt.id, pts: wt.pts };
+      }
       state.live.setNo += 1; state.live.scoreA = 0; state.live.scoreB = 0;
-      saveState({ liveFast: true });
+      saveState({ liveFast: true, teamPts });
       showToast('সেট সেভ ও পয়েন্ট যোগ হয়েছে');
     }
     function declareMatchWinner(side) {
@@ -3545,7 +3948,8 @@
       state.live.winner = winnerTeam.name;
       state.live.history.push(`S${state.live.setNo}: ${state.live.scoreA}-${state.live.scoreB} (ফাইনাল)`);
       winnerTeam.pts = (winnerTeam.pts || 0) + 2;
-      saveState({ liveFast: true });
+      const teamPts = winnerTeam.id ? { id: winnerTeam.id, pts: winnerTeam.pts } : null;
+      saveState({ liveFast: true, teamPts });
       showToast(`🏆 ${winnerTeam.name} ম্যাচ জয়ী! (+2 পয়েন্ট যোগ হয়েছে)`);
     }
     function resetMatch() { state.live.scoreA = 0; state.live.scoreB = 0; state.live.setNo = 1; state.live.history = []; state.live.winner = ''; saveState({ liveFast: true }); showToast('ম্যাচ রিসেট হয়েছে'); }
@@ -4004,7 +4408,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70">
               <div class="flex items-center gap-1.5">
                 <select id="reg-grp-${escapeHtml(r.id)}" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold">
-                  ${['A','B','C','D','E','F','G','H'].map(g => `<option value="${g}">গ্রুপ ${g}</option>`).join('')}
+                  ${['A','B','C','D'].map(g => `<option value="${g}">গ্রুপ ${g}</option>`).join('')}
                 </select>
                 <button type="button" onclick="approveRegistration(${Number(r.id)})" class="px-2.5 py-1 rounded-lg bg-[#064e3b] hover:bg-emerald-900 text-white text-xs font-bold">
                   টিম হিসেবে যোগ করো
@@ -4183,6 +4587,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeScorerResetModal();
         closePolicyModal();
         closeRegSuccessModal(false);
         closeConfirmModal();
