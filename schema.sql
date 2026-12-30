@@ -30,16 +30,18 @@ create table if not exists public.registrations (
   social_url     text,
   payment_method text,
   sender_number  text,
-  trx_id         text,
-  payment_status text default 'পেন্ডিং',
-  created_at     timestamptz not null default now()
+  trx_id             text,
+  payment_screenshot text,
+  payment_status     text default 'পেন্ডিং',
+  created_at         timestamptz not null default now()
 );
 
 -- পুরোনো টেবিলে পেমেন্ট কলাম যোগ করার জন্য (আগে থেকে থাকলে নিরাপদ)
-alter table public.registrations add column if not exists payment_method text;
-alter table public.registrations add column if not exists sender_number  text;
-alter table public.registrations add column if not exists trx_id         text;
-alter table public.registrations add column if not exists payment_status text default 'পেন্ডিং';
+alter table public.registrations add column if not exists payment_method     text;
+alter table public.registrations add column if not exists sender_number      text;
+alter table public.registrations add column if not exists trx_id             text;
+alter table public.registrations add column if not exists payment_screenshot text;
+alter table public.registrations add column if not exists payment_status     text default 'পেন্ডিং';
 
 -- ---------------------------------------------------------------------
 -- RLS (Row Level Security)

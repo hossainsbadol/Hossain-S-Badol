@@ -780,54 +780,93 @@
             </div>
           </div>
 
-          <!-- Mobile Banking Payment Section -->
-          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="text-sm font-bold text-[#064e3b]">মোবাইল ব্যাংকিং পেমেন্ট</div>
-                <div class="text-[11px] text-slate-600">নিচের নম্বরে Send Money করে তথ্য দিন</div>
+          <!-- Registration Fee & Payment Section -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-slate-900">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-50 text-[#064e3b]">👛</span>
+                <span>রেজিস্ট্রেশন ফি ও পেমেন্ট</span>
               </div>
-              <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-emerald-300 shadow-sm">
-                <span class="text-sm font-extrabold text-[#064e3b] tabular-nums tracking-wide">01707019349</span>
-                <button type="button" onclick="copyPaymentNumber('01707019349')" class="px-2 py-0.5 rounded-lg bg-[#064e3b] text-white text-[11px] font-bold hover:bg-emerald-900">কপি</button>
-              </div>
+              <span class="text-xs sm:text-sm font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">মাত্র ২,০০০ টাকা</span>
             </div>
 
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
               <label class="cursor-pointer">
-                <input type="radio" name="reg-pay-method" value="বিকাশ" checked class="peer sr-only" />
-                <div class="py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-center text-xs font-bold text-slate-700 peer-checked:border-[#e2136e] peer-checked:bg-pink-50 peer-checked:text-[#e2136e] transition">
-                  বিকাশ
+                <input type="radio" name="reg-pay-method" value="বিকাশ" checked onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
+                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-[#e2136e] peer-checked:bg-pink-50/70 peer-checked:text-[#c91061] transition">
+                  বিকাশ (bKash)
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="reg-pay-method" value="নগদ" class="peer sr-only" />
-                <div class="py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-center text-xs font-bold text-slate-700 peer-checked:border-orange-500 peer-checked:bg-orange-50 peer-checked:text-orange-600 transition">
-                  নগদ
+                <input type="radio" name="reg-pay-method" value="নগদ" onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
+                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-orange-500 peer-checked:bg-orange-50/70 peer-checked:text-orange-600 transition">
+                  নগদ (Nagad)
                 </div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="reg-pay-method" value="রকেট" class="peer sr-only" />
-                <div class="py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-center text-xs font-bold text-slate-700 peer-checked:border-purple-600 peer-checked:bg-purple-50 peer-checked:text-purple-700 transition">
-                  রকেট
+                <input type="radio" name="reg-pay-method" value="রকেট" onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
+                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-purple-600 peer-checked:bg-purple-50/70 peer-checked:text-purple-700 transition">
+                  রকেট (Rocket)
                 </div>
               </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="reg-pay-method" value="ব্যাংক ট্রান্সফার" onchange="updateRegPayMethodUI(this.value)" class="peer sr-only" />
+                <div class="py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-center text-xs sm:text-sm font-extrabold text-slate-700 peer-checked:border-[#064e3b] peer-checked:bg-emerald-50/70 peer-checked:text-[#064e3b] transition">
+                  ব্যাংক ট্রান্সফার
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="min-w-0">
+                <div id="reg-pay-label" class="text-[11px] font-semibold text-slate-500">বিকাশ পার্সোনাল নম্বর:</div>
+                <div id="reg-pay-number" class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums tracking-wide">01707019349</div>
+              </div>
+              <button type="button" id="reg-pay-copy-btn" onclick="copyCurrentPaymentNumber()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+                <span>📋</span><span>কপি</span>
+              </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="text-xs font-semibold text-slate-700">যে নম্বর থেকে পাঠিয়েছেন *</label>
-                <input id="reg-sender" required type="tel" placeholder="01XXXXXXXXX" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:border-emerald-600 focus:outline-none" />
+                <label class="text-xs font-bold text-slate-700">যে নম্বর থেকে পাঠিয়েছেন (ঐচ্ছিক)</label>
+                <input id="reg-sender" type="tel" placeholder="01XXXXXXXXX" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-emerald-600 focus:outline-none" />
               </div>
               <div>
-                <label class="text-xs font-semibold text-slate-700">ট্রানজেকশন আইডি (TrxID) *</label>
-                <input id="reg-trx" required type="text" placeholder="যেমন: 9K8A7B6C5D" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm uppercase focus:border-emerald-600 focus:outline-none" />
+                <label class="text-xs font-bold text-slate-700">ট্রানজেকশন আইডি (TrxID) <span class="text-rose-600">*</span></label>
+                <input id="reg-trx" required type="text" placeholder="যেমন: 9K8L7M6N5P" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm uppercase focus:bg-white focus:border-emerald-600 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <label class="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:bg-emerald-50/60 hover:border-emerald-500 text-xs sm:text-sm font-bold text-[#064e3b] cursor-pointer transition">
+                <span>🧾</span>
+                <span id="reg-pay-shot-label">পেমেন্ট স্ক্রিনশট আপলোড</span>
+                <input id="reg-pay-shot-file" type="file" accept="image/*" class="hidden" onchange="handlePayScreenshotUpload(event)" />
+              </label>
+              <div class="relative w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
+                <img id="reg-pay-shot-preview" src="" alt="স্ক্রিনশট" class="hidden w-full h-full object-cover" />
+                <span id="reg-pay-shot-placeholder" class="text-[11px] font-semibold text-slate-400">স্ক্রিন</span>
+                <button type="button" id="reg-pay-shot-clear" onclick="clearPayScreenshot()" title="মুছুন" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">✕</button>
               </div>
             </div>
           </div>
 
-          <button type="submit" class="w-full py-3 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-white font-bold text-sm transition">
-            নিবন্ধন জমা দিন
+          <!-- Mandatory Policy Consent Box -->
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50/90 border border-amber-300/90 shadow-sm">
+            <label for="reg-policy-agree" class="flex items-start gap-3 cursor-pointer">
+              <input id="reg-policy-agree" type="checkbox" onchange="toggleRegSubmitState()" class="mt-0.5 w-4 h-4 rounded border-slate-400 text-[#064e3b] focus:ring-[#064e3b] shrink-0 cursor-pointer" />
+              <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+                আমি টুর্নামেন্টের সকল নিয়মকানুন ও
+                <button type="button" onclick="event.preventDefault(); openPolicyModal();" class="font-extrabold text-[#064e3b] underline decoration-emerald-600 decoration-2 underline-offset-2 hover:text-emerald-700 transition">নীতিমালা</button>
+                পড়েছি এবং এতে সম্পূর্ণ সম্মতি জানাচ্ছি।
+              </span>
+            </label>
+          </div>
+
+          <button id="reg-submit-btn" type="submit" disabled class="w-full py-3.5 rounded-2xl bg-slate-300 text-slate-500 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-not-allowed">
+            <span>✓</span>
+            <span>নিবন্ধন সম্পন্ন করুন</span>
           </button>
         </form>
       </div>
@@ -1557,6 +1596,76 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tournament Rules & Policy Modal -->
+  <div id="policy-modal" onclick="if(event.target===this) closePolicyModal()" class="hidden fixed inset-0 z-[58] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl overflow-hidden bg-white shadow-2xl border-2 border-amber-400">
+      <div class="bg-gradient-to-r from-[#064e3b] via-[#045d43] to-[#064e3b] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-amber-400 text-[#064e3b] flex items-center justify-center text-lg font-extrabold shrink-0">📜</span>
+          <div class="min-w-0">
+            <h3 class="text-base font-extrabold leading-tight truncate">টুর্নামেন্টের নিয়মকানুন ও নীতিমালা</h3>
+            <p class="text-[11px] text-emerald-100">পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePolicyModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0 transition">✕</button>
+      </div>
+
+      <div class="overflow-y-auto p-4 sm:p-5 space-y-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+          <h4 class="font-extrabold text-[#064e3b]">১. দলের যোগ্যতা ও নিবন্ধন নীতিমালা</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>মোট ৩২টি দল (দ্বৈত/ডাবলস) অংশগ্রহণ করবে।</li>
+            <li>প্রতিটি দলের উভয় খেলোয়াড়ের বৈধ এনআইডি অথবা জন্ম নিবন্ধন নম্বর, জন্ম তারিখ ও পাসপোর্ট সাইজ ছবি প্রদান বাধ্যতামূলক।</li>
+            <li>উপজেলা পাঁচবিবি নির্ধারিত থাকায় সঠিক মৌজা/গ্রাম ও ইউনিয়নের তথ্য দিতে হবে।</li>
+            <li>নিবন্ধন ফি ২,০০০ টাকা। সঠিক ট্রানজেকশন আইডি ও স্ক্রিনশট যাচাই সাপেক্ষে নিবন্ধন চূড়ান্ত হবে। নিবন্ধন ফি ফেরতযোগ্য নয়।</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+          <h4 class="font-extrabold text-[#064e3b]">২. খেলার ফরম্যাট ও টাই-ব্রেকার</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>গ্রুপ পর্ব:</strong> ৩২ দল ৮টি গ্রুপে (A–H) ৩টি করে ম্যাচ খেলবে। প্রতি গ্রুপের শীর্ষ ১ দল সুপার-৮ এ উঠবে।</li>
+            <li><strong>কোয়ার্টার-ফাইনাল (সুপার-৮):</strong> ৮ দল ২টি গ্রুপে ৩টি করে ম্যাচ খেলবে। প্রতি গ্রুপের শীর্ষ ২ দল সেমি-ফাইনালে উঠবে।</li>
+            <li><strong>পয়েন্ট ও টাই-ব্রেকার:</strong> (১) মোট পয়েন্ট/জয়, (২) সেট ডিফারেন্স, (৩) পয়েন্ট/র‍্যালি ডিফারেন্স, (৪) হেড-টু-হেড।</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h4 class="font-extrabold text-[#064e3b]">৩. উপস্থিতি নীতিমালা</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>ম্যাচ শুরুর কমপক্ষে ১৫ মিনিট আগে ইনডোর স্টেডিয়ামে রিপোর্ট করতে হবে।</li>
+            <li>নির্ধারিত সময়ের ১০ মিনিটের মধ্যে উপস্থিত না হলে প্রতিপক্ষকে ওয়াকওভার (Walkover) দেওয়া হবে।</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+          <h4 class="font-extrabold text-[#064e3b]">৪. খেলার সামগ্রী, ফেদার ও পোশাক সংক্রান্ত নীতিমালা</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>ফেদার (শাটলকক):</strong> প্রতিটি ম্যাচ নতুন ফেদার দিয়ে পরিচালনা করা হবে।</li>
+            <li><strong>খেলার সামগ্রী:</strong> খেলোয়াড়দের নিজ নিজ খেলার সামগ্রী সঙ্গে আনতে হবে। কারও কাছে সামগ্রী না থাকলে সেক্ষেত্রে পাঁচবিবি এক্সপ্রেস কর্তৃপক্ষ তা সরবরাহ/বহন করবে।</li>
+            <li><strong>পোশাক:</strong> জার্সি, ট্রাউজার অথবা হাফ জ্যাকেট—এই পোশাক খেলোয়াড়কে নিজেই ব্যবস্থা করে আনতে হবে (এবং ইনডোর জুতা পরা বাধ্যতামূলক)।</li>
+            <li><strong>টুর্নামেন্ট লোগো:</strong> কর্তৃপক্ষ থেকে সরবরাহকৃত টুর্নামেন্টের লোগোটি প্রিন্ট আউট করে পোশাকের বুকের বাম পাশের নির্ধারিত ব্যাসার্ধের মধ্যে অবশ্যই বসাতে হবে।</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+          <h4 class="font-extrabold text-rose-800">৫. নিয়ম ভঙ্গ ও শাস্তিমূলক ব্যবস্থা</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>ভুয়া পরিচয়পত্র বা খেলোয়াড় পরিবর্তন প্রমাণিত হলে তাৎক্ষণিক ডিসকোয়ালিফাই (বাতিল)।</li>
+            <li>আম্পায়ারের সিদ্ধান্ত অমান্য বা অসদাচরণে সতর্কতা, পয়েন্ট কাটা বা লাল কার্ডে বহিষ্কার।</li>
+            <li>কোর্টে বিশৃঙ্খলার জন্য টুর্নামেন্ট থেকে বহিষ্কার ও ভবিষ্যতে নিষেধাজ্ঞা।</li>
+            <li>যেকোনো জরুরি সিদ্ধান্তের ক্ষেত্রে পাঁচবিবি এক্সপ্রেস / পরিচালনা কমিটির সিদ্ধান্তই চূড়ান্ত।</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="closePolicyModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition">বন্ধ করুন</button>
+        <button type="button" onclick="agreeAndClosePolicy()" class="flex-1 py-2.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs sm:text-sm font-extrabold shadow-sm transition">✓ আমি সম্মত আছি</button>
       </div>
     </div>
   </div>
@@ -3610,8 +3719,101 @@
       return { error: retry.error };
     }
 
+    function updateRegPayMethodUI(method) {
+      const labelEl = document.getElementById('reg-pay-label');
+      const numEl = document.getElementById('reg-pay-number');
+      const labelMap = {
+        'বিকাশ': 'বিকাশ পার্সোনাল নম্বর:',
+        'নগদ': 'নগদ পার্সোনাল নম্বর:',
+        'রকেট': 'রকেট পার্সোনাল নম্বর:',
+        'ব্যাংক ট্রান্সফার': 'ব্যাংক / পেমেন্ট যোগাযোগ নম্বর:'
+      };
+      if (labelEl) labelEl.textContent = labelMap[method] || 'পেমেন্ট নম্বর:';
+      if (numEl) numEl.textContent = '01707019349';
+    }
+
+    function copyCurrentPaymentNumber() {
+      const numEl = document.getElementById('reg-pay-number');
+      copyPaymentNumber((numEl && numEl.textContent.trim()) || '01707019349');
+    }
+
+    async function handlePayScreenshotUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি বৈধ ইমেজ ফাইল নির্বাচন করুন');
+        return;
+      }
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 640, 0.78);
+        uploadedImgs.regPayShot = dataUrl;
+        const prev = document.getElementById('reg-pay-shot-preview');
+        const ph = document.getElementById('reg-pay-shot-placeholder');
+        const clr = document.getElementById('reg-pay-shot-clear');
+        const lbl = document.getElementById('reg-pay-shot-label');
+        if (prev) { prev.src = dataUrl; prev.classList.remove('hidden'); }
+        if (ph) ph.classList.add('hidden');
+        if (clr) clr.classList.remove('hidden');
+        if (lbl) lbl.textContent = 'স্ক্রিনশট যুক্ত হয়েছে ✓';
+        showToast('পেমেন্ট স্ক্রিনশট যুক্ত হয়েছে!');
+      } catch {
+        showToast('স্ক্রিনশট আপলোড করা যায়নি, আবার চেষ্টা করুন');
+      }
+    }
+
+    function clearPayScreenshot() {
+      uploadedImgs.regPayShot = '';
+      const fileEl = document.getElementById('reg-pay-shot-file');
+      const prev = document.getElementById('reg-pay-shot-preview');
+      const ph = document.getElementById('reg-pay-shot-placeholder');
+      const clr = document.getElementById('reg-pay-shot-clear');
+      const lbl = document.getElementById('reg-pay-shot-label');
+      if (fileEl) fileEl.value = '';
+      if (prev) { prev.src = ''; prev.classList.add('hidden'); }
+      if (ph) ph.classList.remove('hidden');
+      if (clr) clr.classList.add('hidden');
+      if (lbl) lbl.textContent = 'পেমেন্ট স্ক্রিনশট আপলোড';
+    }
+
+    function toggleRegSubmitState() {
+      const cb = document.getElementById('reg-policy-agree');
+      const btn = document.getElementById('reg-submit-btn');
+      if (!btn || !cb) return;
+      const agreed = !!cb.checked;
+      btn.disabled = !agreed;
+      if (agreed) {
+        btn.className = 'w-full py-3.5 rounded-2xl bg-[#064e3b] hover:bg-emerald-900 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-md cursor-pointer';
+      } else {
+        btn.className = 'w-full py-3.5 rounded-2xl bg-slate-300 text-slate-500 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-not-allowed';
+      }
+    }
+
+    function openPolicyModal() {
+      const m = document.getElementById('policy-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closePolicyModal() {
+      const m = document.getElementById('policy-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function agreeAndClosePolicy() {
+      const cb = document.getElementById('reg-policy-agree');
+      if (cb) cb.checked = true;
+      toggleRegSubmitState();
+      closePolicyModal();
+      showToast('নীতিমালায় সম্মতি দেওয়া হয়েছে ✔');
+    }
+
     async function submitTeamReg(e) {
       e.preventDefault();
+      const agreeEl = document.getElementById('reg-policy-agree');
+      if (agreeEl && !agreeEl.checked) {
+        showToast('আগে টুর্নামেন্টের নিয়মকানুন ও নীতিমালায় সম্মতি দিন।');
+        openPolicyModal();
+        return;
+      }
       const logoVal = uploadedImgs.regLogo || document.getElementById('reg-logo').value.trim();
       if (!logoVal) {
         showToast('দলের লোগো অবশ্যই দিতে হবে! লিংক দিন অথবা ছবি আপলোড করুন।');
@@ -3631,6 +3833,7 @@
         payment_method: methodEl ? methodEl.value : 'বিকাশ',
         sender_number: document.getElementById('reg-sender').value.trim() || null,
         trx_id: document.getElementById('reg-trx').value.trim().toUpperCase() || null,
+        payment_screenshot: uploadedImgs.regPayShot || null,
         payment_status: 'পেন্ডিং'
       };
       const { error } = await insertRegistrationRecord(row);
@@ -3639,6 +3842,9 @@
         return;
       }
       e.target.reset();
+      updateRegPayMethodUI('বিকাশ');
+      clearPayScreenshot();
+      toggleRegSubmitState();
       clearImgField('regLogo', 'reg-logo-preview', 'reg-logo', 'reg-logo-file', 'https://placehold.co/80x80/064e3b/ffffff?text=LOGO');
       clearImgField('regP1', 'reg-p1-preview', 'reg-p1-photo', 'reg-p1-file', 'https://placehold.co/64x64/e2e8f0/475569?text=P1');
       clearImgField('regP2', 'reg-p2-preview', 'reg-p2-photo', 'reg-p2-file', 'https://placehold.co/64x64/e2e8f0/475569?text=P2');
@@ -3792,6 +3998,7 @@
                 ${pay.sender ? `<span class="text-slate-700 font-semibold">নম্বর: ${escapeHtml(pay.sender)}</span>` : ''}
                 ${pay.trx ? `<span class="text-slate-700 font-semibold">TrxID: <b class="text-slate-900">${escapeHtml(pay.trx)}</b></span>` : ''}
                 ${pay.status ? `<span class="ml-auto px-2 py-0.5 rounded-full font-bold ${statusColor}">${escapeHtml(pay.status)}</span>` : ''}
+                ${r.payment_screenshot ? `<img src="${escapeHtml(safeUrl(r.payment_screenshot, ''))}" alt="Payment Screenshot" class="mt-1 w-full max-h-40 object-contain rounded-lg border border-slate-200 bg-slate-50" />` : ''}
               </div>
             ` : ''}
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70">
@@ -3976,6 +4183,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closePolicyModal();
         closeRegSuccessModal(false);
         closeConfirmModal();
         closeTeamProfile();
