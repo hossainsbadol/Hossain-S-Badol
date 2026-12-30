@@ -412,10 +412,70 @@ begin
 end;
 $$;
 
+-- অ্যাডমিন লাইভ স্কোর দ্রুত আপডেট করার হালকা RPC (পুরো বড় JSONB না পাঠিয়ে শুধু live + পয়েন্ট আপডেট)
+create or replace function public.admin_update_live(
+  p_live  jsonb,
+  p_teams jsonb default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_now      timestamptz := now();
+  v_data     jsonb;
+  v_next_pts int;
+begin
+  if not public.is_admin() then
+    raise exception 'শুধু অ্যাডমিন আপডেট করতে পারবেন';
+  end if;
+  if p_live is null or jsonb_typeof(p_live) <> 'object' then
+    return jsonb_build_object('ok', false, 'error', 'অবৈধ লাইভ ডেটা');
+  end if;
+  if pg_column_size(p_live) > 65536 then
+    return jsonb_build_object('ok', false, 'error', 'লাইভ ডেটা অনেক বড়');
+  end if;
+
+  select data into v_data from public.tournament_state where id = 1 for update;
+  v_data := jsonb_set(coalesce(v_data, '{}'::jsonb), '{live}', p_live, true);
+
+  if p_teams is not null and jsonb_typeof(p_teams) = 'object' and (v_data ? 'teams') and jsonb_typeof(v_data->'teams') = 'array' then
+    if (p_teams->>'pts') ~ '^\d{1,3}$' then
+      v_next_pts := (p_teams->>'pts')::int;
+      if v_next_pts between 0 and 200 then
+        v_data := jsonb_set(
+          v_data,
+          '{teams}',
+          (
+            select coalesce(jsonb_agg(
+              case
+                when (t->>'id') = (p_teams->>'id')
+                  then jsonb_set(t, '{pts}', to_jsonb(v_next_pts), true)
+                else t
+              end
+            ), '[]'::jsonb)
+            from jsonb_array_elements(v_data->'teams') as t
+          ),
+          true
+        );
+      end if;
+    end if;
+  end if;
+
+  update public.tournament_state
+  set data = v_data, updated_at = v_now
+  where id = 1;
+
+  return jsonb_build_object('ok', true, 'updated_at', v_now);
+end;
+$$;
+
 revoke execute on function public.admin_list_scorers() from public;
 revoke execute on function public.admin_create_scorer(text, text, text) from public;
 revoke execute on function public.admin_update_scorer(bigint, text, text, boolean) from public;
 revoke execute on function public.admin_delete_scorer(bigint) from public;
+revoke execute on function public.admin_update_live(jsonb, jsonb) from public;
 revoke execute on function public.scorer_login_verify(text, text) from public;
 revoke execute on function public.scorer_update_live(text, text, jsonb, jsonb) from public;
 
@@ -423,6 +483,7 @@ grant execute on function public.admin_list_scorers() to authenticated;
 grant execute on function public.admin_create_scorer(text, text, text) to authenticated;
 grant execute on function public.admin_update_scorer(bigint, text, text, boolean) to authenticated;
 grant execute on function public.admin_delete_scorer(bigint) to authenticated;
+grant execute on function public.admin_update_live(jsonb, jsonb) to authenticated;
 grant execute on function public.scorer_login_verify(text, text) to anon, authenticated;
 grant execute on function public.scorer_update_live(text, text, jsonb, jsonb) to anon, authenticated;
 

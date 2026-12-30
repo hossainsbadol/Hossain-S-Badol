@@ -1954,7 +1954,7 @@
       if (!isAllowedImageFile(file)) { if (event.target) event.target.value = ''; return; }
       if (!requireAdmin()) return;
       try {
-        uploadedSiteLogo = await compressImageToDataUrl(file, 360, 0.82);
+        uploadedSiteLogo = await compressImageToDataUrl(file, 220, 0.72);
         state.config.logoUrl = uploadedSiteLogo;
         document.getElementById('cfg-logo-preview').src = uploadedSiteLogo;
         document.getElementById('pub-header-logo').style.display = 'block';
@@ -1971,7 +1971,7 @@
       if (!isAllowedImageFile(file)) { if (event.target) event.target.value = ''; return; }
       if (!requireAdmin()) return;
       try {
-        uploadedGuestPhoto = await compressImageToDataUrl(file, 480, 0.82);
+        uploadedGuestPhoto = await compressImageToDataUrl(file, 320, 0.72);
         state.config.guestUrl = uploadedGuestPhoto;
         document.getElementById('cfg-guest-preview').src = uploadedGuestPhoto;
         document.getElementById('pub-hero-guest').src = uploadedGuestPhoto;
@@ -2055,7 +2055,7 @@
       const file = event.target.files && event.target.files[0];
       if (!isAllowedImageFile(file)) { if (event.target) event.target.value = ''; return; }
       try {
-        uploadedTeamLogo = await compressImageToDataUrl(file, 320, 0.8);
+        uploadedTeamLogo = await compressImageToDataUrl(file, 200, 0.72);
         document.getElementById('adm-team-logo-preview').src = uploadedTeamLogo;
         document.getElementById('adm-edit-team-logo').value = '';
         showToast('দলের লোগো নির্বাচিত হয়েছে! আপডেট বাটনে ক্লিক করুন');
@@ -2077,7 +2077,7 @@
       if (!isAllowedImageFile(file)) { if (event.target) event.target.value = ''; return; }
       if (!requireAdmin()) return;
       try {
-        uploadedSponsorLogo = await compressImageToDataUrl(file, 360, 0.82);
+        uploadedSponsorLogo = await compressImageToDataUrl(file, 220, 0.72);
         document.getElementById('sp-logo-preview').src = uploadedSponsorLogo;
         showToast('লোগো নির্বাচিত হয়েছে! সেভ করতে বাটনে ক্লিক করুন');
       } catch {
@@ -2257,52 +2257,91 @@
       };
     }
 
+    let inFlightLoadPromise = null;
+    let isPushingState = false;
+    let pendingPushOpts = null;
+    let pollFailStreak = 0;
+    let adminLiveRpcAvailable = true;
+
+    function isTimeoutError(err) {
+      if (!err) return false;
+      const code = String(err.code || '');
+      const msg = String(err.message || '').toLowerCase();
+      return code === '57014' || msg.includes('statement timeout') || msg.includes('canceling statement') || msg.includes('timed out');
+    }
+
     // সব ডেটা একটি সারিতে (tournament_state, id = 1) jsonb হিসেবে থাকে।
-    // পাবলিক সবাই পড়তে পারে, শুধু লগইন করা অ্যাডমিন লিখতে পারে (RLS দিয়ে নিয়ন্ত্রিত)।
+    // একই সময়ে একাধিক বড় SELECT ঠেকাতে single-flight promise ব্যবহার করা হয়েছে।
     async function loadState() {
-      try {
-        const { data, error } = await sb
-          .from('tournament_state')
-          .select('data, updated_at')
-          .eq('id', 1)
-          .single();
-        if (error) { console.error(error); return false; }
-        if (data && data.data && Object.keys(data.data).length) {
-          if (data.updated_at) lastSyncedUpdatedAt = data.updated_at;
-          state = sanitizeStateShape(data.data);
-          writeCachedState(data.data);
-          return true;
+      if (inFlightLoadPromise) return inFlightLoadPromise;
+      inFlightLoadPromise = (async () => {
+        try {
+          const { data, error } = await sb
+            .from('tournament_state')
+            .select('data, updated_at')
+            .eq('id', 1)
+            .single();
+          if (error) {
+            if (isTimeoutError(error)) pollFailStreak = Math.min(pollFailStreak + 1, 5);
+            console.error(error);
+            return false;
+          }
+          pollFailStreak = 0;
+          if (data && data.data && Object.keys(data.data).length) {
+            if (data.updated_at) lastSyncedUpdatedAt = data.updated_at;
+            state = sanitizeStateShape(data.data);
+            writeCachedState(data.data);
+            return true;
+          }
+        } catch (err) {
+          pollFailStreak = Math.min(pollFailStreak + 1, 5);
+          console.error(err);
+        } finally {
+          inFlightLoadPromise = null;
         }
-      } catch (err) {
-        console.error(err);
-      }
-      return false;
+        return false;
+      })();
+      return inFlightLoadPromise;
     }
 
     async function checkRemoteUpdate() {
-      if (document.visibilityState !== 'visible' || saveTimer || (Date.now() - lastLocalPushAt < 1500)) return;
+      if (
+        document.visibilityState !== 'visible' ||
+        saveTimer ||
+        isPushingState ||
+        inFlightLoadPromise ||
+        (Date.now() - lastLocalPushAt < 2500)
+      ) return;
       try {
         const { data, error } = await sb
           .from('tournament_state')
           .select('updated_at')
           .eq('id', 1)
           .single();
-        if (error || !data || !data.updated_at) return;
+        if (error) {
+          if (isTimeoutError(error)) pollFailStreak = Math.min(pollFailStreak + 1, 5);
+          return;
+        }
+        if (!data || !data.updated_at) return;
+        pollFailStreak = 0;
         if (data.updated_at !== lastSyncedUpdatedAt) {
           const updated = await loadState();
           if (updated) renderAll();
         }
-      } catch (_) {}
+      } catch (_) {
+        pollFailStreak = Math.min(pollFailStreak + 1, 5);
+      }
     }
 
     function startSyncPolling() {
       if (syncPollTimer) clearTimeout(syncPollTimer);
       const run = async () => {
         await checkRemoteUpdate();
-        const intervalMs = (getLiveDisplayMode() === 'live') ? 2500 : 8000;
-        syncPollTimer = setTimeout(run, intervalMs);
+        const baseMs = (getLiveDisplayMode() === 'live') ? 6000 : 15000;
+        const backoffMs = pollFailStreak > 0 ? Math.min(30000, baseMs * Math.pow(1.6, pollFailStreak)) : baseMs;
+        syncPollTimer = setTimeout(run, backoffMs);
       };
-      syncPollTimer = setTimeout(run, 2500);
+      syncPollTimer = setTimeout(run, 6000);
     }
 
     function subscribeRealtime() {
@@ -2316,7 +2355,7 @@
           if (payload && payload.live) applyIncomingLive(payload.live, payload.ts);
         })
         .on('broadcast', { event: 'state_updated' }, ({ payload }) => {
-          if (saveTimer || (Date.now() - lastLocalPushAt < 1200)) return;
+          if (saveTimer || isPushingState || (Date.now() - lastLocalPushAt < 2000)) return;
           if (payload && payload.updatedAt && payload.updatedAt === lastSyncedUpdatedAt) return;
           loadState().then(updated => { if (updated) renderAll(); });
         })
@@ -2324,8 +2363,7 @@
           { event: 'UPDATE', schema: 'public', table: 'tournament_state', filter: 'id=eq.1' },
           payload => {
             if (!payload || !payload.new) return;
-            // নিজের চলমান সেভ বা সদ্য পুশ করা ডেটা ওভাররাইট না করে অন্য সব ডিভাইসে সাথে সাথে আপডেট দাও
-            if (saveTimer || (Date.now() - lastLocalPushAt < 1200)) return;
+            if (saveTimer || isPushingState || (Date.now() - lastLocalPushAt < 2000)) return;
             if (payload.new.data && Object.keys(payload.new.data).length) {
               if (payload.new.updated_at) lastSyncedUpdatedAt = payload.new.updated_at;
               state = sanitizeStateShape(payload.new.data);
@@ -2337,18 +2375,38 @@
           })
         .subscribe((status) => {
           if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-            setTimeout(() => { subscribeRealtime(); }, 3000);
+            setTimeout(() => { subscribeRealtime(); }, 5000);
           }
         });
     }
 
     async function pushState(opts = {}) {
+      if (isPushingState) {
+        // চলমান DB রাইট শেষ হলে সর্বশেষ পরিবর্তনটি একসাথে পাঠাবে (রাইট লক/টাইমআউট রোধ)
+        pendingPushOpts = Object.assign({}, pendingPushOpts || {}, opts, {
+          liveFast: !!(opts && opts.liveFast) && (!pendingPushOpts || pendingPushOpts.liveFast !== false)
+        });
+        return;
+      }
+      isPushingState = true;
+      try {
+        await pushStateInner(opts, false);
+      } finally {
+        isPushingState = false;
+        if (pendingPushOpts) {
+          const next = pendingPushOpts;
+          pendingPushOpts = null;
+          setTimeout(() => { pushState(next); }, 250);
+        }
+      }
+    }
+
+    async function pushStateInner(opts = {}, isRetry = false) {
       const nowIso = new Date().toISOString();
+      const teamPtsPayload = (opts && opts.teamPts) ? opts.teamPts : null;
       if (!adminUnlocked && scorerSession) {
-        // স্কোরার শুধু লাইভ স্কোর অংশ (state.live + সেট/ম্যাচ জয়ের পয়েন্ট) নিরাপদভাবে আপডেট করতে পারবে
         lastLocalPushAt = Date.now();
         writeCachedState(state);
-        const teamPtsPayload = (opts && opts.teamPts) ? opts.teamPts : null;
         try {
           const { data, error } = await sb.rpc('scorer_update_live', {
             p_username: scorerSession.username,
@@ -2357,6 +2415,11 @@
             p_teams: teamPtsPayload
           });
           if (error) {
+            if (isTimeoutError(error) && !isRetry) {
+              showToast('সার্ভার ব্যস্ত, আবার চেষ্টা করা হচ্ছে...');
+              await new Promise(r => setTimeout(r, 1500));
+              return pushStateInner(opts, true);
+            }
             showToast('স্কোর সেভ ব্যর্থ: ' + error.message);
             return;
           }
@@ -2370,7 +2433,7 @@
           writeCachedState(state);
           broadcastStateUpdated(lastSyncedUpdatedAt);
           showToast('স্কোর আপডেট হয়েছে ✔');
-        } catch (err) {
+        } catch {
           showToast('স্কোর সেভ ব্যর্থ: নেটওয়ার্ক সমস্যা');
         }
         return;
@@ -2378,13 +2441,65 @@
       if (!adminUnlocked) return;
       lastLocalPushAt = Date.now();
       writeCachedState(state);
+
+      // লাইভ স্কোর পরিবর্তনে পুরো বড় JSONB না পাঠিয়ে হালকা admin_update_live RPC ব্যবহার করো
+      if (opts && opts.liveFast && adminLiveRpcAvailable) {
+        try {
+          const { data, error } = await sb.rpc('admin_update_live', {
+            p_live: state.live,
+            p_teams: teamPtsPayload
+          });
+          if (!error && data && data.ok) {
+            lastLocalPushAt = Date.now();
+            if (data.updated_at) lastSyncedUpdatedAt = data.updated_at;
+            writeCachedState(state);
+            broadcastStateUpdated(lastSyncedUpdatedAt);
+            showToast('স্কোর আপডেট হয়েছে ✔');
+            return;
+          }
+          if (error) {
+            const msg = String(error.message || '').toLowerCase();
+            if (error.code === 'PGRST202' || msg.includes('could not find the function') || msg.includes('schema cache')) {
+              adminLiveRpcAvailable = false;
+            } else if (isTimeoutError(error)) {
+              if (!isRetry) {
+                showToast('সার্ভার ব্যস্ত, আবার চেষ্টা করা হচ্ছে...');
+                await new Promise(r => setTimeout(r, 1500));
+                return pushStateInner(opts, true);
+              }
+              showToast('ডাটাবেজ ব্যস্ত ছিল (টাইমআউট)। কয়েক সেকেন্ড পর আবার সেভ করুন।');
+              return;
+            } else {
+              showToast('স্কোর সেভ ব্যর্থ: ' + error.message);
+              return;
+            }
+          } else if (data && !data.ok) {
+            showToast(data.error || 'স্কোর সেভ ব্যর্থ। আবার চেষ্টা করুন।');
+            return;
+          }
+        } catch (_) {
+          showToast('স্কোর সেভ ব্যর্থ: নেটওয়ার্ক সমস্যা');
+          return;
+        }
+      }
+
       try {
         const { data, error } = await sb
           .from('tournament_state')
           .update({ data: state, updated_at: nowIso })
           .eq('id', 1)
           .select('id, updated_at');
-        if (error) { showToast('সেভ ব্যর্থ: ' + error.message); return; }
+        if (error) {
+          if (isTimeoutError(error) && !isRetry) {
+            showToast('সার্ভার ব্যস্ত, আবার চেষ্টা করা হচ্ছে...');
+            await new Promise(r => setTimeout(r, 1800));
+            return pushStateInner(opts, true);
+          }
+          showToast(isTimeoutError(error)
+            ? 'ডাটাবেজ ব্যস্ত ছিল (টাইমআউট)। কয়েক সেকেন্ড পর আবার সেভ করুন।'
+            : 'সেভ ব্যর্থ: ' + error.message);
+          return;
+        }
         if (!data || data.length === 0) {
           showToast('সেভ হয়নি: অ্যাডমিন হিসেবে লগইন নেই। আবার লগইন করুন');
           return;
@@ -2407,12 +2522,12 @@
         // স্কোর বা লাইভ পরিবর্তন সাথে সাথেই (0ms) অন্য সব ডিভাইসে ব্রডকাস্ট করো
         broadcastLiveSnapshot();
       }
-      // দ্রুত পরপর ক্লিকে বারবার DB রাইট না করে লাইভ স্কোরের জন্য 120ms ও অন্যান্য কাজে 300ms পরে পুশ করো
+      // পরপর দ্রুত ক্লিকে DB রাইট লক/টাইমআউট এড়াতে নিরাপদ ডিবাউন্স
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         saveTimer = null;
         pushState(opts);
-      }, liveFast ? 120 : 300);
+      }, liveFast ? 350 : 500);
     }
 
     function hideInitialLoader() {
@@ -2430,7 +2545,7 @@
         loader.classList.remove('hidden');
       }
 
-      const fallbackTimer = setTimeout(hideInitialLoader, 4000);
+      const fallbackTimer = setTimeout(hideInitialLoader, 4500);
       const [sessRes] = await Promise.all([
         sb.auth.getSession().catch(() => ({ data: { session: null } })),
         loadState()
@@ -2443,8 +2558,8 @@
       renderAll();
       hideInitialLoader();
       if (adminUnlocked) {
-        loadRegistrations(false);
-        loadScorers(false);
+        await loadScorers(false);
+        await loadRegistrations(false);
       }
       subscribeRealtime();
       startSyncPolling();
@@ -4428,24 +4543,40 @@
       if (icon) icon.textContent = regFolderOpen ? '📂' : '📁';
     }
 
+    let inFlightRegsPromise = null;
+
     async function loadRegistrations(notify = false) {
       const listEl = document.getElementById('reg-folder-list');
       if (!adminUnlocked) {
         if (listEl) listEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-6">নিবন্ধন তালিকা দেখতে অ্যাডমিন হিসেবে লগইন করুন</div>';
         return;
       }
-      const { data, error } = await sb
-        .from('registrations')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (error) {
-        if (listEl) listEl.innerHTML = `<div class="text-center text-xs text-rose-600 py-4">নিবন্ধন লোড ব্যর্থ: ${escapeHtml(error.message)}</div>`;
-        if (notify) showToast('নিবন্ধন তালিকা লোড করা যায়নি');
-        return;
-      }
-      registrations = data || [];
-      renderRegistrations();
-      if (notify) showToast('নিবন্ধন ফোল্ডার আপডেট হয়েছে');
+      if (inFlightRegsPromise) return inFlightRegsPromise;
+      inFlightRegsPromise = (async () => {
+        try {
+          const { data, error } = await sb
+            .from('registrations')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(100);
+          if (error) {
+            const msg = isTimeoutError(error)
+              ? 'ডাটাবেজ ব্যস্ত ছিল (টাইমআউট)। একটু পর রিফ্রেশ করুন।'
+              : error.message;
+            if (listEl) listEl.innerHTML = `<div class="text-center text-xs text-rose-600 py-4">নিবন্ধন লোড ব্যর্থ: ${escapeHtml(msg)}</div>`;
+            if (notify) showToast('নিবন্ধন তালিকা লোড করা যায়নি');
+            return;
+          }
+          registrations = data || [];
+          renderRegistrations();
+          if (notify) showToast('নিবন্ধন ফোল্ডার আপডেট হয়েছে');
+        } catch {
+          if (listEl) listEl.innerHTML = '<div class="text-center text-xs text-rose-600 py-4">নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন</div>';
+        } finally {
+          inFlightRegsPromise = null;
+        }
+      })();
+      return inFlightRegsPromise;
     }
 
     function renderRegistrations() {
