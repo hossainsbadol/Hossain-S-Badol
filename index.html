@@ -149,6 +149,29 @@
     }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #reg-success-modal,
+      #invoice-print-area,
+      #invoice-print-area * { visibility: visible !important; }
+      #reg-success-modal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #invoice-print-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 680px !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: 1.5px solid #cbd5e1 !important;
+      }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24">
@@ -1667,58 +1690,120 @@
   </div>
 
   <!-- Registration Thank-You Confirmation Modal -->
-  <div id="reg-success-modal" onclick="if(event.target===this) closeRegSuccessModal(false)" class="hidden fixed inset-0 z-[65] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl p-[2px] bg-gradient-to-br from-amber-400 via-yellow-300 to-emerald-500 shadow-2xl">
+  <div id="reg-success-modal" onclick="if(event.target===this) closeRegSuccessModal(false)" class="hidden fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-[2px] bg-gradient-to-br from-amber-400 via-yellow-300 to-emerald-500 shadow-2xl my-auto">
       <div class="bg-white rounded-[22px] overflow-hidden">
-        <div class="bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white px-5 py-5 text-center space-y-2 relative">
-          <div class="w-14 h-14 mx-auto rounded-full bg-amber-400 text-[#05382a] flex items-center justify-center text-3xl shadow-lg border-4 border-white/20">✓</div>
-          <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
-            নিবন্ধন সফল হয়েছে!
+        <!-- Printable Invoice Area -->
+        <div id="invoice-print-area" class="bg-white">
+          <!-- Invoice Top Header -->
+          <div class="bg-gradient-to-br from-[#064e3b] via-[#045d43] to-[#023828] text-white px-5 py-4 relative">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img id="inv-tour-logo" src="/assets/aistudio/logo_fd6e87de.jpg" onerror="this.src='/logo.jpg'" alt="Logo" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain border-2 border-amber-300 shrink-0 shadow" />
+                <div class="min-w-0">
+                  <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-[#05382a] text-[10px] font-extrabold mb-1">
+                    🧾 অফিসিয়াল নিবন্ধন ইনভয়েস
+                  </div>
+                  <h3 id="inv-tour-title" class="text-sm font-extrabold leading-tight">পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১</h3>
+                  <p id="inv-tour-venue" class="text-[10px] text-emerald-100/90 truncate">ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeRegSuccessModal(false)" aria-label="বন্ধ করুন" class="no-print w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold flex items-center justify-center shrink-0">✕</button>
+            </div>
           </div>
-          <h3 class="text-xl font-extrabold leading-snug">অসংখ্য ধন্যবাদ! 🎉</h3>
-          <p class="text-xs text-emerald-50 leading-relaxed">
-            পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-০১-এ আপনার দলের নিবন্ধন সফলভাবে জমা হয়েছে।
-          </p>
+
+          <div class="p-4 sm:p-5 space-y-3.5">
+            <!-- Success / Status Banner -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-emerald-700">ইনভয়েস নম্বর</div>
+                <div class="flex items-center gap-1.5">
+                  <span id="inv-no" class="text-xs sm:text-sm font-extrabold text-[#064e3b] tabular-nums tracking-wide">PBT-2027-0001</span>
+                  <button type="button" onclick="copyInvoiceNumber()" class="no-print px-1.5 py-0.5 rounded bg-white hover:bg-emerald-100 border border-emerald-300 text-[10px] font-bold text-[#064e3b]">কপি</button>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[10px] font-semibold text-slate-500">তারিখ ও সময়</div>
+                <div id="inv-date" class="text-[11px] font-bold text-slate-800">—</div>
+              </div>
+            </div>
+
+            <!-- Team Details -->
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <img id="rs-logo" src="https://placehold.co/64x64/064e3b/ffffff?text=T" alt="Team Logo" class="w-12 h-12 rounded-full object-cover bg-white border-2 border-amber-400 shrink-0 shadow-sm" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-[10px] font-bold text-slate-500">নিবন্ধিত দল</div>
+                  <div id="rs-team" class="text-base font-extrabold text-[#064e3b] truncate">—</div>
+                  <div id="inv-players" class="text-[11px] font-semibold text-slate-700 truncate">—</div>
+                  <div id="rs-phone" class="text-[11px] font-semibold text-slate-600 tabular-nums">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Breakdown Table -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden text-xs">
+              <div class="bg-slate-100 px-3 py-1.5 flex items-center justify-between text-[10px] font-extrabold text-slate-600">
+                <span>বিবরণ</span>
+                <span>পরিমাণ</span>
+              </div>
+              <div class="px-3 py-2.5 flex items-center justify-between border-b border-slate-100">
+                <span class="font-semibold text-slate-800">দ্বৈত (ডাবলস) দল নিবন্ধন ফি</span>
+                <span class="font-bold text-slate-900 tabular-nums">২,০০০ টাকা</span>
+              </div>
+              <div class="px-3 py-2 space-y-1.5 bg-white text-[11px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500 font-semibold">পেমেন্ট মাধ্যম</span>
+                  <span id="rs-method" class="font-extrabold text-slate-800">—</span>
+                </div>
+                <div id="inv-sender-row" class="hidden flex items-center justify-between gap-2">
+                  <span class="text-slate-500 font-semibold">প্রেরক নম্বর</span>
+                  <span id="inv-sender" class="font-bold text-slate-800 tabular-nums">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500 font-semibold">ট্রানজেকশন আইডি (TrxID)</span>
+                  <span id="rs-trx" class="font-extrabold text-slate-900 tabular-nums truncate">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500 font-semibold">পেমেন্ট অবস্থা</span>
+                  <span id="inv-status" class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold">⏳ যাচাই প্রক্রিয়াধীন</span>
+                </div>
+              </div>
+              <div class="bg-emerald-50 border-t border-emerald-200 px-3 py-2 flex items-center justify-between">
+                <span class="font-extrabold text-[#064e3b]">মোট ফি</span>
+                <span class="text-sm font-extrabold text-[#064e3b] tabular-nums">২,০০০ টাকা</span>
+              </div>
+            </div>
+
+            <!-- Footer Note -->
+            <p class="text-[10px] text-slate-500 text-center leading-relaxed border-t border-dashed border-slate-200 pt-2.5">
+              নিবন্ধন ফি ফেরতযোগ্য নয়। পেমেন্ট যাচাই সাপেক্ষে নিবন্ধন চূড়ান্ত ও গ্রুপ নির্ধারণ করা হবে।<br />
+              যোগাযোগ: <a href="tel:01707019349" class="font-extrabold text-[#064e3b] hover:underline tabular-nums">01707019349</a> • আয়োজনে: পাঁচবিবি এক্সপ্রেস
+            </p>
+          </div>
         </div>
 
-        <div class="p-4 sm:p-5 space-y-3.5">
-          <!-- Submitted Summary Card -->
-          <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
-            <div class="flex items-center gap-3">
-              <img id="rs-logo" src="https://placehold.co/64x64/064e3b/ffffff?text=T" alt="Team Logo" class="w-12 h-12 rounded-full object-cover bg-white border-2 border-amber-400 shrink-0 shadow-sm" />
-              <div class="min-w-0">
-                <div class="text-[10px] font-bold text-emerald-700">নিবন্ধিত দল</div>
-                <div id="rs-team" class="text-base font-extrabold text-[#064e3b] truncate">—</div>
-                <div id="rs-phone" class="text-xs font-semibold text-slate-600 tabular-nums">—</div>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-emerald-200/80 grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <div class="text-[10px] text-slate-500 font-semibold">পেমেন্ট মাধ্যম</div>
-                <div id="rs-method" class="font-bold text-slate-800">—</div>
-              </div>
-              <div>
-                <div class="text-[10px] text-slate-500 font-semibold">TrxID</div>
-                <div id="rs-trx" class="font-bold text-slate-900 tabular-nums truncate">—</div>
-              </div>
-            </div>
-            <div class="pt-1 flex items-center justify-between gap-2 text-[11px]">
-              <span class="text-slate-600 font-semibold">বর্তমান অবস্থা:</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-bold">⏳ যাচাই প্রক্রিয়াধীন</span>
-            </div>
+        <!-- Action Buttons (hidden in print) -->
+        <div class="no-print px-4 pb-4 sm:px-5 sm:pb-5 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="inv-download-btn" onclick="downloadInvoiceImage()" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#05382a] text-xs font-extrabold transition shadow-sm">
+              📥 ডাউনলোড (ছবি)
+            </button>
+            <button type="button" onclick="printInvoice()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition">
+              🖨️ প্রিন্ট / PDF
+            </button>
           </div>
-
-          <p class="text-[11px] sm:text-xs text-slate-600 text-center leading-relaxed">
-            আমাদের টিম আপনার পেমেন্ট তথ্য যাচাই করে শীঘ্রই দলের অনুমোদন ও গ্রুপ নির্ধারণ করে দেবে। যেকোনো প্রয়োজনে যোগাযোগ:
-            <a href="tel:01707019349" class="font-extrabold text-[#064e3b] hover:underline tabular-nums">01707019349</a>
-          </p>
-
-          <div class="flex gap-2">
+          <div id="inv-pub-actions" class="flex gap-2">
             <button type="button" onclick="closeRegSuccessModal(false)" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
               আরেকটি দল
             </button>
             <button type="button" onclick="closeRegSuccessModal(true)" class="flex-1 py-2.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs font-extrabold transition shadow-sm">
               হোম পেজে যান
+            </button>
+          </div>
+          <div id="inv-admin-actions" class="hidden">
+            <button type="button" onclick="closeRegSuccessModal(false)" class="w-full py-2.5 rounded-xl bg-[#064e3b] hover:bg-emerald-900 text-amber-300 text-xs font-extrabold transition shadow-sm">
+              বন্ধ করুন
             </button>
           </div>
         </div>
@@ -4990,20 +5075,412 @@
       }
     }
 
-    function openRegSuccessModal(row) {
-      const logoFallback = 'https://placehold.co/64x64/064e3b/ffffff?text=' + encodeURIComponent(((row && row.team_name) || 'T').charAt(0));
+    let activeInvoice = null;
+
+    function buildInvoiceData(row) {
+      const safeRow = row && typeof row === 'object' ? row : {};
+      const dt = safeRow.created_at ? new Date(safeRow.created_at) : new Date();
+      const year = isNaN(dt.getTime()) ? '2027' : String(dt.getFullYear());
+      let invNo = '';
+      if (safeRow.id) {
+        invNo = `PBT-${year}-${String(safeRow.id).padStart(4, '0')}`;
+      } else {
+        const trxTail = String(safeRow.trx_id || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(-4);
+        const phTail = String(safeRow.phone || '').replace(/\D/g, '').slice(-4);
+        const timeTag = String(Date.now()).slice(-4);
+        invNo = `PBT-${year}-${(trxTail || phTail || 'TEAM')}-${timeTag}`;
+      }
+      const dateStr = isNaN(dt.getTime())
+        ? new Date().toLocaleString('bn-BD')
+        : dt.toLocaleString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const playersList = [safeRow.player1, safeRow.cleanP2 !== undefined ? safeRow.cleanP2 : safeRow.player2]
+        .map(v => String(v || '').trim()).filter(Boolean);
+      const status = String(safeRow.payment_status || 'পেন্ডিং').trim() || 'পেন্ডিং';
+      return {
+        invoiceNo: invNo,
+        dateStr,
+        teamName: String(safeRow.team_name || 'আপনার দল').trim(),
+        players: playersList.length ? playersList.join(' ও ') : 'দেওয়া হয়নি',
+        phone: String(safeRow.phone || '').trim(),
+        logoUrl: safeUrl(safeRow.logo_url, ''),
+        method: String(safeRow.payment_method || 'মোবাইল ব্যাংকিং').trim(),
+        sender: String(safeRow.sender_number || '').trim(),
+        trxId: String(safeRow.trx_id || 'দেওয়া হয়নি').trim(),
+        fee: '২,০০০ টাকা',
+        status
+      };
+    }
+
+    function openRegSuccessModal(row, fromAdmin = false) {
+      activeInvoice = buildInvoiceData(row);
+      const c = (state && state.config) || {};
+      const tourLogo = document.getElementById('inv-tour-logo');
+      if (tourLogo) tourLogo.src = resolveSiteLogo(c.logoUrl);
+      const tourTitle = document.getElementById('inv-tour-title');
+      if (tourTitle) tourTitle.textContent = c.heroTitle || 'পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১';
+      const tourVenue = document.getElementById('inv-tour-venue');
+      if (tourVenue) tourVenue.textContent = c.venue || 'ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।';
+
+      const invNoEl = document.getElementById('inv-no');
+      if (invNoEl) invNoEl.textContent = activeInvoice.invoiceNo;
+      const invDateEl = document.getElementById('inv-date');
+      if (invDateEl) invDateEl.textContent = activeInvoice.dateStr;
+
+      const logoFallback = 'https://placehold.co/64x64/064e3b/ffffff?text=' + encodeURIComponent(activeInvoice.teamName.charAt(0) || 'T');
       const logoEl = document.getElementById('rs-logo');
-      if (logoEl) logoEl.src = safeUrl(row && row.logo_url, logoFallback);
+      if (logoEl) logoEl.src = activeInvoice.logoUrl || logoFallback;
       const teamEl = document.getElementById('rs-team');
-      if (teamEl) teamEl.textContent = (row && row.team_name) || 'আপনার দল';
+      if (teamEl) teamEl.textContent = activeInvoice.teamName;
+      const playersEl = document.getElementById('inv-players');
+      if (playersEl) playersEl.textContent = 'খেলোয়াড়: ' + activeInvoice.players;
       const phoneEl = document.getElementById('rs-phone');
-      if (phoneEl) phoneEl.textContent = (row && row.phone) ? '📞 ' + row.phone : '';
+      if (phoneEl) phoneEl.textContent = activeInvoice.phone ? '📞 ' + activeInvoice.phone : '';
+
       const methodEl = document.getElementById('rs-method');
-      if (methodEl) methodEl.textContent = (row && row.payment_method) || 'মোবাইল ব্যাংকিং';
+      if (methodEl) methodEl.textContent = activeInvoice.method;
+      const senderRow = document.getElementById('inv-sender-row');
+      const senderEl = document.getElementById('inv-sender');
+      if (senderRow && senderEl) {
+        if (activeInvoice.sender) {
+          senderEl.textContent = activeInvoice.sender;
+          senderRow.classList.remove('hidden');
+        } else {
+          senderRow.classList.add('hidden');
+        }
+      }
       const trxEl = document.getElementById('rs-trx');
-      if (trxEl) trxEl.textContent = (row && row.trx_id) || 'দেওয়া হয়নি';
+      if (trxEl) trxEl.textContent = activeInvoice.trxId;
+
+      const statusEl = document.getElementById('inv-status');
+      if (statusEl) {
+        const isPaid = activeInvoice.status === 'পেইড' || activeInvoice.status === 'অনুমোদিত';
+        statusEl.textContent = isPaid ? `✓ ${activeInvoice.status}` : `⏳ ${activeInvoice.status === 'পেন্ডিং' ? 'যাচাই প্রক্রিয়াধীন' : activeInvoice.status}`;
+        statusEl.className = isPaid
+          ? 'px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-[10px] font-extrabold'
+          : 'px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold';
+      }
+
+      const pubBtns = document.getElementById('inv-pub-actions');
+      const admBtns = document.getElementById('inv-admin-actions');
+      if (pubBtns && admBtns) {
+        pubBtns.classList.toggle('hidden', !!fromAdmin);
+        admBtns.classList.toggle('hidden', !fromAdmin);
+      }
+
       const m = document.getElementById('reg-success-modal');
       if (m) m.classList.remove('hidden');
+    }
+
+    function openRegInvoiceById(id) {
+      if (!requireAdmin()) return;
+      const r = registrations.find(x => Number(x.id) === Number(id));
+      if (!r) {
+        showToast('নিবন্ধনের তথ্য পাওয়া যায়নি');
+        return;
+      }
+      const pay = parseRegPayment(r);
+      openRegSuccessModal({
+        id: r.id,
+        created_at: r.created_at,
+        team_name: r.team_name,
+        player1: r.player1,
+        cleanP2: pay.cleanP2,
+        phone: r.phone,
+        logo_url: r.logo_url,
+        payment_method: pay.method || 'মোবাইল ব্যাংকিং',
+        sender_number: pay.sender || '',
+        trx_id: pay.trx || 'দেওয়া হয়নি',
+        payment_status: pay.status || 'পেন্ডিং'
+      }, true);
+    }
+
+    function copyInvoiceNumber() {
+      if (!activeInvoice) return;
+      copyPaymentNumber(activeInvoice.invoiceNo);
+    }
+
+    function printInvoice() {
+      if (!activeInvoice) return;
+      try {
+        window.print();
+      } catch (_) {
+        showToast('প্রিন্ট চালু করা যায়নি—ডাউনলোড (ছবি) বাটনটি ব্যবহার করুন।');
+      }
+    }
+
+    function loadCanvasImage(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        const timer = setTimeout(() => resolve(null), 2500);
+        img.onload = () => { clearTimeout(timer); resolve(img); };
+        img.onerror = () => { clearTimeout(timer); resolve(null); };
+        img.src = src;
+      });
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    async function downloadInvoiceImage() {
+      if (!activeInvoice) return;
+      const btn = document.getElementById('inv-download-btn');
+      const prevText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'তৈরি হচ্ছে...'; }
+      try {
+        const inv = activeInvoice;
+        const c = (state && state.config) || {};
+        const W = 840;
+        const isPaid = inv.status === 'পেইড' || inv.status === 'অনুমোদিত';
+        const rows = [
+          ['পেমেন্ট মাধ্যম', inv.method],
+          ...(inv.sender ? [['প্রেরক নম্বর', inv.sender]] : []),
+          ['ট্রানজেকশন আইডি (TrxID)', inv.trxId],
+          ['পেমেন্ট অবস্থা', isPaid ? `✓ ${inv.status}` : `যাচাই প্রক্রিয়াধীন (${inv.status})`]
+        ];
+        const tblY = 514;
+        const tblH = 50 + 54 + rows.length * 46 + 64;
+        const footY = tblY + tblH + 40;
+        const H = footY + 80;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const font = "'Hind Siliguri', sans-serif";
+
+        // Outer background
+        ctx.fillStyle = '#f3f6f4';
+        ctx.fillRect(0, 0, W, H);
+
+        // Card container
+        roundRectPath(ctx, 32, 32, W - 64, H - 64, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.stroke();
+
+        // Clip header band
+        ctx.save();
+        roundRectPath(ctx, 34, 34, W - 68, 178, 26);
+        ctx.clip();
+        const grad = ctx.createLinearGradient(34, 34, W - 34, 212);
+        grad.addColorStop(0, '#064e3b');
+        grad.addColorStop(0.55, '#045d43');
+        grad.addColorStop(1, '#023828');
+        ctx.fillStyle = grad;
+        ctx.fillRect(34, 34, W - 68, 180);
+        ctx.restore();
+
+        // Fill square bottom corners of header
+        ctx.fillStyle = '#045d43';
+        ctx.fillRect(34, 186, W - 68, 28);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(34, 212, W - 68, 5);
+
+        // Tournament logo (data URL or same-origin only so canvas never taints)
+        const tLogoSrc = resolveSiteLogo(c.logoUrl);
+        const safeLogoSrc = (tLogoSrc && (tLogoSrc.startsWith('data:') || tLogoSrc.startsWith('/'))) ? tLogoSrc : '';
+        const tImg = await loadCanvasImage(safeLogoSrc);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(116, 122, 46, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#fcd34d';
+        ctx.stroke();
+        ctx.clip();
+        if (tImg) ctx.drawImage(tImg, 72, 78, 88, 88);
+        ctx.restore();
+        if (!tImg) {
+          ctx.fillStyle = '#064e3b';
+          ctx.font = `700 28px ${font}`;
+          ctx.textAlign = 'center';
+          ctx.fillText('PBT', 116, 132);
+        }
+
+        ctx.textAlign = 'left';
+        // Badge
+        roundRectPath(ctx, 182, 70, 260, 32, 16);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+        ctx.fillStyle = '#05382a';
+        ctx.font = `700 17px ${font}`;
+        ctx.fillText('অফিসিয়াল নিবন্ধন ইনভয়েস', 198, 92);
+
+        // Title & venue
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 26px ${font}`;
+        ctx.fillText((c.heroTitle || 'পাঁচবিবি উপজেলা ব্যাডমিন্টন টুর্নামেন্ট সিজন-১').slice(0, 42), 182, 138);
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = `500 18px ${font}`;
+        ctx.fillText(c.venue || 'ইনডোর স্টেডিয়াম, পাঁচবিবি, জয়পুরহাট।', 182, 170);
+
+        // Invoice ID & Date box
+        roundRectPath(ctx, 64, 244, W - 128, 88, 18);
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#a7f3d0';
+        ctx.stroke();
+
+        ctx.fillStyle = '#047857';
+        ctx.font = `700 16px ${font}`;
+        ctx.fillText('ইনভয়েস নম্বর', 88, 276);
+        ctx.fillStyle = '#064e3b';
+        ctx.font = `700 26px ${font}`;
+        ctx.fillText(inv.invoiceNo, 88, 312);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `600 16px ${font}`;
+        ctx.fillText('তারিখ ও সময়', W - 88, 276);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `700 20px ${font}`;
+        ctx.fillText(inv.dateStr, W - 88, 310);
+
+        // Team info card
+        roundRectPath(ctx, 64, 356, W - 128, 132, 18);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.stroke();
+
+        const safeTeamLogo = (inv.logoUrl && inv.logoUrl.startsWith('data:')) ? inv.logoUrl : '';
+        const teamImg = await loadCanvasImage(safeTeamLogo);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(124, 422, 38, 0, Math.PI * 2);
+        ctx.fillStyle = '#064e3b';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.stroke();
+        ctx.clip();
+        if (teamImg) ctx.drawImage(teamImg, 86, 384, 76, 76);
+        ctx.restore();
+        if (!teamImg) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = `700 30px ${font}`;
+          ctx.textAlign = 'center';
+          ctx.fillText((inv.teamName || 'T').charAt(0), 124, 433);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `700 16px ${font}`;
+        ctx.fillText('নিবন্ধিত দল', 180, 392);
+        ctx.fillStyle = '#064e3b';
+        ctx.font = `700 28px ${font}`;
+        ctx.fillText(inv.teamName.slice(0, 34), 180, 428);
+        ctx.fillStyle = '#334155';
+        ctx.font = `600 18px ${font}`;
+        ctx.fillText(`খেলোয়াড়: ${inv.players}`.slice(0, 48), 180, 456);
+        if (inv.phone) {
+          ctx.fillStyle = '#475569';
+          ctx.font = `600 17px ${font}`;
+          ctx.fillText(`মোবাইল: ${inv.phone}`, 180, 480);
+        }
+
+        // Payment breakdown table (dimensions computed above)
+
+        roundRectPath(ctx, 64, tblY, W - 128, tblH, 18);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.stroke();
+
+        // Table header
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(65, tblY + 1, W - 130, 48);
+        ctx.fillStyle = '#475569';
+        ctx.font = `700 17px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('বিবরণ', 88, tblY + 32);
+        ctx.textAlign = 'right';
+        ctx.fillText('পরিমাণ', W - 88, tblY + 32);
+
+        // Fee row
+        let curY = tblY + 50;
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `700 20px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('দ্বৈত (ডাবলস) দল নিবন্ধন ফি', 88, curY + 34);
+        ctx.textAlign = 'right';
+        ctx.fillText(inv.fee, W - 88, curY + 34);
+        curY += 54;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(84, curY);
+        ctx.lineTo(W - 84, curY);
+        ctx.stroke();
+
+        // Meta rows
+        rows.forEach(([k, v]) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#64748b';
+          ctx.font = `600 18px ${font}`;
+          ctx.fillText(k, 88, curY + 30);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = k === 'পেমেন্ট অবস্থা' ? (isPaid ? '#047857' : '#b45309') : '#0f172a';
+          ctx.font = `700 19px ${font}`;
+          ctx.fillText(String(v || '—').slice(0, 32), W - 88, curY + 30);
+          curY += 46;
+        });
+
+        // Total row
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fillRect(65, curY, W - 130, 62);
+        ctx.strokeStyle = '#6ee7b7';
+        ctx.beginPath();
+        ctx.moveTo(65, curY);
+        ctx.lineTo(W - 65, curY);
+        ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#064e3b';
+        ctx.font = `700 22px ${font}`;
+        ctx.fillText('মোট ফি', 88, curY + 39);
+        ctx.textAlign = 'right';
+        ctx.font = `700 26px ${font}`;
+        ctx.fillText(inv.fee, W - 88, curY + 40);
+
+        // Footer
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `500 16px ${font}`;
+        ctx.fillText('নিবন্ধন ফি ফেরতযোগ্য নয়। পেমেন্ট যাচাই সাপেক্ষে নিবন্ধন চূড়ান্ত ও গ্রুপ নির্ধারণ করা হবে।', W / 2, footY);
+        ctx.fillStyle = '#064e3b';
+        ctx.font = `700 18px ${font}`;
+        ctx.fillText('যোগাযোগ: 01707019349 • আয়োজনে: পাঁচবিবি এক্সপ্রেস', W / 2, footY + 30);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `invoice-${inv.invoiceNo}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('ইনভয়েস ছবি ডাউনলোড হয়েছে ✔');
+      } catch (_) {
+        showToast('ইনভয়েস ছবি তৈরি করা যায়নি—প্রিন্ট / PDF বাটনটি ব্যবহার করুন।');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = prevText || '📥 ডাউনলোড (ছবি)'; }
+      }
     }
 
     function closeRegSuccessModal(goHome) {
@@ -5172,9 +5649,14 @@
                   টিম হিসেবে যোগ করো
                 </button>
               </div>
-              <button type="button" onclick="deleteRegistration(${Number(r.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold">
-                মুছুন
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openRegInvoiceById(${Number(r.id)})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
+                  🧾 ইনভয়েস
+                </button>
+                <button type="button" onclick="deleteRegistration(${Number(r.id)})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold">
+                  মুছুন
+                </button>
+              </div>
             </div>
           </div>`;
       }).join('');
